@@ -177,7 +177,7 @@ export const onsiteTeam = [
     name: 'Joshua Chumley',
     role: 'Data Analyst',
     domain: 'Analytics & Healthcare Insights',
-    image: '/images/team/onsite/Joshua Chumley.jpg',
+    image: '/images/team/onsite/Joshua Chumley.png',
     initials: 'JC',
     bio: 'Analyzes healthcare and operational data to uncover useful insights. Supports data-driven decisions through data interpretation, reporting, and analytical workflows.'
   },
