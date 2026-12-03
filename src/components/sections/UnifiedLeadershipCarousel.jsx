@@ -60,7 +60,7 @@ export const executiveConstellation = [
     discipline: 'Clinical Systems & Medicare Advantage',
     tagline: 'Turning data into better outcomes.',
     icon: BarChart3,
-    image: '/images/team/Richard Cairl.png',
+    image: '/images/team/Richard Cairl, PhD.jpg',
     credentials: 'PhD Healthcare Systems Researcher',
     experience: '30+ Years Clinical Operations',
     bio: 'Focuses on scaling Medicare Advantage quality performance and structured care interventions. Bridges empirical data with patient-centered community outcomes.',

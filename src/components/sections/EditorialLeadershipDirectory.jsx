@@ -63,7 +63,7 @@ export const executiveMembers = [
     name: 'Richard Cairl, PhD',
     role: 'VP of Clinical Operations & Analytics',
     discipline: 'Quality Performance & Care Models',
-    image: '/images/team/Richard Cairl.png',
+    image: '/images/team/Richard Cairl, PhD.jpg',
     credentials: 'PhD Healthcare Systems Researcher',
     experience: '30+ Years Health Services Research',
     bio: 'Focuses on scaling Medicare Advantage quality performance, clinical operations, and structured community health interventions. Bridges empirical healthcare analytics with patient-centered care coordination.',

@@ -55,7 +55,7 @@ const teamConstellation = [
     role: 'Quality & Analytics',
     tagline: 'Turning data into better outcomes.',
     icon: BarChart3,
-    image: '/images/team/Richard Cairl.png',
+    image: '/images/team/Richard Cairl, PhD.jpg',
     // Top-Right
     cx: 820,
     cy: 210,

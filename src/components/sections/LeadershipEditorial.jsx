@@ -55,7 +55,7 @@ export const leadershipMembers = [
     name: 'Richard Cairl, PhD',
     role: 'VP of Clinical Operations',
     discipline: 'Clinical Systems & Medicare Advantage',
-    image: '/images/team/Richard Cairl.png',
+    image: '/images/team/Richard Cairl, PhD.jpg',
     credentials: 'PhD Healthcare Systems Researcher',
     experience: '30+ Years Clinical Operations',
     shortBio: 'Focuses on scaling Medicare Advantage quality attainments, clinical operations, and structured community health interventions.',
