@@ -465,12 +465,13 @@ export default function CompanyOverviewPage() {
                     </div>
                   </div>
                   <p className="text-sm text-[#524b6b] leading-relaxed mb-4">
-                    Winter Park, Florida, United States
+                    483 N Semoran Blvd, Suite 204<br />
+                    Winter Park, FL 32792
                   </p>
                 </div>
                 <div className="pt-3 border-t border-[#f0ecf6] flex items-center gap-2 text-xs text-[#7b3fc7] font-semibold">
                   <Mail className="w-4 h-4" />
-                  <a href="mailto:info@itsguardian.com" className="hover:underline">info@itsguardian.com</a>
+                  <a href="mailto:support@itsguardian.com" className="hover:underline">support@itsguardian.com</a>
                 </div>
               </div>
 

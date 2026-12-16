@@ -179,7 +179,7 @@ export default function ContactPage() {
                   <div>
                     <h3 className="text-sm font-bold text-[#1c1636]">Headquarters</h3>
                     <p className="text-sm text-[#35304c]">Guardian Health Service, LLC</p>
-                    <p className="text-xs text-[#727272]">Winter Park, Florida</p>
+                    <p className="text-xs text-[#727272]">483 N Semoran Blvd, Suite 204, Winter Park, FL 32792</p>
                   </div>
                 </div>
 
