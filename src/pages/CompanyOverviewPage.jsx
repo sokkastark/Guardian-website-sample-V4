@@ -490,11 +490,6 @@ export default function CompanyOverviewPage() {
                     </div>
                   </div>
                 </div>
-
-                <div className="pt-4 mt-6 border-t border-[#f0ecf6] flex items-center gap-2 text-xs sm:text-sm text-guardian-plum">
-                  <Clock className="w-4 h-4 text-guardian-purple shrink-0" />
-                  <span>Prompt response within 1 business day</span>
-                </div>
               </div>
 
             </div>

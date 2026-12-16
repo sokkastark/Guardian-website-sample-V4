@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ShieldCheck, 
   Lock, 
+  UserCheck,
   ChevronLeft, 
   ChevronRight, 
   CheckCircle2, 
