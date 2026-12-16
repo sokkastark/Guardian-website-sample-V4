@@ -9,12 +9,9 @@ export default function Hero() {
   const { x: mouseX, y: mouseY } = useMouseParallax(0.06);
 
   return (
-    <section className="relative min-h-[92vh] lg:min-h-screen pt-24 sm:pt-28 pb-0 lg:pt-32 lg:pb-0 overflow-hidden flex flex-col justify-between lg:justify-center bg-[#0d1527] text-white">
+    <section className="relative min-h-[92vh] lg:min-h-screen pt-24 sm:pt-28 pb-0 lg:pt-32 lg:pb-0 overflow-hidden flex flex-col justify-between lg:justify-center bg-guardian-navy text-white">
       
-      {/* ─────────────────────────────────────────────────────────────
-          LAYER 0: Panoramic Hospital Skyline Background (Far Depth)
-          Moves with INVERSE parallax relative to mouse position
-          ───────────────────────────────────────────────────────────── */}
+      {/* LAYER 0: Panoramic Hospital Skyline Background (Far Depth) — Moves with INVERSE parallax relative to mouse position */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         <div
           className="absolute -top-[6%] -left-[6%] w-[112%] h-[112%] will-change-transform"
@@ -35,15 +32,11 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a1120]/80 via-transparent to-[#0a1120]/30 z-10" />
 
         {/* Ambient Glowing Accents */}
-        <div className="absolute top-1/3 left-1/4 w-[600px] h-[450px] bg-[#7b3fc7]/20 blur-[150px] rounded-full pointer-events-none z-10" />
-        <div className="absolute bottom-10 right-1/4 w-[500px] h-[350px] bg-[#ff7a57]/15 blur-[140px] rounded-full pointer-events-none z-10" />
+        <div className="absolute top-1/3 left-1/4 w-[600px] h-[450px] bg-guardian-purple/20 blur-[150px] rounded-full pointer-events-none z-10" />
+        <div className="absolute bottom-10 right-1/4 w-[500px] h-[350px] bg-guardian-coral/15 blur-[140px] rounded-full pointer-events-none z-10" />
       </div>
 
-      {/* ─────────────────────────────────────────────────────────────
-          LAYER 2: Main Characters (Doctor & Patient Cutout) (Midplane Anchor)
-          Positioned in the midplane with gentle parallax motion.
-          ANCHORED FLUSH TO THE VERY BOTTOM OF THE HERO SECTION (-bottom-px)
-          ───────────────────────────────────────────────────────────── */}
+      {/* LAYER 2: Main Characters (Doctor & Patient Cutout) (Midplane Anchor) — Positioned in the midplane with gentle parallax motion. — ANCHORED FLUSH TO THE VERY BOTTOM OF THE HERO SECTION (-bottom-px) */}
       <div className="absolute -bottom-px left-[5%] sm:left-[11%] lg:left-[39%] xl:left-[43%] pointer-events-none z-20">
         <div
           className="relative will-change-transform"
@@ -60,11 +53,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ─────────────────────────────────────────────────────────────
-          CONTENT GRID:
-          - Desktop (lg:): 2-column split (Narrative Left, HUD Cards Right) + Clinician Center
-          - Mobile (< lg): Stacked Text followed by Framed Mobile Visual Stage
-          ───────────────────────────────────────────────────────────── */}
+      {/* CONTENT GRID: — - Desktop (lg:): 2-column split (Narrative Left, HUD Cards Right) + Clinician Center — - Mobile (< lg): Stacked Text followed by Framed Mobile Visual Stage */}
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex flex-col justify-between">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center flex-1">
           
@@ -101,7 +90,7 @@ export default function Hero() {
             <div className="flex flex-row items-center gap-2.5 w-full sm:w-auto mb-4 sm:mb-8">
               <Link
                 to="/platform"
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full font-medium text-xs sm:text-sm text-white bg-gradient-to-r from-[#7b3fc7] to-[#9333ea] hover:from-[#9333ea] hover:to-[#a855f7] shadow-[0_4px_20px_rgba(147,51,234,0.45)] transition-all duration-300 hover:scale-[1.02] active:scale-95"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full font-medium text-xs sm:text-sm text-white bg-gradient-to-r from-guardian-purple to-guardian-violet hover:from-guardian-violet hover:to-[#a855f7] shadow-[0_4px_20px_rgba(147,51,234,0.45)] transition-all duration-300 hover:scale-[1.02] active:scale-95"
               >
                 <span>Explore Guardian</span>
                 <ArrowRight className="w-3.5 h-3.5" />

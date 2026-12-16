@@ -6,19 +6,34 @@
   --color-guardian-purple-dark: #60319d;
   --color-guardian-purple-soft: #f2ecf9;
   --color-guardian-purple-muted: #eeecf5;
+  --color-guardian-violet: #9333ea;
+  --color-guardian-indigo: #4f46e5;
 
   --color-guardian-coral: #ff7a57;
   --color-guardian-coral-bright: #ff4312;
   --color-guardian-coral-soft: #fff2ee;
+  --color-guardian-amber: #ea580c;
+
+  --color-guardian-teal: #008ba3;
+  --color-guardian-slate-navy: #14263e;
+  --color-guardian-navy: #0d1527;
 
   --color-guardian-dark: #1c1636;
   --color-guardian-body: #35304c;
+  --color-guardian-plum: #524b6b;
+  --color-guardian-plum-muted: #716b89;
+  --color-guardian-plum-subtle: #8e8a9f;
   --color-guardian-muted: #727272;
   --color-guardian-gray: #adabb7;
+
   --color-guardian-border: #e1e1e5;
+  --color-guardian-border-soft: #e9e4f0;
+  --color-guardian-border-tint: #e5deee;
+  --color-guardian-border-muted: #e5e0ee;
 
   --color-guardian-bg: #ffffff;
   --color-guardian-bg-soft: #f8f6fc;
+  --color-guardian-surface: #faf8fd;
 
   --font-heading: "Ubuntu", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-sans: "Ubuntu", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;

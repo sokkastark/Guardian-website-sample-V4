@@ -1,4 +1,4 @@
-// Guardian Health Service — Master SCSS Architecture (itsguardian.com Light Theme)
+// Guardian Health Service — Master SCSS Architecture
 @use './abstracts/variables' as *;
 @use './abstracts/mixins' as *;
 @use './components/glass' as *;
@@ -16,26 +16,25 @@
 }
 
 html {
-  font-family: 'Ubuntu', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: #ffffff;
-  color: #1c1636;
+  font-family: $font-body;
+  background-color: $guardian-bg-root;
+  color: $guardian-dark;
 }
 
 body {
-  background-color: #ffffff;
-  color: #35304c;
-  font-family: 'Ubuntu', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: $guardian-bg-root;
+  color: $guardian-body;
+  font-family: $font-body;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Ubuntu', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: $font-heading;
   letter-spacing: -0.02em;
 }
 
-// Button styling matching itsguardian.com
 .btn-guardian-primary {
-  background-color: #7b3fc7;
-  color: #ffffff;
+  background-color: $guardian-purple;
+  color: $guardian-bg-root;
   border-radius: 46px;
   padding: 14px 28px;
   font-weight: 500;
@@ -44,18 +43,18 @@ h1, h2, h3, h4, h5, h6 {
   justify-content: center;
   gap: 8px;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 14px rgba(123, 63, 199, 0.25);
+  box-shadow: 0 4px 14px rgba($guardian-purple, 0.25);
 
   &:hover {
-    background-color: #9565d2;
-    box-shadow: 0 6px 20px rgba(123, 63, 199, 0.35);
+    background-color: $guardian-purple-light;
+    box-shadow: 0 6px 20px rgba($guardian-purple, 0.35);
     transform: translateY(-1px);
   }
 }
 
 .btn-guardian-coral {
-  background-color: #ff7a57;
-  color: #ffffff;
+  background-color: $guardian-coral;
+  color: $guardian-bg-root;
   border-radius: 46px;
   padding: 14px 28px;
   font-weight: 500;
@@ -64,19 +63,19 @@ h1, h2, h3, h4, h5, h6 {
   justify-content: center;
   gap: 8px;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 14px rgba(255, 122, 87, 0.25);
+  box-shadow: 0 4px 14px rgba($guardian-coral, 0.25);
 
   &:hover {
-    background-color: #ff4312;
-    box-shadow: 0 6px 20px rgba(255, 67, 18, 0.35);
+    background-color: $guardian-coral-bright;
+    box-shadow: 0 6px 20px rgba($guardian-coral-bright, 0.35);
     transform: translateY(-1px);
   }
 }
 
 .btn-guardian-secondary {
-  background-color: #ffffff;
-  color: #1c1636;
-  border: 1px solid #e1e1e5;
+  background-color: $guardian-bg-root;
+  color: $guardian-dark;
+  border: 1px solid $guardian-border;
   border-radius: 46px;
   padding: 14px 28px;
   font-weight: 500;
@@ -87,8 +86,8 @@ h1, h2, h3, h4, h5, h6 {
   transition: all 0.3s ease;
 
   &:hover {
-    background-color: #f2ecf9;
-    border-color: #7b3fc7;
-    color: #7b3fc7;
+    background-color: $guardian-purple-soft;
+    border-color: $guardian-purple;
+    color: $guardian-purple;
   }
 }

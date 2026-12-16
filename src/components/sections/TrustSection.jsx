@@ -33,10 +33,8 @@ export default function TrustSection() {
 
   return (
     <div id="trust-root" className="select-none">
-      {/* ─────────────────────────────────────────────────────────────
-          PART 1: TRUST & SECURITY FRAMEWORKS SECTION
-          ───────────────────────────────────────────────────────────── */}
-      <section id="trust" className="relative py-24 sm:py-28 bg-[#faf8fd] text-[#1c1636] overflow-hidden border-t border-[#ede7f6]">
+      {/* PART 1: TRUST & SECURITY FRAMEWORKS SECTION */}
+      <section id="trust" className="relative py-24 sm:py-28 bg-guardian-surface text-guardian-dark overflow-hidden border-t border-[#ede7f6]">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
           
           {/* Section Header: Left-aligned with CTA button */}
@@ -49,21 +47,21 @@ export default function TrustSection() {
               className="max-w-2xl"
             >
               {/* Eyebrow Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f3edf9] border border-[#7b3fc7]/25 text-[#7b3fc7] text-xs font-semibold tracking-wider uppercase mb-5 shadow-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#7b3fc7] animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f3edf9] border border-guardian-purple/25 text-guardian-purple text-xs font-semibold tracking-wider uppercase mb-5 shadow-xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-guardian-purple animate-pulse" />
                 <span>TRUST & SECURITY FRAMEWORKS</span>
               </div>
 
               {/* Headline */}
-              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1c1636] leading-[1.15] mb-4">
+              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-guardian-dark leading-[1.15] mb-4">
                 Built for healthcare.{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7b3fc7] via-[#9333ea] to-[#ff7a57]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-guardian-purple via-guardian-violet to-guardian-coral">
                   Trusted by healthcare organizations.
                 </span>
               </h2>
 
               {/* Subtitle */}
-              <p className="text-sm sm:text-base text-[#524b6b] leading-relaxed font-normal">
+              <p className="text-sm sm:text-base text-guardian-plum leading-relaxed font-normal">
                 Guardian adheres to the highest national healthcare standards for organizations and user data interoperability, and cybersecurity.
               </p>
             </motion.div>
@@ -78,7 +76,7 @@ export default function TrustSection() {
             >
               <Link
                 to="/company/security-trust"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#7b3fc7] via-[#8b5cf6] to-[#a855f7] hover:from-[#8b5cf6] hover:to-[#c084fc] shadow-[0_6px_28px_rgba(123,63,199,0.35)] hover:shadow-[0_8px_36px_rgba(123,63,199,0.5)] hover:scale-[1.02] active:scale-95 transition-all duration-300 group"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-guardian-purple via-[#8b5cf6] to-[#a855f7] hover:from-[#8b5cf6] hover:to-[#c084fc] shadow-[0_6px_28px_rgba(123,63,199,0.35)] hover:shadow-[0_8px_36px_rgba(123,63,199,0.5)] hover:scale-[1.02] active:scale-95 transition-all duration-300 group"
               >
                 <span>Our approach to security</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -95,7 +93,7 @@ export default function TrustSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.55, delay: idx * 0.1, ease: 'easeOut' }}
-                className="bg-white p-6 rounded-3xl border border-[#ede7f6] shadow-[0_8px_30px_rgba(28,22,54,0.05)] hover:border-[#7b3fc7]/40 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                className="bg-white p-6 rounded-3xl border border-[#ede7f6] shadow-[0_8px_30px_rgba(28,22,54,0.05)] hover:border-guardian-purple/40 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   {/* Logo Container */}
@@ -111,24 +109,24 @@ export default function TrustSection() {
                         <span className="text-2xl font-black text-[#dc2626]">HITRUST</span>
                       </div>
                     ) : (
-                      <div className="p-3 rounded-2xl bg-[#f2ecf9] text-[#7b3fc7]">
+                      <div className="p-3 rounded-2xl bg-guardian-purple-soft text-guardian-purple">
                         <ShieldCheck className="w-6 h-6" />
                       </div>
                     )}
                   </div>
 
                   {/* Name */}
-                  <h3 className="text-sm font-bold text-[#1c1636] mb-2 tracking-tight">
+                  <h3 className="text-sm font-bold text-guardian-dark mb-2 tracking-tight">
                     {cert.name}
                   </h3>
 
                   {/* Description */}
-                  <p className="text-xs text-[#524b6b] leading-relaxed">
+                  <p className="text-xs text-guardian-plum leading-relaxed">
                     {cert.desc}
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-[#f0edf7] text-[10px] font-mono text-[#7b3fc7] font-semibold">
+                <div className="mt-4 pt-3 border-t border-[#f0edf7] text-[10px] font-mono text-guardian-purple font-semibold">
                   {cert.badge}
                 </div>
               </motion.div>
@@ -138,15 +136,11 @@ export default function TrustSection() {
         </div>
       </section>
 
-      {/* ─────────────────────────────────────────────────────────────
-          PART 2: PRE-FOOTER CONVERSION BANNER
-          "Turn healthcare data into better action."
-          Matching Master Mockup (media_1789147654036.png)
-          ───────────────────────────────────────────────────────────── */}
+      {/* Pre-Footer Conversion Banner */}
       <section className="relative py-20 sm:py-24 bg-[#080511] text-white overflow-hidden">
         {/* Ambient atmospheric purple glows */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/2 right-1/4 w-[600px] h-[450px] bg-[#7b3fc7]/20 blur-[170px] rounded-full" />
+          <div className="absolute top-1/2 right-1/4 w-[600px] h-[450px] bg-guardian-purple/20 blur-[170px] rounded-full" />
           <div className="absolute bottom-0 left-1/4 w-[500px] h-[350px] bg-[#ec4899]/10 blur-[160px] rounded-full" />
           <div className="absolute inset-0 ambient-grid opacity-10" />
         </div>
@@ -164,14 +158,14 @@ export default function TrustSection() {
             >
               {/* Eyebrow */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-purple-200 text-xs font-semibold tracking-wider uppercase mb-5 backdrop-blur-md">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff7a57] animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-guardian-coral animate-pulse" />
                 <span>LET'S BUILD A HEALTHIER TOMORROW</span>
               </div>
 
               {/* Headline */}
               <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12] mb-5">
                 Turn healthcare data into{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-pink-200 to-[#ff7a57]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-pink-200 to-guardian-coral">
                   better action.
                 </span>
               </h2>

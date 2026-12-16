@@ -47,13 +47,13 @@ export default function NavDropdown({ item, isScrolled, currentPath }) {
         to={item.path}
         aria-haspopup={item.children ? 'true' : 'false'}
         aria-expanded={isOpen}
-        className={`group inline-flex items-center gap-1 px-3 py-1.5 text-xs xl:text-sm font-medium rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7b3fc7] ${
+        className={`group inline-flex items-center gap-1 px-3 py-1.5 text-xs xl:text-sm font-medium rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-guardian-purple ${
           parentActive
             ? isScrolled
-              ? 'bg-white text-[#7b3fc7] shadow-xs font-semibold'
+              ? 'bg-white text-guardian-purple shadow-xs font-semibold'
               : 'bg-white/25 text-white shadow-xs font-semibold'
             : isScrolled
-            ? 'text-[#35304c] hover:text-[#7b3fc7] hover:bg-white'
+            ? 'text-guardian-body hover:text-guardian-purple hover:bg-white'
             : 'text-white/90 hover:text-white hover:bg-white/15'
         }`}
       >
@@ -64,8 +64,8 @@ export default function NavDropdown({ item, isScrolled, currentPath }) {
               isOpen ? 'rotate-180' : ''
             } ${
               parentActive
-                ? isScrolled ? 'text-[#7b3fc7]' : 'text-white'
-                : isScrolled ? 'text-[#adabb7] group-hover:text-[#7b3fc7]' : 'text-white/60 group-hover:text-white'
+                ? isScrolled ? 'text-guardian-purple' : 'text-white'
+                : isScrolled ? 'text-guardian-gray group-hover:text-guardian-purple' : 'text-white/60 group-hover:text-white'
             }`}
           />
         )}
@@ -79,7 +79,7 @@ export default function NavDropdown({ item, isScrolled, currentPath }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
-            className="absolute top-full left-0 mt-2 w-72 max-h-[80vh] overflow-y-auto rounded-2xl bg-white/95 backdrop-blur-xl border border-[#e1e1e5] shadow-xl shadow-[#1c1636]/10 p-2 z-50"
+            className="absolute top-full left-0 mt-2 w-72 max-h-[80vh] overflow-y-auto rounded-2xl bg-white/95 backdrop-blur-xl border border-guardian-border shadow-xl shadow-guardian-dark/10 p-2 z-50"
           >
             <div className="flex flex-col gap-0.5">
               {item.children.map((child) => {
@@ -113,15 +113,15 @@ export default function NavDropdown({ item, isScrolled, currentPath }) {
                       }}
                       className={`flex items-center justify-between px-3 py-1.5 rounded-xl text-xs xl:text-sm font-medium transition-all ${
                         childActive
-                          ? 'bg-[#f2ecf9] text-[#7b3fc7] font-semibold'
+                          ? 'bg-guardian-purple-soft text-guardian-purple font-semibold'
                           : isOverview
-                          ? 'text-[#1c1636] hover:bg-[#f8f6fc] hover:text-[#7b3fc7] font-medium border-b border-[#e1e1e5]/60 mb-1 pb-2'
-                          : 'text-[#35304c] hover:bg-[#f8f6fc] hover:text-[#7b3fc7]'
+                          ? 'text-guardian-dark hover:bg-guardian-bg-soft hover:text-guardian-purple font-medium border-b border-guardian-border/60 mb-1 pb-2'
+                          : 'text-guardian-body hover:bg-guardian-bg-soft hover:text-guardian-purple'
                       }`}
                     >
                       <span>{child.label}</span>
                       {isOverview && (
-                        <span className="text-[10px] uppercase font-mono tracking-wider text-[#adabb7] bg-white px-1.5 py-0.5 rounded border border-[#e1e1e5]">
+                        <span className="text-[10px] uppercase font-mono tracking-wider text-guardian-gray bg-white px-1.5 py-0.5 rounded border border-guardian-border">
                           Landing
                         </span>
                       )}
@@ -139,11 +139,11 @@ export default function NavDropdown({ item, isScrolled, currentPath }) {
                               onClick={() => setIsOpen(false)}
                               className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
                                 subActive
-                                  ? 'bg-[#f2ecf9] text-[#7b3fc7] font-semibold'
-                                  : 'text-[#727272] hover:text-[#7b3fc7] hover:bg-[#f8f6fc]'
+                                  ? 'bg-guardian-purple-soft text-guardian-purple font-semibold'
+                                  : 'text-guardian-muted hover:text-guardian-purple hover:bg-guardian-bg-soft'
                               }`}
                             >
-                              <span className="text-[#adabb7]">↳</span>
+                              <span className="text-guardian-gray">↳</span>
                               <span>{sub.label}</span>
                             </Link>
                           );

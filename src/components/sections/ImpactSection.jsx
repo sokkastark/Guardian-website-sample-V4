@@ -52,10 +52,7 @@ export default function ImpactSection() {
       id="experience" 
       className="relative py-24 sm:py-28 lg:py-32 bg-[#090614] text-white overflow-hidden select-none"
     >
-      {/* ─────────────────────────────────────────────────────────────
-          CINEMATIC CLINICIAN BACKGROUND PHOTOGRAPHY
-          Doctor looking up-right towards the future of healthcare
-          ───────────────────────────────────────────────────────────── */}
+      {/* CINEMATIC CLINICIAN BACKGROUND PHOTOGRAPHY — Doctor looking up-right towards the future of healthcare */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <img
           src="/images/experience-doctor.jpg"
@@ -79,9 +76,7 @@ export default function ImpactSection() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
-          {/* ─────────────────────────────────────────────────────────────
-              LEFT COLUMN: Narrative, 4 Horizontal Feature Badges & CTA
-              ───────────────────────────────────────────────────────────── */}
+          {/* LEFT COLUMN: Narrative, 4 Horizontal Feature Badges & CTA */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -91,14 +86,14 @@ export default function ImpactSection() {
           >
             {/* Eyebrow Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-purple-200 text-xs font-semibold tracking-wider uppercase mb-6 backdrop-blur-md shadow-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff7a57] animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-guardian-coral animate-pulse" />
               <span>OUR EXPERIENCE</span>
             </div>
 
             {/* Headline */}
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6 drop-shadow-md">
               Healthcare experience that{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-pink-200 to-[#ff7a57]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-pink-200 to-guardian-coral">
                 delivers results.
               </span>
             </h2>
@@ -117,7 +112,7 @@ export default function ImpactSection() {
                     key={idx}
                     className="flex flex-col items-center text-center p-3 rounded-xl bg-white/[0.06] border border-white/10 backdrop-blur-md hover:bg-white/[0.12] transition-colors"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-[#7b3fc7]/30 text-purple-200 flex items-center justify-center mb-2">
+                    <div className="w-8 h-8 rounded-lg bg-guardian-purple/30 text-purple-200 flex items-center justify-center mb-2">
                       <Icon className="w-4 h-4" />
                     </div>
                     <span className="text-[11px] font-semibold text-white/90 leading-tight">
@@ -131,17 +126,14 @@ export default function ImpactSection() {
             {/* CTA Button */}
             <Link
               to="/company#about"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#7b3fc7] via-[#8b5cf6] to-[#a855f7] hover:from-[#8b5cf6] hover:to-[#c084fc] shadow-[0_6px_28px_rgba(147,51,234,0.55)] hover:shadow-[0_8px_36px_rgba(147,51,234,0.75)] hover:scale-[1.02] active:scale-95 transition-all duration-300 group"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-guardian-purple via-[#8b5cf6] to-[#a855f7] hover:from-[#8b5cf6] hover:to-[#c084fc] shadow-[0_6px_28px_rgba(147,51,234,0.55)] hover:shadow-[0_8px_36px_rgba(147,51,234,0.75)] hover:scale-[1.02] active:scale-95 transition-all duration-300 group"
             >
               <span>Explore our approach</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </motion.div>
 
-          {/* ─────────────────────────────────────────────────────────────
-              RIGHT COLUMN: 3 Stacked Frosted Glass Metric Cards
-              Directly reproducing Master Mockup!
-              ───────────────────────────────────────────────────────────── */}
+          {/* Right Column: Metric Cards */}
           <motion.div
             initial={{ opacity: 0, y: 36 }}
             whileInView={{ opacity: 1, y: 0 }}

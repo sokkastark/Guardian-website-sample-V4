@@ -28,9 +28,9 @@ export default function RibbonStepCard({
   label = 'STEP',
   title = '',
   desc = '',
-  ribbonBg = 'bg-[#7b3fc7]',
+  ribbonBg = 'bg-guardian-purple',
   foldColor = '#4c1d95',
-  numberColor = 'text-[#7b3fc7]',
+  numberColor = 'text-guardian-purple',
   delay,
   index = 0,
   minHeight = 'min-h-[210px] sm:min-h-[220px]',
@@ -48,10 +48,7 @@ export default function RibbonStepCard({
       transition={{ duration: 0.5, ease: 'easeOut', delay: animationDelay }}
       className={`relative group transition-all duration-300 hover:-translate-y-1 h-full flex flex-col ${className}`}
     >
-      {/* ─────────────────────────────────────────────────────────────
-          LAYER 3: RIBBON SHADOW TRIANGLE SHAPE (BACK LAYER - z-0)
-          Tucked behind both the card and the ribbon overhang.
-          ───────────────────────────────────────────────────────────── */}
+      {/* LAYER 3: RIBBON SHADOW TRIANGLE SHAPE (BACK LAYER - z-0) — Tucked behind both the card and the ribbon overhang. */}
       <svg 
         className="absolute -right-[16px] top-[48px] w-[18px] h-[18px] z-0 pointer-events-none filter drop-shadow-[1px_2px_3px_rgba(0,0,0,0.3)]" 
         viewBox="0 0 18 18"
@@ -59,15 +56,10 @@ export default function RibbonStepCard({
         <polygon points="0,0 18,0 0,18" fill={foldColor} />
       </svg>
 
-      {/* ─────────────────────────────────────────────────────────────
-          LAYER 2: WHITE CARD BODY (MIDDLE LAYER - z-10)
-          ───────────────────────────────────────────────────────────── */}
-      <div className={`relative z-10 bg-white rounded-[22px] border border-[#e5e0ee] shadow-[0_10px_30px_rgba(28,22,54,0.06)] group-hover:shadow-[0_18px_40px_rgba(28,22,54,0.12)] transition-shadow duration-300 pt-3 pb-5 px-5 ${minHeight} flex flex-col justify-between overflow-visible h-full flex-1`}>
+      {/* LAYER 2: WHITE CARD BODY (MIDDLE LAYER - z-10) */}
+      <div className={`relative z-10 bg-white rounded-[22px] border border-guardian-border-muted shadow-[0_10px_30px_rgba(28,22,54,0.06)] group-hover:shadow-[0_18px_40px_rgba(28,22,54,0.12)] transition-shadow duration-300 pt-3 pb-5 px-5 ${minHeight} flex flex-col justify-between overflow-visible h-full flex-1`}>
         
-        {/* ─────────────────────────────────────────────────────────────
-            LAYER 1: RIBBON BAR HEADER (FRONT LAYER - z-30)
-            Sits on top of the card and overhanging the right edge.
-            ───────────────────────────────────────────────────────────── */}
+        {/* LAYER 1: RIBBON BAR HEADER (FRONT LAYER - z-30) — Sits on top of the card and overhanging the right edge. */}
         <div className="relative -mx-5 mt-1 mb-4 z-30">
           <div className="relative flex items-center pl-1">
             {/* Left Circular Ring Collar Badge */}
@@ -92,17 +84,17 @@ export default function RibbonStepCard({
         ) : (
           <div className="flex-1 flex flex-col justify-start pt-0.5">
             {Icon && (
-              <div className="w-8 h-8 rounded-lg bg-[#7b3fc7]/10 text-[#7b3fc7] flex items-center justify-center mb-2.5">
+              <div className="w-8 h-8 rounded-lg bg-guardian-purple/10 text-guardian-purple flex items-center justify-center mb-2.5">
                 <Icon className="w-4 h-4" />
               </div>
             )}
             {title && (
-              <h3 className="text-sm sm:text-base font-extrabold text-[#1c1636] mb-1.5 leading-snug group-hover:text-[#7b3fc7] transition-colors">
+              <h3 className="text-sm sm:text-base font-extrabold text-guardian-dark mb-1.5 leading-snug group-hover:text-guardian-purple transition-colors">
                 {title}
               </h3>
             )}
             {desc && (
-              <p className="text-[11.5px] text-[#524b6b] leading-relaxed font-normal">
+              <p className="text-[11.5px] text-guardian-plum leading-relaxed font-normal">
                 {desc}
               </p>
             )}

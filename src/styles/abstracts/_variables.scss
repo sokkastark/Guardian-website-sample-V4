@@ -9,27 +9,39 @@ $guardian-purple-soft: #f2ecf9;
 $guardian-purple-muted: #eeecf5;
 $guardian-purple-glow: rgba(123, 63, 199, 0.15);
 
-// Brand Accent Corals
+// Brand Accent Corals & Secondary Palette
 $guardian-coral: #ff7a57;
 $guardian-coral-bright: #ff4312;
 $guardian-coral-soft: #fff2ee;
+$guardian-amber: #ea580c;
+$guardian-indigo: #4f46e5;
+$guardian-violet: #9333ea;
+$guardian-teal: #008ba3;
+$guardian-navy: #0d1527;
+$guardian-slate-navy: #14263e;
 
-// Typography & Contrast Headings (from itsguardian.com)
-$guardian-dark: #1c1636;       // Heading 1, 2, 3 color (deep obsidian violet)
-$guardian-body: #35304c;       // Body text color (slate purple)
-$guardian-muted: #727272;      // Muted caption gray
-$guardian-gray: #adabb7;       // Light caption / meta gray
+// Typography & Contrast Headings
+$guardian-dark: #1c1636;
+$guardian-body: #35304c;
+$guardian-plum: #524b6b;
+$guardian-plum-muted: #716b89;
+$guardian-plum-subtle: #8e8a9f;
+$guardian-muted: #727272;
+$guardian-gray: #adabb7;
 
-// Canvas & Surface Backgrounds (100% Light Theme)
+// Canvas & Surface Backgrounds
 $guardian-bg-root: #ffffff;
 $guardian-bg-soft: #f8f6fc;
+$guardian-surface: #faf8fd;
 $guardian-bg-lavender: #f2ecf9;
 $guardian-bg-card: #ffffff;
 $guardian-bg-coral-tint: #fff2ee;
 
 // Borders & Dividers
 $guardian-border: #e1e1e5;
-$guardian-border-soft: #eeecf5;
+$guardian-border-soft: #e9e4f0;
+$guardian-border-tint: #e5deee;
+$guardian-border-muted: #e5e0ee;
 $guardian-border-purple: rgba(123, 63, 199, 0.2);
 
 // Glass Surfaces (Frosted White on Light Background)

@@ -1,311 +1,45 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Users, 
-  Award, 
-  ArrowRight, 
+import {
+  Users,
+  Award,
+  ArrowRight,
   ArrowLeft,
-  ChevronLeft, 
-  ChevronRight, 
-  Pause, 
-  Play, 
-  Code2, 
-  Compass, 
-  ShieldCheck, 
-  Stethoscope, 
-  BarChart3, 
-  Globe, 
-  Workflow, 
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+  Code2,
+  Globe,
   X,
   ArrowUpRight
 } from 'lucide-react';
+import { executiveConstellation, onsiteTeam, offshoreTeam } from '../../data/team';
 
-/* ─────────────────────────────────────────────────────────────
-   1. EXECUTIVE LEADERSHIP CONSTELLATION (Slide 1)
-   Optimized compact 1100 x 640 coordinate system for 100vh fit
-   ───────────────────────────────────────────────────────────── */
-export const executiveConstellation = [
-  {
-    id: 'sandeep-bajaj',
-    name: 'Dr. Sandeep Bajaj, MD',
-    role: 'Clinical Leadership',
-    discipline: 'Clinical Vision & Governance',
-    tagline: 'Bringing clinical insight to real-world solutions.',
-    icon: Stethoscope,
-    image: '/images/team/Sandeep Bajaj, MD.png',
-    credentials: 'Board-Certified Interventional Cardiologist & Internist',
-    experience: '35+ Years Healthcare Practice',
-    bio: 'Board-certified cardiologist and healthcare operator leading Guardian’s mission to connect clinical insight with frontline action. Guides clinical governance and long-term strategic direction.',
-    quote: 'Healthcare technology is only valuable when it serves the clinicians and patients living with its results.',
-    // Top-Center
-    cx: 550,
-    cy: 82,
-    textSide: 'right',
-    badgePos: 'bottom-right',
-    spokeControl: { x: 550, y: 175 }
-  },
-  {
-    id: 'richard-cairl',
-    name: 'Richard Cairl, PhD',
-    role: 'Quality & Analytics',
-    discipline: 'Clinical Systems & Medicare Advantage',
-    tagline: 'Turning data into better outcomes.',
-    icon: BarChart3,
-    image: '/images/team/Richard Cairl, PhD.jpg',
-    credentials: 'PhD Healthcare Systems Researcher',
-    experience: '30+ Years Clinical Operations',
-    bio: 'Focuses on scaling Medicare Advantage quality performance and structured care interventions. Bridges empirical data with patient-centered community outcomes.',
-    quote: 'Sustainable healthcare relies on structured, empathetic community workflows.',
-    // Top-Right
-    cx: 820,
-    cy: 155,
-    textSide: 'right',
-    badgePos: 'bottom-left',
-    spokeControl: { x: 710, y: 220 }
-  },
-  {
-    id: 'vikram-saini',
-    name: 'Vikram Saini, MD',
-    role: 'Governance & Compliance',
-    discipline: 'Governance & Compliance',
-    tagline: 'Ensuring regulatory integrity and trust.',
-    icon: ShieldCheck,
-    image: '/images/team/Vikram Saini.png',
-    credentials: 'Physician & Healthcare Legal Counsel',
-    experience: 'Regulatory Risk & Governance',
-    bio: 'Guides healthcare regulatory compliance, HIPAA privacy, and risk contracts. Unites clinical understanding with rigorous legal governance.',
-    quote: 'Uncompromising compliance protects both patient trust and organizational health.',
-    // Middle-Right
-    cx: 855,
-    cy: 320,
-    textSide: 'right',
-    badgePos: 'bottom-left',
-    spokeControl: { x: 715, y: 320 }
-  },
-  {
-    id: 'david-weavil',
-    name: 'David Weavil',
-    role: 'Strategic Advisory',
-    discipline: 'Growth & Strategic Advisory',
-    tagline: 'Expanding access to what’s possible.',
-    icon: Compass,
-    image: '/images/team/David Weavil.png',
-    credentials: 'Diagnostics Industry Leader & Advisor',
-    experience: '30+ Years Diagnostics Leadership',
-    bio: 'Senior healthcare advisor guiding commercial market expansion and strategic partnerships. Helps bridge diagnostic innovation with clinical practice.',
-    quote: 'True innovation bridges the gap between laboratory insight and clinic reality.',
-    // Bottom-Center
-    cx: 550,
-    cy: 555,
-    textSide: 'right',
-    badgePos: 'bottom-right',
-    spokeControl: { x: 550, y: 465 }
-  },
-  {
-    id: 'joseph-macau',
-    name: 'Joseph Macau, CGMA',
-    role: 'Finance & Governance',
-    discipline: 'Finance & Fiscal Governance',
-    tagline: 'Connecting clinical impact with fiscal sustainability.',
-    icon: Users,
-    image: '/images/team/Joseph Macau, CGMA.png',
-    credentials: 'Chartered Global Management Accountant',
-    experience: '25+ Years Healthcare Economics',
-    bio: 'Oversees financial architecture, risk modeling, and capital allocation. Secures sustainable economics across risk-bearing healthcare partnerships.',
-    quote: 'Aligning clinical performance with fiscal viability secures lasting care models.',
-    // Bottom-Left
-    cx: 280,
-    cy: 485,
-    textSide: 'left',
-    badgePos: 'bottom-right',
-    spokeControl: { x: 390, y: 420 }
-  },
-  {
-    id: 'ganesh-ramachandran',
-    name: 'Ganesh Ramachandran',
-    role: 'Operations & Service Delivery',
-    discipline: 'Operations & Service Delivery',
-    tagline: 'Ensuring operational discipline in healthtech delivery.',
-    icon: Workflow,
-    image: '/images/team/Ganesh Ramachandran.png',
-    credentials: 'Cross-Functional Healthtech Operator',
-    experience: '25+ Years Healthtech Interface',
-    bio: 'Directs service delivery, operational discipline, and client success across provider networks. Ensures high-reliability execution across healthcare client deployments.',
-    quote: 'Rigorous process discipline makes advanced healthcare software truly work.',
-    // Middle-Left
-    cx: 245,
-    cy: 320,
-    textSide: 'left',
-    badgePos: 'bottom-right',
-    spokeControl: { x: 385, y: 320 }
+function getMemberListForGroup(group) {
+  if (group === 'onsite') {
+    return onsiteTeam.map((m) => ({
+      ...m,
+      discipline: m.domain,
+      experience: 'Onsite Team',
+      credentials: m.domain,
+      _group: 'onsite',
+    }));
   }
-];
-
-/* ─────────────────────────────────────────────────────────────
-   2. ONSITE TEAM (Slide 2)
-   ───────────────────────────────────────────────────────────── */
-export const onsiteTeam = [
-  {
-    id: 'jessica-lopez',
-    name: 'Jessica Lopez',
-    role: 'Director of Healthcare IT Operations',
-    domain: 'IT Operations & Delivery',
-    image: '/images/team/onsite/Jessica Lopez.png',
-    initials: 'JL',
-    bio: 'Coordinates healthcare IT operations and technology delivery. Bridges operational requirements and technical teams to support effective implementation and ongoing service delivery.'
-  },
-  {
-    id: 'jairo-rodriguez',
-    name: 'Jairo R. Rodriguez',
-    role: 'Senior Software Architect Engineer',
-    domain: 'Software Architecture & Systems',
-    image: '/images/team/onsite/Jairo Rodriguez.png',
-    initials: 'JR',
-    bio: 'Designs software architecture and technical solutions to support Guardian’s application ecosystem. Helps maintain scalable systems and translate complex requirements into practical engineering designs.'
-  },
-  {
-    id: 'joshua-chumley',
-    name: 'Joshua Chumley',
-    role: 'Data Analyst',
-    domain: 'Analytics & Healthcare Insights',
-    image: '/images/team/onsite/Joshua Chumley.png',
-    initials: 'JC',
-    bio: 'Analyzes healthcare and operational data to uncover useful insights. Supports data-driven decisions through data interpretation, reporting, and analytical workflows.'
-  },
-  {
-    id: 'jose-santos',
-    name: 'Jose Santos',
-    role: 'Senior Data Architect',
-    domain: 'Data Architecture & Modeling',
-    image: '/images/team/onsite/Jose Santos.png',
-    initials: 'JS',
-    bio: 'Shapes data architecture to support reliable, consistent, and accessible information across systems. Helps establish the foundations for effective data integration and analytics.'
-  },
-  {
-    id: 'carmen-penna',
-    name: 'Carmen Penna',
-    role: 'Senior Business Analyst',
-    domain: 'Business Analysis & Requirements',
-    image: '/images/team/onsite/Carmen Penna.jpg',
-    initials: 'CP',
-    bio: 'Translates business and stakeholder requirements into clear functional specifications. Works across teams to align application capabilities with operational needs.'
-  },
-  {
-    id: 'sheila-haley',
-    name: 'Sheila R. Haley',
-    role: 'Senior Data Management Analyst / Test Specialist',
-    domain: 'Data Quality & Verification',
-    image: '/images/team/onsite/Sheila Haley.jpg',
-    initials: 'SH',
-    bio: 'Supports data quality, management, and application testing. Helps identify inconsistencies and verify that solutions meet expected functional and data requirements.'
+  if (group === 'offshore') {
+    return offshoreTeam.map((m) => ({
+      ...m,
+      discipline: m.domain,
+      experience: 'Offshore Engineering',
+      credentials: m.domain,
+      _group: 'offshore',
+    }));
   }
-];
-
-/* ─────────────────────────────────────────────────────────────
-   3. OFFSHORE ENGINEERING & DEVELOPMENT TEAM (On-Demand View)
-   ───────────────────────────────────────────────────────────── */
-export const offshoreTeam = [
-  {
-    id: 'raghavendra-tg',
-    name: 'Raghavendra TG',
-    role: 'Engineering Manager',
-    domain: 'Engineering Leadership',
-    image: '/images/team/offshore/Raghavendra TG.png',
-    initials: 'RT',
-    tagline: 'Engineering Leadership & Delivery',
-    bio: 'Leads engineering execution across Guardian’s software development initiatives. Coordinates technical delivery and helps align engineering priorities with product and business objectives.'
-  },
-  {
-    id: 'rajiv-jose',
-    name: 'Rajiv Jose',
-    role: 'Senior Technical Lead',
-    domain: 'Technical Governance',
-    image: '/images/team/offshore/Rajiv.png',
-    initials: 'RJ',
-    tagline: 'Quality & Architectural Oversight',
-    bio: 'Guides technical implementation and supports engineering decisions across development projects. Helps maintain code quality, consistency, and reliable delivery.'
-  },
-  {
-    id: 'suhil-mushtaq',
-    name: 'Suhil Mushtaq',
-    role: 'Technical Lead',
-    domain: 'Architecture & Development',
-    image: '/images/team/offshore/Suhail Mushtaq.png',
-    initials: 'SM',
-    tagline: 'Full-Stack Architecture & Standards',
-    bio: 'Coordinates technical implementation and guides development activities within the team. Helps resolve complex technical challenges and maintain consistent engineering standards.'
-  },
-  {
-    id: 'abinash-mishra',
-    name: 'Abinash Mishra',
-    role: 'Senior Software Engineer',
-    domain: 'Application Engineering',
-    image: '/images/team/offshore/Abinash Mishra.png',
-    initials: 'AM',
-    tagline: 'Platform & Feature Development',
-    bio: 'Develops and enhances Guardian’s software applications and platform capabilities. Contributes to implementing features, resolving technical issues, and improving application reliability.'
-  },
-  {
-    id: 'sokkanathan-k',
-    name: 'Sokkanathan K',
-    role: 'Senior Designer',
-    domain: 'UI/UX & Product Design',
-    image: '/images/team/offshore/Sokkanathan K.png',
-    initials: 'SK',
-    tagline: 'Healthcare Experience & Interface Systems',
-    bio: 'Designs user experiences and interfaces for Guardian’s healthcare applications. Collaborates with product and engineering teams to turn complex healthcare workflows into clear, usable experiences.'
-  },
-  {
-    id: 'nalamati-lakshmi',
-    name: 'Nalamati Vara Lakshmi',
-    role: 'Senior Tester Engineer',
-    domain: 'Quality Assurance & Testing',
-    image: '/images/team/offshore/Nalamati Vara Lakshmi.png',
-    initials: 'NL',
-    tagline: 'Quality Assurance & Automated Testing',
-    bio: 'Tests application functionality and verifies that software behaves as expected. Identifies defects and supports the delivery of dependable software releases.'
-  },
-  {
-    id: 'apoorva-sm',
-    name: 'Apoorva SM',
-    role: 'Engineering Operation Coordinator',
-    domain: 'Engineering Operations',
-    image: '/images/team/offshore/Apoorva SM.png',
-    initials: 'AS',
-    tagline: 'Operational Execution & Tracking',
-    bio: 'Coordinates engineering activities and supports the smooth execution of development operations. Helps maintain alignment across tasks, teams, and delivery processes.'
-  },
-  {
-    id: 'balaji-devendiran',
-    name: 'Balaji Devendiran',
-    role: 'Senior SQL Developer',
-    domain: 'Database & Data Operations',
-    image: '/images/team/offshore/Balaji D.png',
-    initials: 'BD',
-    tagline: 'Query & Schema Optimization',
-    bio: 'Develops and optimizes database queries, stored procedures, and data operations. Helps ensure efficient data access and reliable database performance.'
-  },
-  {
-    id: 'yashwanth-kumar',
-    name: 'Yashwanth Vittal Kumar',
-    role: 'Software Developer',
-    domain: 'Feature Engineering',
-    image: '/images/team/offshore/Yashwanth V.png',
-    initials: 'YK',
-    tagline: 'Component & Systems Development',
-    bio: 'Builds and maintains application features and software components. Contributes to implementing product requirements and improving existing functionality.'
-  },
-  {
-    id: 'darshan-umesha',
-    name: 'Darshan Umesha',
-    role: 'Junior Software Developer',
-    domain: 'Application Development',
-    image: '/images/team/offshore/Darshan U.png',
-    initials: 'DU',
-    tagline: 'Application Support & Enhancements',
-    bio: 'Contributes to application development, feature implementation, and software maintenance. Works with the engineering team to improve existing functionality and deliver product enhancements.'
-  }
-];
+  return executiveConstellation.map((m) => ({
+    ...m,
+    _group: 'executive',
+  }));
+}
 
 export default function UnifiedLeadershipCarousel() {
   // Current active slide: 0 = Executive Leadership (Radial Constellation), 1 = Onsite Team, 2 = Offshore Team (On Demand)
@@ -357,55 +91,31 @@ export default function UnifiedLeadershipCarousel() {
     setActiveSlide(1);
   };
 
-  // ─── MODAL NAVIGATION HELPERS (Executive, Onsite, Offshore) ───
-  const getMemberListForGroup = (group) => {
-    if (group === 'onsite') {
-      return onsiteTeam.map((m) => ({
-        ...m,
-        discipline: m.domain,
-        experience: 'Onsite Team',
-        credentials: m.domain,
-        _group: 'onsite',
-      }));
-    }
-    if (group === 'offshore') {
-      return offshoreTeam.map((m) => ({
-        ...m,
-        discipline: m.domain,
-        experience: 'Offshore Engineering',
-        credentials: m.domain,
-        _group: 'offshore',
-      }));
-    }
-    return executiveConstellation.map((m) => ({
-      ...m,
-      _group: 'executive',
-    }));
-  };
-
   const currentGroup = focusedMember?._group || (
     executiveConstellation.some((m) => m.id === focusedMember?.id) ? 'executive' :
     onsiteTeam.some((m) => m.id === focusedMember?.id) ? 'onsite' : 'offshore'
   );
 
-  const currentGroupList = focusedMember ? getMemberListForGroup(currentGroup) : [];
+  const currentGroupList = useMemo(
+    () => (focusedMember ? getMemberListForGroup(currentGroup) : []),
+    [focusedMember, currentGroup]
+  );
   const currentMemberIndex = focusedMember ? currentGroupList.findIndex((m) => m.id === focusedMember.id) : -1;
 
-  const handlePrevMember = (e) => {
+  const handlePrevMember = useCallback((e) => {
     if (e) e.stopPropagation();
     if (currentMemberIndex === -1 || currentGroupList.length === 0) return;
     const newIndex = (currentMemberIndex - 1 + currentGroupList.length) % currentGroupList.length;
     setFocusedMember(currentGroupList[newIndex]);
-  };
+  }, [currentMemberIndex, currentGroupList]);
 
-  const handleNextMember = (e) => {
+  const handleNextMember = useCallback((e) => {
     if (e) e.stopPropagation();
     if (currentMemberIndex === -1 || currentGroupList.length === 0) return;
     const newIndex = (currentMemberIndex + 1) % currentGroupList.length;
     setFocusedMember(currentGroupList[newIndex]);
-  };
+  }, [currentMemberIndex, currentGroupList]);
 
-  // Keyboard navigation for individual profile modal (ArrowLeft, ArrowRight, Escape)
   useEffect(() => {
     if (!focusedMember) return;
     const handleModalKeyDown = (e) => {
@@ -419,7 +129,7 @@ export default function UnifiedLeadershipCarousel() {
     };
     window.addEventListener('keydown', handleModalKeyDown);
     return () => window.removeEventListener('keydown', handleModalKeyDown);
-  }, [focusedMember, currentMemberIndex, currentGroupList]);
+  }, [focusedMember, handlePrevMember, handleNextMember]);
 
   return (
     <section 
@@ -427,17 +137,17 @@ export default function UnifiedLeadershipCarousel() {
       className="relative py-6 sm:py-8 lg:py-10 bg-[#090514] text-white overflow-hidden scroll-mt-20"
       aria-label="Leadership & Team Organization"
     >
-      {/* ── AMBIENT BACKGROUND GLOWS ── */}
+      {/* AMBIENT BACKGROUND GLOWS */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-40 left-1/4 w-[500px] h-[500px] bg-[#7b3fc7]/15 rounded-full blur-[140px]" />
+        <div className="absolute -top-40 left-1/4 w-[500px] h-[500px] bg-guardian-purple/15 rounded-full blur-[140px]" />
         <div className="absolute top-1/2 -right-40 w-[500px] h-[500px] bg-[#3b82f6]/10 rounded-full blur-[160px]" />
-        <div className="absolute -bottom-40 left-1/3 w-[450px] h-[450px] bg-[#ff7a57]/8 rounded-full blur-[140px]" />
+        <div className="absolute -bottom-40 left-1/3 w-[450px] h-[450px] bg-guardian-coral/8 rounded-full blur-[140px]" />
         <div className="absolute inset-0 ambient-grid opacity-10" />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         
-        {/* ── TOP BAR: Unified Header + Carousel Controls (Side-by-side to save height) ── */}
+        {/* TOP BAR: Unified Header + Carousel Controls (Side-by-side to save height) */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4 sm:mb-6">
           <div className="max-w-xl text-left">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1e1338] border border-purple-500/30 text-purple-200 text-[11px] font-semibold tracking-wider uppercase mb-1.5 backdrop-blur-md shadow-xs">
@@ -447,7 +157,7 @@ export default function UnifiedLeadershipCarousel() {
 
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
               The people behind{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#c084fc] via-[#a855f7] to-[#ff7a57]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#c084fc] via-[#a855f7] to-guardian-coral">
                 every breakthrough.
               </span>
             </h2>
@@ -467,7 +177,7 @@ export default function UnifiedLeadershipCarousel() {
                 onClick={() => setActiveSlide(0)}
                 className={`relative overflow-hidden px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                   activeSlide === 0
-                    ? 'bg-gradient-to-r from-[#7b3fc7] to-[#6366f1] text-white shadow-md'
+                    ? 'bg-gradient-to-r from-guardian-purple to-[#6366f1] text-white shadow-md'
                     : 'text-purple-200/70 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
@@ -491,7 +201,7 @@ export default function UnifiedLeadershipCarousel() {
                 onClick={() => setActiveSlide(1)}
                 className={`relative overflow-hidden px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                   activeSlide === 1
-                    ? 'bg-gradient-to-r from-[#7b3fc7] to-[#6366f1] text-white shadow-md'
+                    ? 'bg-gradient-to-r from-guardian-purple to-[#6366f1] text-white shadow-md'
                     : 'text-purple-200/70 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
@@ -512,7 +222,7 @@ export default function UnifiedLeadershipCarousel() {
 
               {/* Tab 2 (Shown when Offshore active) */}
               {activeSlide === 2 && (
-                <div className="relative overflow-hidden flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#ff7a57] to-[#ec4899] text-white text-xs sm:text-sm font-semibold shadow-md animate-in fade-in duration-300">
+                <div className="relative overflow-hidden flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-guardian-coral to-[#ec4899] text-white text-xs sm:text-sm font-semibold shadow-md animate-in fade-in duration-300">
                   <Code2 className="w-3.5 h-3.5" />
                   <span>Offshore Engineering</span>
 
@@ -566,7 +276,7 @@ export default function UnifiedLeadershipCarousel() {
 
         </div>
 
-        {/* ── CAROUSEL SLIDES CONTAINER (Unified consistent height across all 3 slides: 670px) ── */}
+        {/* CAROUSEL SLIDES CONTAINER (Unified consistent height across all 3 slides: 670px) */}
         <div 
           className="relative w-full min-h-0 lg:h-[670px]"
           onMouseEnter={() => setIsCardHovered(true)}
@@ -586,7 +296,7 @@ export default function UnifiedLeadershipCarousel() {
                 transition={{ duration: 0.35, ease: 'easeOut' }}
                 className="w-full h-full flex flex-col justify-center"
               >
-                {/* ── DESKTOP: RADIAL CONSTELLATION STAGE (Spacious 610px stage) ── */}
+                {/* DESKTOP: RADIAL CONSTELLATION STAGE (Spacious 610px stage) */}
                 <div className="hidden lg:block relative w-full h-[610px] max-w-[1080px] mx-auto select-none">
 
                   {/* SVG Connector Spokes radiating from Central Hub (550, 320) */}
@@ -651,13 +361,13 @@ export default function UnifiedLeadershipCarousel() {
                     })}
                   </svg>
 
-                  {/* ── CENTER HUB: Compact Guardian Glass Sphere ── */}
+                  {/* CENTER HUB: Compact Guardian Glass Sphere */}
                   <div 
                     className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-auto"
                     style={{ width: '196px', height: '196px' }}
                   >
                     {/* Outer Halo Glow */}
-                    <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-[#7b3fc7]/40 via-[#3b82f6]/30 to-[#a855f7]/40 blur-xl animate-pulse-subtle pointer-events-none" />
+                    <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-guardian-purple/40 via-[#3b82f6]/30 to-[#a855f7]/40 blur-xl animate-pulse-subtle pointer-events-none" />
 
                     {/* Glowing Border Rings */}
                     <div className="w-full h-full rounded-full p-1.5 bg-gradient-to-tr from-purple-500/50 via-blue-500/30 to-purple-400/50 border border-purple-400/60 shadow-[0_0_40px_rgba(123,63,199,0.45)]">
@@ -686,7 +396,7 @@ export default function UnifiedLeadershipCarousel() {
                     </div>
                   </div>
 
-                  {/* ── SATELLITE NODES ── */}
+                  {/* SATELLITE NODES */}
                   {executiveConstellation.map((sat) => {
                     const isHovered = hoveredConstellationId === sat.id;
                     const IconComponent = sat.icon;
@@ -724,7 +434,7 @@ export default function UnifiedLeadershipCarousel() {
                         <div className="relative w-full h-full transition-transform duration-300 group-hover:scale-105">
                           <div className={`w-[66px] h-[66px] rounded-full p-0.5 transition-all duration-300 ${
                             isHovered 
-                              ? 'bg-gradient-to-tr from-[#ff7a57] via-[#a855f7] to-[#38bdf8] shadow-[0_0_25px_rgba(168,85,247,0.7)]' 
+                              ? 'bg-gradient-to-tr from-guardian-coral via-[#a855f7] to-[#38bdf8] shadow-[0_0_25px_rgba(168,85,247,0.7)]' 
                               : 'bg-purple-500/40 shadow-[0_0_15px_rgba(123,63,199,0.35)]'
                           }`}>
                             <div className="w-full h-full rounded-full overflow-hidden bg-[#160d33]">
@@ -740,7 +450,7 @@ export default function UnifiedLeadershipCarousel() {
                           {/* Domain Badge */}
                           <div className={`absolute ${
                             sat.badgePos === 'bottom-left' ? 'bottom-0 left-0 -translate-x-1 translate-y-1' : 'bottom-0 right-0 translate-x-1 translate-y-1'
-                          } w-5.5 h-5.5 rounded-full bg-[#181133] border border-purple-400/60 shadow-lg flex items-center justify-center text-purple-200 group-hover:bg-[#7b3fc7] group-hover:text-white transition-all duration-200 z-10`}>
+                          } w-5.5 h-5.5 rounded-full bg-[#181133] border border-purple-400/60 shadow-lg flex items-center justify-center text-purple-200 group-hover:bg-guardian-purple group-hover:text-white transition-all duration-200 z-10`}>
                             <IconComponent className="w-2.5 h-2.5" />
                           </div>
                         </div>
@@ -768,7 +478,7 @@ export default function UnifiedLeadershipCarousel() {
                   })}
                 </div>
 
-                {/* ── MOBILE / TABLET ADAPTATION (block lg:hidden) ── */}
+                {/* MOBILE / TABLET ADAPTATION (block lg:hidden) */}
                 <div className="block lg:hidden my-2">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {executiveConstellation.map((sat) => {
@@ -817,7 +527,7 @@ export default function UnifiedLeadershipCarousel() {
                 {/* Onsite Header Bar */}
                 <div className="mb-2.5 flex items-center justify-between gap-3 border-b border-purple-500/20 pb-2">
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded-full bg-[#7b3fc7]/20 text-purple-300 text-[9.5px] font-bold uppercase tracking-wider border border-purple-400/30">
+                    <span className="px-2 py-0.5 rounded-full bg-guardian-purple/20 text-purple-300 text-[9.5px] font-bold uppercase tracking-wider border border-purple-400/30">
                       Client &amp; Operational Interface
                     </span>
                     <span className="text-xs text-purple-200/80">
@@ -841,7 +551,7 @@ export default function UnifiedLeadershipCarousel() {
                       className="group cursor-pointer rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-purple-400/50 backdrop-blur-xl shadow-xs hover:shadow-[0_8px_22px_rgba(123,63,199,0.2)] hover:-translate-y-0.5 transition-all duration-300 p-2.5 sm:p-3 flex items-center justify-between gap-3 sm:gap-3.5"
                     >
                       {/* Left Circular Portrait */}
-                      <div className="relative w-13 h-13 sm:w-14 sm:h-14 lg:w-15 lg:h-15 rounded-full shrink-0 overflow-hidden p-0.5 bg-gradient-to-tr from-[#7b3fc7] via-[#a855f7] to-[#ff7a57] shadow-xs group-hover:scale-105 transition-transform duration-300">
+                      <div className="relative w-13 h-13 sm:w-14 sm:h-14 lg:w-15 lg:h-15 rounded-full shrink-0 overflow-hidden p-0.5 bg-gradient-to-tr from-guardian-purple via-[#a855f7] to-guardian-coral shadow-xs group-hover:scale-105 transition-transform duration-300">
                         <div className="w-full h-full rounded-full overflow-hidden bg-[#160d33] flex items-center justify-center">
                           {member.image ? (
                             <img
@@ -864,7 +574,7 @@ export default function UnifiedLeadershipCarousel() {
                           <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-purple-200 transition-colors truncate">
                             {member.name}
                           </h4>
-                          <span className="text-[8px] sm:text-[8.5px] font-mono font-bold uppercase tracking-wider text-[#ff7a57] bg-[#ff7a57]/15 border border-[#ff7a57]/30 px-1.5 py-0.2 rounded-full shrink-0">
+                          <span className="text-[8px] sm:text-[8.5px] font-mono font-bold uppercase tracking-wider text-guardian-coral bg-guardian-coral/15 border border-guardian-coral/30 px-1.5 py-0.2 rounded-full shrink-0">
                             {member.domain}
                           </span>
                         </div>
@@ -879,17 +589,17 @@ export default function UnifiedLeadershipCarousel() {
                       </div>
 
                       {/* Far Right Arrow Circle */}
-                      <div className="hidden sm:flex w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/[0.06] border border-white/10 group-hover:bg-[#7b3fc7] group-hover:border-purple-400 group-hover:scale-105 text-purple-300 group-hover:text-white items-center justify-center shrink-0 mr-0.5 transition-all duration-200 shadow-xs">
+                      <div className="hidden sm:flex w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/[0.06] border border-white/10 group-hover:bg-guardian-purple group-hover:border-purple-400 group-hover:scale-105 text-purple-300 group-hover:text-white items-center justify-center shrink-0 mr-0.5 transition-all duration-200 shadow-xs">
                         <ChevronRight className="w-3.5 h-3.5" />
                       </div>
                     </div>
                   ))}
                 </div>
 
-                {/* ── BOTTOM STRIP FOR OFFSHORE TEAM TRIGGER ── */}
+                {/* BOTTOM STRIP FOR OFFSHORE TEAM TRIGGER */}
                 <div className="rounded-2xl bg-gradient-to-r from-[#1d1238] via-[#241347] to-[#1d1238] border border-purple-400/30 p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg mt-1">
                   <div className="flex items-center gap-3 text-center sm:text-left">
-                    <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#ff7a57] to-[#ec4899] flex items-center justify-center text-white shrink-0 shadow-md">
+                    <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-guardian-coral to-[#ec4899] flex items-center justify-center text-white shrink-0 shadow-md">
                       <Code2 className="w-4.5 h-4.5" />
                     </div>
                     <div>
@@ -904,7 +614,7 @@ export default function UnifiedLeadershipCarousel() {
 
                   <button
                     onClick={openOffshoreView}
-                    className="shrink-0 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#ff7a57] via-[#ea580c] to-[#ff7a57] text-white text-xs sm:text-sm font-bold tracking-wide uppercase shadow-md hover:shadow-[0_0_20px_rgba(255,122,87,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                    className="shrink-0 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-guardian-coral via-guardian-amber to-guardian-coral text-white text-xs sm:text-sm font-bold tracking-wide uppercase shadow-md hover:shadow-[0_0_20px_rgba(255,122,87,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
                   >
                     <span>Explore Offshore Team</span>
                     <ArrowRight className="w-4 h-4" />
@@ -928,7 +638,7 @@ export default function UnifiedLeadershipCarousel() {
                 {/* Offshore Header Bar */}
                 <div className="mb-2.5 flex items-center justify-between gap-3 border-b border-purple-500/20 pb-2">
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded-full bg-[#ff7a57]/15 text-[#ff7a57] text-[9.5px] font-bold uppercase tracking-wider border border-[#ff7a57]/30">
+                    <span className="px-2 py-0.5 rounded-full bg-guardian-coral/15 text-guardian-coral text-[9.5px] font-bold uppercase tracking-wider border border-guardian-coral/30">
                       Core Engineering
                     </span>
                     <span className="text-xs text-purple-200/80">
@@ -991,7 +701,7 @@ export default function UnifiedLeadershipCarousel() {
                         <div className="p-2.5 sm:p-3">
                           {/* Discipline Domain */}
                           <div className="mb-1">
-                            <span className="text-[8.5px] font-mono font-bold uppercase tracking-wider text-[#ff7a57] block truncate">
+                            <span className="text-[8.5px] font-mono font-bold uppercase tracking-wider text-guardian-coral block truncate">
                               {member.domain}
                             </span>
                           </div>
@@ -1019,7 +729,7 @@ export default function UnifiedLeadershipCarousel() {
                           <span className="text-[9px] sm:text-[9.5px] text-purple-200/60 font-normal truncate max-w-[110px]">
                             {member.tagline}
                           </span>
-                          <div className="w-5 h-5 rounded-full bg-white/[0.06] border border-white/10 group-hover:bg-[#7b3fc7] group-hover:text-white flex items-center justify-center transition-colors text-purple-300 shrink-0">
+                          <div className="w-5 h-5 rounded-full bg-white/[0.06] border border-white/10 group-hover:bg-guardian-purple group-hover:text-white flex items-center justify-center transition-colors text-purple-300 shrink-0">
                             <ArrowUpRight className="w-2.5 h-2.5" />
                           </div>
                         </div>
@@ -1035,7 +745,7 @@ export default function UnifiedLeadershipCarousel() {
 
       </div>
 
-      {/* ── FOCUS STATE SPOTLIGHT MODAL (With Next / Previous buttons for Executive, Onsite, & Offshore) ── */}
+      {/* FOCUS STATE SPOTLIGHT MODAL (With Next / Previous buttons for Executive, Onsite, & Offshore) */}
       <AnimatePresence>
         {focusedMember && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
@@ -1126,7 +836,7 @@ export default function UnifiedLeadershipCarousel() {
                   >
                     {/* Eyebrow with Group Tag */}
                     <div className="flex items-center gap-2 mb-4 pr-32 sm:pr-40">
-                      <span className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-[#ff7a57] px-2.5 py-0.5 rounded-full bg-[#ff7a57]/10 border border-[#ff7a57]/20">
+                      <span className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-guardian-coral px-2.5 py-0.5 rounded-full bg-guardian-coral/10 border border-guardian-coral/20">
                         {currentGroup === 'executive' ? 'Executive Leadership' : currentGroup === 'onsite' ? 'Onsite Team' : 'Offshore Engineering'}
                       </span>
                       <span className="text-xs text-purple-300 font-mono hidden sm:inline">

@@ -74,10 +74,7 @@ export default function PeopleTechnology() {
       id="people-tech" 
       className="relative py-24 sm:py-28 lg:py-32 bg-[#0c0919] text-white overflow-hidden select-none"
     >
-      {/* ─────────────────────────────────────────────────────────────
-          CINEMATIC CLINICIAN BACKGROUND PHOTOGRAPHY
-          Features high-resolution clinician with layered dark gradient overlay
-          ───────────────────────────────────────────────────────────── */}
+      {/* CINEMATIC CLINICIAN BACKGROUND PHOTOGRAPHY — Features high-resolution clinician with layered dark gradient overlay */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <img
           src="/images/people-technology-bg.jpg"
@@ -98,15 +95,13 @@ export default function PeopleTechnology() {
         <div className="absolute inset-0 ambient-grid opacity-10 pointer-events-none" />
 
         {/* Subtle Atmospheric Glow Spheres */}
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[400px] bg-[#7b3fc7]/10 blur-[150px] rounded-full pointer-events-none" />
+        <div className="absolute top-1/4 left-1/4 w-[500px] h-[400px] bg-guardian-purple/10 blur-[150px] rounded-full pointer-events-none" />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
-          {/* ─────────────────────────────────────────────────────────────
-              LEFT COLUMN: Story Narrative & CTA Button (Compact 5 columns)
-              ───────────────────────────────────────────────────────────── */}
+          {/* LEFT COLUMN: Story Narrative & CTA Button (Compact 5 columns) */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -116,14 +111,14 @@ export default function PeopleTechnology() {
           >
             {/* Eyebrow Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-purple-200 text-xs font-semibold tracking-wider uppercase mb-5 backdrop-blur-md shadow-[0_2px_12px_rgba(0,0,0,0.3)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff7a57] animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-guardian-coral animate-pulse" />
               <span>PEOPLE + TECHNOLOGY</span>
             </div>
 
             {/* Headline */}
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.14] mb-5 drop-shadow-md">
               Technology is only valuable{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-pink-200 to-[#ff7a57]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-pink-200 to-guardian-coral">
                 when people can act on it.
               </span>
             </h2>
@@ -137,7 +132,7 @@ export default function PeopleTechnology() {
             <div className="flex flex-wrap items-center gap-3.5">
               <Link
                 to="/company#leadership"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#7b3fc7] via-[#8b5cf6] to-[#a855f7] hover:from-[#8b5cf6] hover:to-[#c084fc] shadow-[0_6px_28px_rgba(147,51,234,0.55)] hover:shadow-[0_8px_36px_rgba(147,51,234,0.75)] hover:scale-[1.02] active:scale-95 transition-all duration-300 group"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-guardian-purple via-[#8b5cf6] to-[#a855f7] hover:from-[#8b5cf6] hover:to-[#c084fc] shadow-[0_6px_28px_rgba(147,51,234,0.55)] hover:shadow-[0_8px_36px_rgba(147,51,234,0.75)] hover:scale-[1.02] active:scale-95 transition-all duration-300 group"
               >
                 <span>Meet our experts</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -152,11 +147,7 @@ export default function PeopleTechnology() {
             </div>
           </motion.div>
 
-          {/* ─────────────────────────────────────────────────────────────
-              RIGHT COLUMN: Compact Operational Service Role Cards
-              Shifted to col-span-5 col-start-8 (or max-w-[390px] ml-auto)
-              Leaving the clinician completely unobstructed in the center
-              ───────────────────────────────────────────────────────────── */}
+          {/* RIGHT COLUMN: Compact Operational Service Role Cards — Shifted to col-span-5 col-start-8 (or max-w-[390px] ml-auto) — Leaving the clinician completely unobstructed in the center */}
           <motion.div
             initial={{ opacity: 0, y: 36 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -184,7 +175,7 @@ export default function PeopleTechnology() {
                       {/* Compact Frosted Badge */}
                       <div className={`p-2 sm:p-2.5 rounded-xl transition-transform duration-300 shrink-0 ${
                         isSelected 
-                          ? 'bg-gradient-to-br from-[#7b3fc7] to-[#9333ea] text-white shadow-md shadow-[#7b3fc7]/40 scale-105'
+                          ? 'bg-gradient-to-br from-guardian-purple to-guardian-violet text-white shadow-md shadow-guardian-purple/40 scale-105'
                           : 'bg-white/10 text-purple-200 group-hover:bg-white/15 group-hover:text-white'
                       }`}>
                         <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -203,7 +194,7 @@ export default function PeopleTechnology() {
 
                     <div className="flex items-center gap-1.5 shrink-0">
                       {isSelected && (
-                        <span className="hidden sm:inline text-[9px] font-mono font-semibold uppercase px-2 py-0.5 rounded-full bg-[#7b3fc7]/40 border border-[#7b3fc7] text-purple-200">
+                        <span className="hidden sm:inline text-[9px] font-mono font-semibold uppercase px-2 py-0.5 rounded-full bg-guardian-purple/40 border border-guardian-purple text-purple-200">
                           Active
                         </span>
                       )}
@@ -252,9 +243,7 @@ export default function PeopleTechnology() {
               * Operational targets and illustrative partner benchmarks. Individual results depend on cohort baseline and implementation scope.
             </p>
 
-            {/* ─────────────────────────────────────────────────────────
-                HANDWRITTEN ANNOTATION (Matching Master Reference Mockup)
-                ───────────────────────────────────────────────────────── */}
+            {/* Handwritten Annotation */}
             <div className="pt-1.5 text-right pr-2">
               <span className="font-['Caveat',cursive] text-xl sm:text-2xl text-purple-200/80 -rotate-3 inline-block tracking-wide">
                 People make the difference.

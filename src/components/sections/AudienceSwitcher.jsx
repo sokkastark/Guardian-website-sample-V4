@@ -54,10 +54,7 @@ export default function AudienceSwitcher() {
       id="audiences" 
       className="relative py-24 sm:py-28 lg:py-32 bg-[#080511] text-white overflow-hidden select-none"
     >
-      {/* ─────────────────────────────────────────────────────────────
-          CINEMATIC CLINICIAN BACKGROUND PHOTOGRAPHY
-          Features Dr. with glasses examining digital tablet
-          ───────────────────────────────────────────────────────────── */}
+      {/* CINEMATIC CLINICIAN BACKGROUND PHOTOGRAPHY — Features Dr. with glasses examining digital tablet */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <img
           src="/images/who-we-serve-doctor.jpg"
@@ -80,9 +77,7 @@ export default function AudienceSwitcher() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         
-        {/* ─────────────────────────────────────────────────────────────
-            SECTION HEADER
-            ───────────────────────────────────────────────────────────── */}
+        {/* SECTION HEADER */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -92,14 +87,14 @@ export default function AudienceSwitcher() {
         >
           {/* Eyebrow */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-purple-200 text-xs font-semibold tracking-wider uppercase mb-5 backdrop-blur-md">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#ff7a57] animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-guardian-coral animate-pulse" />
             <span>WHO WE SERVE</span>
           </div>
 
           {/* Main Headline */}
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-4 drop-shadow-md">
             Tailored intelligence for{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff7a57] to-[#ec4899]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-guardian-coral to-[#ec4899]">
               Providers
             </span>{' '}
             &{' '}
@@ -118,7 +113,7 @@ export default function AudienceSwitcher() {
               onClick={() => setActiveTab('providers')}
               className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 ${
                 activeTab === 'providers'
-                  ? 'bg-gradient-to-r from-[#7b3fc7] to-[#8b5cf6] text-white shadow-md'
+                  ? 'bg-gradient-to-r from-guardian-purple to-[#8b5cf6] text-white shadow-md'
                   : 'text-purple-200 hover:text-white'
               }`}
             >
@@ -130,7 +125,7 @@ export default function AudienceSwitcher() {
               onClick={() => setActiveTab('payers')}
               className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 ${
                 activeTab === 'payers'
-                  ? 'bg-gradient-to-r from-[#7b3fc7] to-[#8b5cf6] text-white shadow-md'
+                  ? 'bg-gradient-to-r from-guardian-purple to-[#8b5cf6] text-white shadow-md'
                   : 'text-purple-200 hover:text-white'
               }`}
             >
@@ -140,11 +135,7 @@ export default function AudienceSwitcher() {
           </div>
         </motion.div>
 
-        {/* ─────────────────────────────────────────────────────────────
-            MAIN TWO-COLUMN CONTENT
-            Left: Dynamic Perspective Story
-            Right: Floating Patient / Network Glass Card
-            ───────────────────────────────────────────────────────────── */}
+        {/* MAIN TWO-COLUMN CONTENT — Left: Dynamic Perspective Story — Right: Floating Patient / Network Glass Card */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center pt-4">
           
           {/* Left Column Narrative */}
@@ -166,7 +157,7 @@ export default function AudienceSwitcher() {
 
               <Link
                 to={current.linkHref}
-                className="inline-flex items-center gap-2 text-sm font-bold text-[#ff7a57] hover:text-[#ff967a] group transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-bold text-guardian-coral hover:text-[#ff967a] group transition-colors"
               >
                 <span>{current.linkText}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -226,13 +217,13 @@ export default function AudienceSwitcher() {
               </div>
 
               {/* Action Button */}
-              <button className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#7b3fc7] to-[#8b5cf6] hover:from-[#8b5cf6] hover:to-[#a855f7] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-all active:scale-95">
+              <button className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-guardian-purple to-[#8b5cf6] hover:from-[#8b5cf6] hover:to-[#a855f7] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-all active:scale-95">
                 <span>{current.ctaText}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            {/* Handwritten Note matching Master Mockup */}
+            {/* Closing Handwritten Annotation */}
             <div className="pt-2 text-right pr-2">
               <span className="font-['Caveat',cursive] text-xl sm:text-2xl text-purple-200/80 -rotate-3 inline-block tracking-wide">
                 Information to better care.

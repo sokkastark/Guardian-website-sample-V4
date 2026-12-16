@@ -30,18 +30,19 @@ npm run dev
 ├── public/                        # Static public assets (logos, team photos, UI screenshots, favicons)
 ├── src/
 │   ├── components/
-│   │   ├── common/                # Shared UI helpers (InfographicMilestoneTimeline, RibbonStepCard, ScrollToTop)
+│   │   ├── common/                # Shared UI & infrastructure (ErrorBoundary, InfographicMilestoneTimeline, RibbonStepCard, ScrollToTop)
 │   │   ├── hero/                  # Homepage hero section
 │   │   ├── journey/               # Interactive Guardian Journey showcase
 │   │   ├── layout/                # Global Header, NavDropdown, Footer
 │   │   ├── platform/              # PlatformFeatureInventory matrix
 │   │   └── sections/              # Homepage & company directory sections
 │   ├── config/navigation.js       # Top-level navigation configuration
-│   ├── data/productFeatures.js    # Product feature inventory dataset
-│   ├── hooks/useMouseParallax.js  # Mouse parallax hook
-│   ├── pages/                     # Canonical routes (Home, Platform, Solutions, Intelligence, Data Integration, Resources, Company)
+│   ├── data/                      # Structured datasets (productFeatures, team, milestones)
+│   ├── hooks/                     # Shared React hooks (useAutoRotate, useHashNavigation, useMouseParallax)
+│   ├── pages/                     # Route-split pages (Home, Platform, Solutions, Intelligence, Data Integration, Resources, Company)
 │   ├── styles/                    # SCSS variables, mixins, glass/effect partials
-│   ├── App.jsx                    # Router configuration & legacy path redirects
+│   ├── App.jsx                    # Lazy router configuration & legacy path redirects
+│   ├── index.css                  # Tailwind v4 @theme design tokens
 │   └── main.jsx                   # React entry point
 ├── index.html
 ├── package.json

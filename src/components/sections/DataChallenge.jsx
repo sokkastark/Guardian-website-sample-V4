@@ -102,8 +102,8 @@ export default function DataChallenge() {
       label: 'Claims',
       sub: 'Adjudicated',
       icon: FileSpreadsheet,
-      bg: 'bg-gradient-to-br from-[#ff7a57] via-[#ff6538] to-[#ea580c]',
-      ring: 'ring-4 ring-[#ff7a57]/30 shadow-[0_8px_32px_rgba(255,122,87,0.45)]',
+      bg: 'bg-gradient-to-br from-guardian-coral via-[#ff6538] to-guardian-amber',
+      ring: 'ring-4 ring-guardian-coral/30 shadow-[0_8px_32px_rgba(255,122,87,0.45)]',
       x: 51,
       y: 38,
       delay: 0.1,
@@ -126,7 +126,7 @@ export default function DataChallenge() {
       label: 'Labs',
       sub: 'Results',
       icon: FlaskConical,
-      bg: 'bg-gradient-to-br from-[#9333ea] to-[#6b21a8]',
+      bg: 'bg-gradient-to-br from-guardian-violet to-[#6b21a8]',
       ring: 'ring-2 ring-purple-400/40 shadow-[0_6px_24px_rgba(147,51,234,0.35)]',
       x: 69,
       y: 56,
@@ -186,19 +186,16 @@ export default function DataChallenge() {
   return (
     <section id="challenge" className="relative py-20 sm:py-24 lg:py-28 bg-gradient-to-br from-[#edf4ff] via-[#faf8fe] to-[#f4edfd] overflow-hidden border-t border-[#e2e8f5]">
       
-      {/* ─────────────────────────────────────────────────────────────
-          LIVING AMBIENT LIGHTING SPOT EFFECTS
-          Creates the luminous, soft blue & violet atmospheric glow
-          ───────────────────────────────────────────────────────────── */}
+      {/* LIVING AMBIENT LIGHTING SPOT EFFECTS — Creates the luminous, soft blue & violet atmospheric glow */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Soft Sky Blue Light Spot on Left (makes white background feel alive) */}
         <div className="absolute -top-12 -left-20 w-[700px] h-[700px] bg-[#38bdf8]/18 blur-[150px] rounded-full" />
         
         {/* Luminous Royal Purple/Violet Spotlight in Upper-Center */}
-        <div className="absolute top-1/4 left-1/3 w-[650px] h-[550px] bg-[#7b3fc7]/10 blur-[170px] rounded-full" />
+        <div className="absolute top-1/4 left-1/3 w-[650px] h-[550px] bg-guardian-purple/10 blur-[170px] rounded-full" />
         
         {/* Soft Warm Coral/Peach Glow behind the central Claims cluster */}
-        <div className="absolute top-1/3 right-1/4 w-[500px] h-[450px] bg-[#ff7a57]/14 blur-[140px] rounded-full" />
+        <div className="absolute top-1/3 right-1/4 w-[500px] h-[450px] bg-guardian-coral/14 blur-[140px] rounded-full" />
         
         {/* Subtle Cyan Accent at Bottom Right */}
         <div className="absolute bottom-0 right-10 w-[450px] h-[400px] bg-[#0d9488]/10 blur-[160px] rounded-full" />
@@ -210,9 +207,7 @@ export default function DataChallenge() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
-          {/* ─────────────────────────────────────────────────────────────
-              LEFT COLUMN: Narrative & Action (5 cols)
-              ───────────────────────────────────────────────────────────── */}
+          {/* LEFT COLUMN: Narrative & Action (5 cols) */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -221,15 +216,15 @@ export default function DataChallenge() {
             className="lg:col-span-5 max-w-xl"
           >
             {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f2ecf9] border border-[#7b3fc7]/25 text-[#7b3fc7] text-xs font-semibold tracking-wider uppercase mb-5 shadow-2xs backdrop-blur-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#7b3fc7] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-guardian-purple-soft border border-guardian-purple/25 text-guardian-purple text-xs font-semibold tracking-wider uppercase mb-5 shadow-2xs backdrop-blur-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-guardian-purple animate-pulse" />
               <span>The Challenge</span>
             </div>
 
             {/* Headline with Signature Purple Accent */}
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1c1636] tracking-tight leading-[1.15] mb-5">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-guardian-dark tracking-tight leading-[1.15] mb-5">
               Healthcare data is everywhere.{' '}
-              <span className="text-[#7b3fc7] block sm:inline">Making sense of it is the challenge.</span>
+              <span className="text-guardian-purple block sm:inline">Making sense of it is the challenge.</span>
             </h2>
 
             {/* Body Copy */}
@@ -242,17 +237,15 @@ export default function DataChallenge() {
             <div>
               <a
                 href="#journey"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-[#1c1636] bg-white/95 hover:bg-white border border-[#dcd9e8] hover:border-[#7b3fc7]/50 shadow-[0_4px_16px_rgba(28,22,54,0.06)] hover:shadow-[0_8px_24px_rgba(123,63,199,0.18)] transition-all duration-300 group backdrop-blur-xs"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-guardian-dark bg-white/95 hover:bg-white border border-[#dcd9e8] hover:border-guardian-purple/50 shadow-[0_4px_16px_rgba(28,22,54,0.06)] hover:shadow-[0_8px_24px_rgba(123,63,199,0.18)] transition-all duration-300 group backdrop-blur-xs"
               >
                 <span>See the bigger picture</span>
-                <ArrowRight className="w-4 h-4 text-[#7b3fc7] group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 text-guardian-purple group-hover:translate-x-1 transition-transform" />
               </a>
             </div>
           </motion.div>
 
-          {/* ─────────────────────────────────────────────────────────────
-              RIGHT COLUMN: Dense Scattered Constellation Network (7 cols)
-              ───────────────────────────────────────────────────────────── */}
+          {/* RIGHT COLUMN: Dense Scattered Constellation Network (7 cols) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -262,17 +255,15 @@ export default function DataChallenge() {
           >
             {/* Editorial Handwritten Annotation with Ink Arrow */}
             <div className="absolute top-0 right-2 sm:right-6 flex flex-col items-end z-30 pointer-events-none">
-              <span className="font-['Caveat',cursive] text-xl sm:text-2xl text-[#1c1636]/80 -rotate-3 leading-tight tracking-wide font-medium">
+              <span className="font-['Caveat',cursive] text-xl sm:text-2xl text-guardian-dark/80 -rotate-3 leading-tight tracking-wide font-medium">
                 Disconnected data.<br />Missed opportunities.
               </span>
-              <svg className="w-14 h-8 text-[#7b3fc7]/70 mt-0.5 -rotate-6" viewBox="0 0 50 30" fill="none">
+              <svg className="w-14 h-8 text-guardian-purple/70 mt-0.5 -rotate-6" viewBox="0 0 50 30" fill="none">
                 <path d="M4 6 C 18 16, 32 18, 44 24 M 35 26 L 45 24 L 41 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
 
-            {/* ─────────────────────────────────────────────────────────────
-                DENSE INTRICATE SVG BEZIER NETWORK WEB & FIBER THREADS
-                ───────────────────────────────────────────────────────────── */}
+            {/* DENSE INTRICATE SVG BEZIER NETWORK WEB & FIBER THREADS */}
             <svg className="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 500 500" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="glowOrange" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -358,9 +349,7 @@ export default function DataChallenge() {
               </circle>
             </svg>
 
-            {/* ─────────────────────────────────────────────────────────────
-                HEALTHCARE PORTRAITS (8 Real Clinical & Patient Faces)
-                ───────────────────────────────────────────────────────────── */}
+            {/* HEALTHCARE PORTRAITS (8 Real Clinical & Patient Faces) */}
             {peopleNodes.map((person) => (
               <motion.div
                 key={person.id}
@@ -381,7 +370,7 @@ export default function DataChallenge() {
                 }}
                 className="z-20 group"
               >
-                <div className={`relative ${person.size} ${person.aspect} overflow-hidden bg-white border-2 border-white/90 shadow-[0_8px_24px_rgba(28,22,54,0.12)] group-hover:shadow-[0_16px_36px_rgba(123,63,199,0.28)] group-hover:scale-108 group-hover:border-[#7b3fc7]/60 transition-all duration-300 cursor-pointer`}>
+                <div className={`relative ${person.size} ${person.aspect} overflow-hidden bg-white border-2 border-white/90 shadow-[0_8px_24px_rgba(28,22,54,0.12)] group-hover:shadow-[0_16px_36px_rgba(123,63,199,0.28)] group-hover:scale-108 group-hover:border-guardian-purple/60 transition-all duration-300 cursor-pointer`}>
                   <img
                     src={person.image}
                     alt={person.title}
@@ -389,19 +378,17 @@ export default function DataChallenge() {
                     loading="lazy"
                   />
                   {/* Subtle translucent vignette */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1c1636]/30 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-guardian-dark/30 via-transparent to-transparent pointer-events-none" />
                   
                   {/* Tooltip on Hover */}
-                  <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#1c1636] text-white text-[10px] font-medium px-2 py-0.5 rounded-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30 shadow-sm">
+                  <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap bg-guardian-dark text-white text-[10px] font-medium px-2 py-0.5 rounded-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-30 shadow-sm">
                     {person.title}
                   </div>
                 </div>
               </motion.div>
             ))}
 
-            {/* ─────────────────────────────────────────────────────────────
-                HEALTHCARE DATA BADGES (EHR, Claims, Labs, ADT, HIE)
-                ───────────────────────────────────────────────────────────── */}
+            {/* HEALTHCARE DATA BADGES (EHR, Claims, Labs, ADT, HIE) */}
             {dataBadges.map((badge) => {
               const Icon = badge.icon;
               return (

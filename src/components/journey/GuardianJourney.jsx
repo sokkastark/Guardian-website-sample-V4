@@ -41,9 +41,9 @@ export default function GuardianJourney() {
       title: 'IDENTIFY',
       desc: 'Find the opportunities that matter.',
       icon: ShieldCheck,
-      color: 'from-[#ff7a57] via-[#9333ea] to-[#7b3fc7]',
+      color: 'from-guardian-coral via-guardian-violet to-guardian-purple',
       glow: 'rgba(255, 122, 87, 0.65)',
-      accent: 'text-[#ff7a57]',
+      accent: 'text-guardian-coral',
       isFeatured: true,
     },
     {
@@ -73,26 +73,20 @@ export default function GuardianJourney() {
       id="journey" 
       className="relative py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#120b24] via-[#1a1136] to-[#140b28] text-white overflow-hidden border-t border-purple-500/20 select-none"
     >
-      {/* ─────────────────────────────────────────────────────────────
-          LAYER 0: INTERACTIVE 3D DATA WAVE TERRAIN & GLOBAL SPOTLIGHT
-          Smooth, non-intrusive living backdrop responding everywhere
-          ───────────────────────────────────────────────────────────── */}
+      {/* LAYER 0: INTERACTIVE 3D DATA WAVE TERRAIN & GLOBAL SPOTLIGHT — Smooth, non-intrusive living backdrop responding everywhere */}
       <InteractiveWaveTerrain />
 
       {/* Atmospheric Velvet Plum & Coral Ambient Glows */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-[700px] h-[550px] bg-gradient-to-tr from-[#7b3fc7]/30 via-[#9565d2]/15 to-transparent blur-[150px] rounded-full" />
+        <div className="absolute top-1/4 left-1/4 w-[700px] h-[550px] bg-gradient-to-tr from-guardian-purple/30 via-guardian-purple-light/15 to-transparent blur-[150px] rounded-full" />
         <div className="absolute bottom-10 right-1/4 w-[600px] h-[450px] bg-[#38bdf8]/14 blur-[160px] rounded-full" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[380px] bg-[#ff7a57]/15 blur-[150px] rounded-full" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[380px] bg-guardian-coral/15 blur-[150px] rounded-full" />
         <div className="absolute inset-0 ambient-grid opacity-15" />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         
-        {/* ─────────────────────────────────────────────────────────────
-            HEADER ROW: Title, Subtitle, & "See how it works" CTA
-            Bold, clean, high-contrast typography
-            ───────────────────────────────────────────────────────────── */}
+        {/* HEADER ROW: Title, Subtitle, & "See how it works" CTA — Bold, clean, high-contrast typography */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 lg:mb-12">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -112,7 +106,7 @@ export default function GuardianJourney() {
               From fragmented data{' '}
               <span className="text-white block sm:inline">
                 to meaningful{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-pink-200 to-[#ff7a57]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-pink-200 to-guardian-coral">
                   action.
                 </span>
               </span>
@@ -134,7 +128,7 @@ export default function GuardianJourney() {
           >
             <a
               href="#platform"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#7b3fc7] via-[#8b5cf6] to-[#a855f7] hover:from-[#8b5cf6] hover:to-[#c084fc] shadow-[0_6px_28px_rgba(147,51,234,0.5)] hover:shadow-[0_8px_36px_rgba(147,51,234,0.7)] hover:scale-[1.02] active:scale-95 transition-all duration-300 group"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-guardian-purple via-[#8b5cf6] to-[#a855f7] hover:from-[#8b5cf6] hover:to-[#c084fc] shadow-[0_6px_28px_rgba(147,51,234,0.5)] hover:shadow-[0_8px_36px_rgba(147,51,234,0.7)] hover:scale-[1.02] active:scale-95 transition-all duration-300 group"
             >
               <span>See how it works</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -142,10 +136,7 @@ export default function GuardianJourney() {
           </motion.div>
         </div>
 
-        {/* ─────────────────────────────────────────────────────────────
-            ELEVATED PLATFORM CONSOLE STAGE
-            Grounds and highlights the 5 Step Medallions so they stand out boldly
-            ───────────────────────────────────────────────────────────── */}
+        {/* ELEVATED PLATFORM CONSOLE STAGE — Grounds and highlights the 5 Step Medallions so they stand out boldly */}
         <div className="relative rounded-[36px] sm:rounded-[48px] lg:rounded-full bg-white/[0.035] border border-white/12 backdrop-blur-2xl px-6 sm:px-10 lg:px-16 pt-10 sm:pt-12 pb-12 sm:pb-14 shadow-[0_24px_64px_rgba(0,0,0,0.45)]">
           
           {/* Continuous Glowing Fiber-Optic Sine Ribbon (Desktop) */}
@@ -230,7 +221,7 @@ export default function GuardianJourney() {
                     <div
                       className={`relative w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center transition-all duration-300 backdrop-blur-xl ${
                         isFeatured
-                          ? 'bg-gradient-to-br from-[#ff7a57]/40 via-[#9333ea]/50 to-[#241242] border-2 border-[#ff7a57] shadow-[0_0_40px_rgba(255,122,87,0.55)] scale-110'
+                          ? 'bg-gradient-to-br from-guardian-coral/40 via-guardian-violet/50 to-[#241242] border-2 border-guardian-coral shadow-[0_0_40px_rgba(255,122,87,0.55)] scale-110'
                           : isSelected
                           ? 'bg-white/25 border-2 border-white shadow-[0_0_32px_rgba(255,255,255,0.4)] scale-105'
                           : 'bg-white/10 hover:bg-white/15 border border-white/20 group-hover:border-white/40 group-hover:scale-105'
@@ -240,7 +231,7 @@ export default function GuardianJourney() {
                       {isFeatured ? (
                         /* Featured Guardian Shield Node */
                         <div className="relative flex items-center justify-center">
-                          <div className="p-3.5 rounded-2xl bg-gradient-to-br from-[#ff7a57] to-[#7b3fc7] text-white shadow-xl">
+                          <div className="p-3.5 rounded-2xl bg-gradient-to-br from-guardian-coral to-guardian-purple text-white shadow-xl">
                             <Icon className="w-7 h-7 sm:w-8 sm:h-8" />
                           </div>
                         </div>
@@ -273,11 +264,7 @@ export default function GuardianJourney() {
 
         </div>
 
-        {/* ─────────────────────────────────────────────────────────────
-            LAYER 3: FALLING FRAGMENTED DATA PILLS
-            Situated directly below the 5-step console stage,
-            cascades down into full view when the section is centered
-            ───────────────────────────────────────────────────────────── */}
+        {/* LAYER 3: FALLING FRAGMENTED DATA PILLS — Situated directly below the 5-step console stage, — cascades down into full view when the section is centered */}
         <div className="mt-8 lg:mt-10 relative">
           <FallingDataPills />
         </div>

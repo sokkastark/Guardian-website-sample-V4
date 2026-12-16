@@ -73,11 +73,11 @@ export default function PlatformSection() {
   return (
     <section 
       id="platform" 
-      className="relative py-20 sm:py-24 lg:py-28 bg-[#faf8fd] overflow-hidden border-t border-[#e8e4ef] select-none"
+      className="relative py-20 sm:py-24 lg:py-28 bg-guardian-surface overflow-hidden border-t border-[#e8e4ef] select-none"
     >
       {/* Ambient Lighting Accents & Background Waves */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[750px] bg-gradient-to-tr from-[#7b3fc7]/10 via-[#a855f7]/12 to-[#ff7a57]/8 blur-[180px] rounded-full" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[750px] bg-gradient-to-tr from-guardian-purple/10 via-[#a855f7]/12 to-guardian-coral/8 blur-[180px] rounded-full" />
         <div className="absolute top-10 right-10 w-[500px] h-[400px] bg-purple-200/40 blur-[130px] rounded-full" />
         <div className="absolute inset-0 ambient-grid opacity-20" />
       </div>
@@ -96,15 +96,15 @@ export default function PlatformSection() {
             className="lg:col-span-4 xl:col-span-4"
           >
             {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f2ecf9] border border-[#7b3fc7]/20 text-[#7b3fc7] text-xs font-semibold tracking-wider uppercase mb-6 shadow-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#7b3fc7] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-guardian-purple-soft border border-guardian-purple/20 text-guardian-purple text-xs font-semibold tracking-wider uppercase mb-6 shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-guardian-purple animate-pulse" />
               <span>OUR PLATFORM</span>
             </div>
 
             {/* Headline */}
-            <h2 className="text-3xl sm:text-4xl lg:text-4xl xl:text-5xl font-extrabold tracking-tight text-[#1c1636] leading-[1.12] mb-6">
+            <h2 className="text-3xl sm:text-4xl lg:text-4xl xl:text-5xl font-extrabold tracking-tight text-guardian-dark leading-[1.12] mb-6">
               One connected <br className="hidden sm:inline" />
-              view of <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7b3fc7] via-[#8b5cf6] to-[#6366f1]">healthcare.</span>
+              view of <span className="text-transparent bg-clip-text bg-gradient-to-r from-guardian-purple via-[#8b5cf6] to-[#6366f1]">healthcare.</span>
             </h2>
 
             {/* Subtitle */}
@@ -115,7 +115,7 @@ export default function PlatformSection() {
             {/* CTA Button */}
             <Link
               to="/platform"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#7b3fc7] via-[#8b5cf6] to-[#a855f7] hover:from-[#8b5cf6] hover:to-[#c084fc] shadow-[0_8px_30px_rgba(123,63,199,0.4)] hover:shadow-[0_12px_40px_rgba(123,63,199,0.55)] hover:scale-[1.02] active:scale-95 transition-all duration-300 group"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-guardian-purple via-[#8b5cf6] to-[#a855f7] hover:from-[#8b5cf6] hover:to-[#c084fc] shadow-[0_8px_30px_rgba(123,63,199,0.4)] hover:shadow-[0_12px_40px_rgba(123,63,199,0.55)] hover:scale-[1.02] active:scale-95 transition-all duration-300 group"
             >
               <span>Explore the platform</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -131,10 +131,10 @@ export default function PlatformSection() {
             className="lg:col-span-8 xl:col-span-8 relative w-full"
           >
             {/* Outer Cockpit Window Container */}
-            <div className="relative rounded-3xl bg-white border border-[#e5e0ee] shadow-[0_25px_70px_rgba(28,22,54,0.12)] overflow-hidden w-full">
+            <div className="relative rounded-3xl bg-white border border-guardian-border-muted shadow-[0_25px_70px_rgba(28,22,54,0.12)] overflow-hidden w-full">
               
               {/* Cockpit Window Header Bar */}
-              <div className="flex items-center justify-between px-5 py-3.5 bg-[#faf8fd] border-b border-[#ede7f6]">
+              <div className="flex items-center justify-between px-5 py-3.5 bg-guardian-surface border-b border-[#ede7f6]">
                 <div className="flex items-center gap-3">
                   <div className="flex gap-1.5">
                     <span className="w-3 h-3 rounded-full bg-[#ff5f56]" />
@@ -167,7 +167,7 @@ export default function PlatformSection() {
                           onClick={() => handleCapabilityClick(cap)}
                           className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 text-left cursor-pointer ${
                             isActive
-                              ? 'bg-gradient-to-r from-[#7b3fc7] to-[#8b5cf6] text-white shadow-md shadow-[#7b3fc7]/40 ring-1 ring-white/20'
+                              ? 'bg-gradient-to-r from-guardian-purple to-[#8b5cf6] text-white shadow-md shadow-guardian-purple/40 ring-1 ring-white/20'
                               : 'text-purple-200/70 hover:text-white hover:bg-white/10'
                           }`}
                         >
@@ -185,50 +185,50 @@ export default function PlatformSection() {
                 <div className="flex-1 p-4 sm:p-5 bg-[#faf9fe] space-y-4 overflow-hidden">
                   
                   {/* Patient Profile Card */}
-                  <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-[#e5e0ee] shadow-xs flex flex-wrap items-center justify-between gap-3">
+                  <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-guardian-border-muted shadow-xs flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-[#7b3fc7] to-[#a855f7] text-white flex items-center justify-center font-bold text-xs sm:text-sm shadow-md shadow-[#7b3fc7]/30 shrink-0">
+                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-guardian-purple to-[#a855f7] text-white flex items-center justify-center font-bold text-xs sm:text-sm shadow-md shadow-guardian-purple/30 shrink-0">
                         EV
                       </div>
                       <div>
-                        <h3 className="text-xs sm:text-sm font-extrabold text-[#1c1636] leading-tight">
+                        <h3 className="text-xs sm:text-sm font-extrabold text-guardian-dark leading-tight">
                           Eleanor Vance
                         </h3>
-                        <p className="text-[10px] sm:text-[11px] text-[#727272] flex items-center gap-1.5 mt-0.5 font-mono">
+                        <p className="text-[10px] sm:text-[11px] text-guardian-muted flex items-center gap-1.5 mt-0.5 font-mono">
                           <span>DOB: 04/12/1958 (Age 68)</span>
                           <span>•</span>
-                          <span className="text-[#7b3fc7] font-semibold">ID: #PMC-88492</span>
+                          <span className="text-guardian-purple font-semibold">ID: #PMC-88492</span>
                         </p>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#fff0eb] text-[#ff7a57] border border-[#ff7a57]/30">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#fff0eb] text-guardian-coral border border-guardian-coral/30">
                         High Risk Cohort
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#f2ecf9] text-[#7b3fc7] border border-[#7b3fc7]/30">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-guardian-purple-soft text-guardian-purple border border-guardian-purple/30">
                         RAF 2.14
                       </span>
                     </div>
                   </div>
 
                   {/* Sub-tab Navigation (Syncs with Sidebar Capability Buttons) */}
-                  <div className="flex items-center gap-3 sm:gap-4 border-b border-[#e5e0ee] pb-2 text-[11px] font-semibold overflow-x-auto scrollbar-none">
+                  <div className="flex items-center gap-3 sm:gap-4 border-b border-guardian-border-muted pb-2 text-[11px] font-semibold overflow-x-auto scrollbar-none">
                     {subTabs.map((tab) => (
                       <button
                         key={tab}
                         onClick={() => handleTabClick(tab)}
                         className={`pb-1.5 whitespace-nowrap transition-colors relative cursor-pointer ${
                           activeTab === tab
-                            ? 'text-[#7b3fc7] font-bold'
-                            : 'text-[#8a849b] hover:text-[#1c1636]'
+                            ? 'text-guardian-purple font-bold'
+                            : 'text-[#8a849b] hover:text-guardian-dark'
                         }`}
                       >
                         {tab}
                         {activeTab === tab && (
                           <motion.div 
                             layoutId="activeSubTab"
-                            className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#7b3fc7] rounded-full"
+                            className="absolute bottom-0 left-0 right-0 h-0.5 bg-guardian-purple rounded-full"
                           />
                         )}
                       </button>
@@ -250,9 +250,9 @@ export default function PlatformSection() {
                         <>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                             {/* Card 1: Risk Score Ring Gauge */}
-                            <div className="p-3.5 rounded-2xl bg-white border border-[#e5e0ee] shadow-xs">
+                            <div className="p-3.5 rounded-2xl bg-white border border-guardian-border-muted shadow-xs">
                               <div className="flex items-center justify-between mb-2">
-                                <span className="text-xs font-bold text-[#1c1636]">Risk Score</span>
+                                <span className="text-xs font-bold text-guardian-dark">Risk Score</span>
                                 <span className="text-[9.5px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full border border-emerald-200">
                                   ↑ 12% vs last period
                                 </span>
@@ -269,7 +269,7 @@ export default function PlatformSection() {
                                       d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                                     />
                                     <path
-                                      className="text-[#7b3fc7]"
+                                      className="text-guardian-purple"
                                       strokeDasharray="75, 100"
                                       strokeWidth="3.5"
                                       strokeLinecap="round"
@@ -279,7 +279,7 @@ export default function PlatformSection() {
                                     />
                                   </svg>
                                   <div className="absolute flex flex-col items-center">
-                                    <span className="text-xs font-extrabold text-[#1c1636]">2.14</span>
+                                    <span className="text-xs font-extrabold text-guardian-dark">2.14</span>
                                     <span className="text-[8px] font-semibold text-[#8a849b]">RAF Score</span>
                                   </div>
                                 </div>
@@ -289,7 +289,7 @@ export default function PlatformSection() {
                                     {[35, 45, 60, 85].map((val, idx) => (
                                       <div key={idx} className="flex-1 flex flex-col items-center gap-0.5">
                                         <div 
-                                          className="w-full rounded-t-md bg-gradient-to-t from-[#7b3fc7] to-[#a855f7]" 
+                                          className="w-full rounded-t-md bg-gradient-to-t from-guardian-purple to-[#a855f7]" 
                                           style={{ height: `${val}%` }}
                                         />
                                         <span className="text-[8.5px] font-mono text-[#8a849b]">Q{idx + 1}</span>
@@ -301,18 +301,18 @@ export default function PlatformSection() {
                             </div>
 
                             {/* Card 2: Open Care Gaps List */}
-                            <div className="p-3.5 rounded-2xl bg-white border border-[#e5e0ee] shadow-xs flex flex-col justify-between">
+                            <div className="p-3.5 rounded-2xl bg-white border border-guardian-border-muted shadow-xs flex flex-col justify-between">
                               <div>
                                 <div className="flex items-center justify-between mb-2">
-                                  <span className="text-xs font-bold text-[#1c1636]">Open Care Gaps</span>
-                                  <span className="text-[10px] font-mono font-bold text-[#7b3fc7]">3 <span className="text-[#8a849b] font-normal">of 8 total</span></span>
+                                  <span className="text-xs font-bold text-guardian-dark">Open Care Gaps</span>
+                                  <span className="text-[10px] font-mono font-bold text-guardian-purple">3 <span className="text-[#8a849b] font-normal">of 8 total</span></span>
                                 </div>
 
                                 <div className="space-y-1.5 text-[10.5px]">
                                   <div className="flex items-center gap-2 p-1.5 rounded-lg bg-[#fff5f5]">
                                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
                                     <div className="flex-1 min-w-0">
-                                      <span className="font-bold text-[#1c1636] block truncate">Diabetes Eye Exam</span>
+                                      <span className="font-bold text-guardian-dark block truncate">Diabetes Eye Exam</span>
                                       <span className="text-rose-600 text-[9.5px] font-semibold">Overdue</span>
                                     </div>
                                   </div>
@@ -320,15 +320,15 @@ export default function PlatformSection() {
                                   <div className="flex items-center gap-2 p-1.5 rounded-lg bg-[#fffbeb]">
                                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
                                     <div className="flex-1 min-w-0">
-                                      <span className="font-bold text-[#1c1636] block truncate">Statin Therapy</span>
+                                      <span className="font-bold text-guardian-dark block truncate">Statin Therapy</span>
                                       <span className="text-amber-700 text-[9.5px] font-semibold">Recommended</span>
                                     </div>
                                   </div>
                                 </div>
                               </div>
 
-                              <div className="mt-1.5 pt-1.5 border-t border-[#f2ecf9] text-right">
-                                <span className="text-[10px] font-bold text-[#7b3fc7] hover:underline inline-flex items-center gap-1 cursor-pointer">
+                              <div className="mt-1.5 pt-1.5 border-t border-guardian-purple-soft text-right">
+                                <span className="text-[10px] font-bold text-guardian-purple hover:underline inline-flex items-center gap-1 cursor-pointer">
                                   View Details <ArrowRight className="w-2.5 h-2.5" />
                                 </span>
                               </div>
@@ -336,8 +336,8 @@ export default function PlatformSection() {
                           </div>
 
                           {/* Card 3: Key Clinical Conditions */}
-                          <div className="p-3 rounded-2xl bg-white border border-[#e5e0ee] shadow-xs">
-                            <span className="text-xs font-bold text-[#1c1636] block mb-1.5">Key Clinical Conditions</span>
+                          <div className="p-3 rounded-2xl bg-white border border-guardian-border-muted shadow-xs">
+                            <span className="text-xs font-bold text-guardian-dark block mb-1.5">Key Clinical Conditions</span>
                             <div className="flex flex-wrap gap-1.5">
                               {[
                                 'E11.9 Type 2 Diabetes',
@@ -348,7 +348,7 @@ export default function PlatformSection() {
                               ].map((item, idx) => (
                                 <span 
                                   key={idx}
-                                  className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-[#f4effa] text-[#7b3fc7] border border-[#e2d6f5] whitespace-nowrap"
+                                  className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-[#f4effa] text-guardian-purple border border-[#e2d6f5] whitespace-nowrap"
                                 >
                                   {item}
                                 </span>
@@ -361,10 +361,10 @@ export default function PlatformSection() {
                       {/* VIEW 2: Data Enrichment / Clinical Profile */}
                       {(activeTab === 'Clinical Profile' || (activeCapability === 'enrichment' && activeTab !== 'Overview')) && (
                         <div className="space-y-3 text-xs">
-                          <div className="p-3.5 rounded-2xl bg-white border border-[#e5e0ee] shadow-xs space-y-2">
+                          <div className="p-3.5 rounded-2xl bg-white border border-guardian-border-muted shadow-xs space-y-2">
                             <div className="flex items-center justify-between">
-                              <span className="font-bold text-[#1c1636] flex items-center gap-2">
-                                <Sparkles className="w-4 h-4 text-[#7b3fc7]" /> Longitudinal Clinical Synthesis
+                              <span className="font-bold text-guardian-dark flex items-center gap-2">
+                                <Sparkles className="w-4 h-4 text-guardian-purple" /> Longitudinal Clinical Synthesis
                               </span>
                               <span className="text-[9.5px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                                 360° View Active
@@ -376,16 +376,16 @@ export default function PlatformSection() {
                           </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div className="p-3 rounded-xl bg-white border border-[#e5e0ee] space-y-1">
+                            <div className="p-3 rounded-xl bg-white border border-guardian-border-muted space-y-1">
                               <span className="text-[10px] font-mono uppercase text-[#8a849b] block">Suspected Risk Factor</span>
-                              <span className="font-bold text-[#1c1636] text-xs block">HCC 19: Diabetes w/ Complications</span>
-                              <span className="text-[10px] text-[#7b3fc7] font-semibold bg-[#f2ecf9] px-2 py-0.5 rounded inline-block">
+                              <span className="font-bold text-guardian-dark text-xs block">HCC 19: Diabetes w/ Complications</span>
+                              <span className="text-[10px] text-guardian-purple font-semibold bg-guardian-purple-soft px-2 py-0.5 rounded inline-block">
                                 94% AI Confidence
                               </span>
                             </div>
-                            <div className="p-3 rounded-xl bg-white border border-[#e5e0ee] space-y-1">
+                            <div className="p-3 rounded-xl bg-white border border-guardian-border-muted space-y-1">
                               <span className="text-[10px] font-mono uppercase text-[#8a849b] block">Uncoded Opportunity</span>
-                              <span className="font-bold text-[#1c1636] text-xs block">CKD Stage 3 (eGFR 54)</span>
+                              <span className="font-bold text-guardian-dark text-xs block">CKD Stage 3 (eGFR 54)</span>
                               <span className="text-[10px] text-amber-700 font-semibold bg-amber-50 px-2 py-0.5 rounded inline-block">
                                 Lab Evidence Found
                               </span>
@@ -397,12 +397,12 @@ export default function PlatformSection() {
                       {/* VIEW 3: Clinical Intelligence / Care Gaps */}
                       {(activeTab === 'Care Gaps' || (activeCapability === 'intelligence' && activeTab !== 'Overview')) && (
                         <div className="space-y-3 text-xs">
-                          <div className="p-3.5 rounded-2xl bg-white border border-[#e5e0ee] shadow-xs space-y-2">
+                          <div className="p-3.5 rounded-2xl bg-white border border-guardian-border-muted shadow-xs space-y-2">
                             <div className="flex items-center justify-between">
-                              <span className="font-bold text-[#1c1636] flex items-center gap-2">
-                                <BrainCircuit className="w-4 h-4 text-[#7b3fc7]" /> Active HEDIS Quality Measures
+                              <span className="font-bold text-guardian-dark flex items-center gap-2">
+                                <BrainCircuit className="w-4 h-4 text-guardian-purple" /> Active HEDIS Quality Measures
                               </span>
-                              <span className="text-[10px] font-mono text-[#7b3fc7] bg-[#f2ecf9] px-2.5 py-0.5 rounded-full font-bold">
+                              <span className="text-[10px] font-mono text-guardian-purple bg-guardian-purple-soft px-2.5 py-0.5 rounded-full font-bold">
                                 85% Care Gap Closure
                               </span>
                             </div>
@@ -411,7 +411,7 @@ export default function PlatformSection() {
                                 <div className="flex items-center gap-2">
                                   <AlertCircle className="w-4 h-4 text-rose-500" />
                                   <div>
-                                    <span className="font-bold text-[#1c1636] block text-xs">Diabetic Retinal Eye Exam</span>
+                                    <span className="font-bold text-guardian-dark block text-xs">Diabetic Retinal Eye Exam</span>
                                     <span className="text-[10px] text-rose-600">Overdue by 42 days • Patient SMS sent</span>
                                   </div>
                                 </div>
@@ -422,7 +422,7 @@ export default function PlatformSection() {
                                 <div className="flex items-center gap-2">
                                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                                   <div>
-                                    <span className="font-bold text-[#1c1636] block text-xs">Kidney Health Evaluation</span>
+                                    <span className="font-bold text-guardian-dark block text-xs">Kidney Health Evaluation</span>
                                     <span className="text-[10px] text-emerald-700">Completed (Sep 28) • eGFR & uACR verified</span>
                                   </div>
                                 </div>
@@ -436,29 +436,29 @@ export default function PlatformSection() {
                       {/* VIEW 4: Workflow / Action / Risk & Recapture */}
                       {(activeTab === 'Risk & Recapture' || (activeCapability === 'workflow' && activeTab !== 'Overview')) && (
                         <div className="space-y-3 text-xs">
-                          <div className="p-3.5 rounded-2xl bg-white border border-[#e5e0ee] shadow-xs space-y-2.5">
+                          <div className="p-3.5 rounded-2xl bg-white border border-guardian-border-muted shadow-xs space-y-2.5">
                             <div className="flex items-center justify-between">
-                              <span className="font-bold text-[#1c1636] flex items-center gap-2">
-                                <Workflow className="w-4 h-4 text-[#7b3fc7]" /> Risk Recapture &amp; Action Center
+                              <span className="font-bold text-guardian-dark flex items-center gap-2">
+                                <Workflow className="w-4 h-4 text-guardian-purple" /> Risk Recapture &amp; Action Center
                               </span>
                               <span className="text-[10px] font-mono text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200">
                                 2 Items Ready
                               </span>
                             </div>
 
-                            <div className="p-3 rounded-xl bg-[#faf8fd] border border-[#e5e0ee] flex items-center justify-between">
+                            <div className="p-3 rounded-xl bg-guardian-surface border border-guardian-border-muted flex items-center justify-between">
                               <div>
-                                <span className="font-bold text-[#1c1636] block text-xs">HCC 19: Diabetes w/ Chronic Complications</span>
-                                <span className="text-[10px] text-[#727272]">Lab A1C 8.7 &amp; Neuropathy prescription evidence</span>
+                                <span className="font-bold text-guardian-dark block text-xs">HCC 19: Diabetes w/ Chronic Complications</span>
+                                <span className="text-[10px] text-guardian-muted">Lab A1C 8.7 &amp; Neuropathy prescription evidence</span>
                               </div>
-                              <button className="px-2.5 py-1 rounded-lg text-[10px] font-bold text-white bg-[#7b3fc7] hover:bg-[#9565d2] transition-colors">
+                              <button className="px-2.5 py-1 rounded-lg text-[10px] font-bold text-white bg-guardian-purple hover:bg-guardian-purple-light transition-colors">
                                 Query EHR
                               </button>
                             </div>
 
-                            <div className="p-3 rounded-xl bg-white border border-[#e5e0ee] flex items-center justify-between">
+                            <div className="p-3 rounded-xl bg-white border border-guardian-border-muted flex items-center justify-between">
                               <div>
-                                <span className="font-bold text-[#1c1636] block text-xs">HCC 85: Congestive Heart Failure</span>
+                                <span className="font-bold text-guardian-dark block text-xs">HCC 85: Congestive Heart Failure</span>
                                 <span className="text-[10px] text-emerald-700 font-semibold">Documented &amp; Confirmed (Oct 14)</span>
                               </div>
                               <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
@@ -472,23 +472,23 @@ export default function PlatformSection() {
                       {/* VIEW 5: Information Services / Care Plan */}
                       {(activeTab === 'Care Plan' || (activeCapability === 'services' && activeTab !== 'Overview')) && (
                         <div className="space-y-3 text-xs">
-                          <div className="p-3.5 rounded-2xl bg-white border border-[#e5e0ee] shadow-xs space-y-2">
+                          <div className="p-3.5 rounded-2xl bg-white border border-guardian-border-muted shadow-xs space-y-2">
                             <div className="flex items-center justify-between">
-                              <span className="font-bold text-[#1c1636] flex items-center gap-2">
-                                <Server className="w-4 h-4 text-[#7b3fc7]" /> Active Care Management Plan v3
+                              <span className="font-bold text-guardian-dark flex items-center gap-2">
+                                <Server className="w-4 h-4 text-guardian-purple" /> Active Care Management Plan v3
                               </span>
                               <span className="text-[10px] font-mono text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200">
                                 Protocol Live
                               </span>
                             </div>
                             <div className="grid grid-cols-2 gap-2 text-[11px]">
-                              <div className="p-2.5 rounded-xl bg-[#faf8fd] border border-[#e5e0ee]">
+                              <div className="p-2.5 rounded-xl bg-guardian-surface border border-guardian-border-muted">
                                 <span className="text-[10px] text-[#8a849b] block font-mono">PRIMARY CARE PROVIDER</span>
-                                <span className="font-bold text-[#1c1636]">Dr. Robert Chen</span>
+                                <span className="font-bold text-guardian-dark">Dr. Robert Chen</span>
                               </div>
-                              <div className="p-2.5 rounded-xl bg-[#faf8fd] border border-[#e5e0ee]">
+                              <div className="p-2.5 rounded-xl bg-guardian-surface border border-guardian-border-muted">
                                 <span className="text-[10px] text-[#8a849b] block font-mono">CARE COORDINATOR</span>
-                                <span className="font-bold text-[#1c1636]">Sarah Jenkins, RN</span>
+                                <span className="font-bold text-guardian-dark">Sarah Jenkins, RN</span>
                               </div>
                             </div>
                           </div>
@@ -498,18 +498,18 @@ export default function PlatformSection() {
                       {/* VIEW 6: Data Integration / Timeline */}
                       {(activeTab === 'Timeline' || (activeCapability === 'integration' && activeTab !== 'Overview')) && (
                         <div className="space-y-2.5 text-xs text-[#5e5873]">
-                          <div className="flex items-start gap-3 p-3 rounded-xl bg-white border border-[#e5e0ee]">
-                            <Clock className="w-4 h-4 text-[#7b3fc7] shrink-0 mt-0.5" />
+                          <div className="flex items-start gap-3 p-3 rounded-xl bg-white border border-guardian-border-muted">
+                            <Clock className="w-4 h-4 text-guardian-purple shrink-0 mt-0.5" />
                             <div>
-                              <span className="font-bold text-[#1c1636] block">Oct 28: ED Discharge ADT Alert</span>
-                              <span className="text-[11px] text-[#727272]">Winter Park Hospital • ADT feed ingested &amp; assigned to Care Manager</span>
+                              <span className="font-bold text-guardian-dark block">Oct 28: ED Discharge ADT Alert</span>
+                              <span className="text-[11px] text-guardian-muted">Winter Park Hospital • ADT feed ingested &amp; assigned to Care Manager</span>
                             </div>
                           </div>
-                          <div className="flex items-start gap-3 p-3 rounded-xl bg-white border border-[#e5e0ee]">
-                            <Clock className="w-4 h-4 text-[#7b3fc7] shrink-0 mt-0.5" />
+                          <div className="flex items-start gap-3 p-3 rounded-xl bg-white border border-guardian-border-muted">
+                            <Clock className="w-4 h-4 text-guardian-purple shrink-0 mt-0.5" />
                             <div>
-                              <span className="font-bold text-[#1c1636] block">Oct 14: Annual Wellness Visit Claim</span>
-                              <span className="text-[11px] text-[#727272]">Dr. Robert Chen • EDI 837 claim processed &amp; merged</span>
+                              <span className="font-bold text-guardian-dark block">Oct 14: Annual Wellness Visit Claim</span>
+                              <span className="text-[11px] text-guardian-muted">Dr. Robert Chen • EDI 837 claim processed &amp; merged</span>
                             </div>
                           </div>
                         </div>
@@ -521,7 +521,7 @@ export default function PlatformSection() {
 
               </div>
             </div>
-            <p className="text-xs text-[#716b89] text-center mt-3 mb-6 leading-relaxed italic">
+            <p className="text-xs text-guardian-plum-muted text-center mt-3 mb-6 leading-relaxed italic">
               *Illustrative sample demonstration data. Patient records, metrics, and outcomes are for demonstration purposes only.
             </p>
           </motion.div>
@@ -534,7 +534,7 @@ export default function PlatformSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.6, ease: 'easeOut', delay: 0.2 }}
-          className="pt-10 border-t border-[#eeecf5]"
+          className="pt-10 border-t border-guardian-purple-muted"
         >
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
             {valueFlowSteps.map((step, index) => {
@@ -542,13 +542,13 @@ export default function PlatformSection() {
               return (
                 <div key={step.title} className="relative flex items-start gap-4 group">
                   {/* Icon Circle */}
-                  <div className="w-12 h-12 rounded-2xl bg-[#f2ecf9] text-[#7b3fc7] border border-[#7b3fc7]/20 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#7b3fc7] group-hover:text-white transition-all duration-300 shadow-sm">
+                  <div className="w-12 h-12 rounded-2xl bg-guardian-purple-soft text-guardian-purple border border-guardian-purple/20 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-guardian-purple group-hover:text-white transition-all duration-300 shadow-sm">
                     <Icon className="w-6 h-6" />
                   </div>
 
                   {/* Step Info */}
                   <div className="flex-1">
-                    <h4 className="text-lg font-extrabold text-[#1c1636] mb-1">
+                    <h4 className="text-lg font-extrabold text-guardian-dark mb-1">
                       {step.title}
                     </h4>
                     <p className="text-xs sm:text-sm text-[#5e5873] leading-relaxed">

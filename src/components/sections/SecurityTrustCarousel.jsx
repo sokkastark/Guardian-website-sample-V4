@@ -52,8 +52,8 @@ const securitySlides = [
     title: 'End-to-End Encryption & Cryptographic Protection',
     description: 'Multi-layer cryptographic protections safeguard patient health records across every stage of the data lifecycle, from transit to storage.',
     icon: Lock,
-    accentColor: 'from-[#7b3fc7] to-[#9333ea]',
-    badgeBg: 'bg-[#7b3fc7]/10 text-[#7b3fc7] border-[#7b3fc7]/25',
+    accentColor: 'from-guardian-purple to-guardian-violet',
+    badgeBg: 'bg-guardian-purple/10 text-guardian-purple border-guardian-purple/25',
     items: [
       {
         title: 'AES-256 Encryption at Rest',
@@ -82,8 +82,8 @@ const securitySlides = [
     title: 'Logical Tenant Isolation & Granular Identity Control',
     description: 'Structural boundaries and granular identity verification prevent cross-organizational data exposure and enforce need-to-know access.',
     icon: UserCheck,
-    accentColor: 'from-[#4f46e5] to-[#6366f1]',
-    badgeBg: 'bg-[#4f46e5]/10 text-[#4f46e5] border-[#4f46e5]/25',
+    accentColor: 'from-guardian-indigo to-[#6366f1]',
+    badgeBg: 'bg-guardian-indigo/10 text-guardian-indigo border-guardian-indigo/25',
     items: [
       {
         title: 'Multi-Tenant Data Partitioning',
@@ -112,8 +112,8 @@ const securitySlides = [
     title: '5-Stage Secure Healthcare Data Processing Pipeline',
     description: 'Every clinical feed, claims batch, and ADT alert traverses an isolated, validated data processing pathway before reaching frontline users.',
     icon: Database,
-    accentColor: 'from-[#ff7a57] to-[#ea580c]',
-    badgeBg: 'bg-[#ff7a57]/10 text-[#ea580c] border-[#ff7a57]/25',
+    accentColor: 'from-guardian-coral to-guardian-amber',
+    badgeBg: 'bg-guardian-coral/10 text-guardian-amber border-guardian-coral/25',
     isPipeline: true,
     steps: [
       {
@@ -139,7 +139,7 @@ const securitySlides = [
         label: 'ACCESS',
         title: 'Identity & RBAC Verification',
         desc: 'SSO and user authentication verify role permissions before rendering patient master charts.',
-        ribbonBg: 'bg-[#7b3fc7]',
+        ribbonBg: 'bg-guardian-purple',
         foldColor: '#4c1d95',
         numberColor: 'text-[#4c1d95]'
       },
@@ -240,8 +240,8 @@ export default function SecurityTrustCarousel() {
 
   return (
     <div className="w-full">
-      {/* ── Top Slide Tabs Bar ── */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-[#e9e4f0]">
+      {/* Top Slide Tabs Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-guardian-border-soft">
         <div className="flex flex-wrap items-center gap-2">
           {securitySlides.map((slide, idx) => (
             <button
@@ -249,8 +249,8 @@ export default function SecurityTrustCarousel() {
               onClick={() => goToSlide(idx)}
               className={`relative overflow-hidden px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer flex items-center gap-1.5 ${
                 idx === currentIndex
-                  ? 'bg-[#1c1636] text-white shadow-sm'
-                  : 'bg-[#faf8fd] text-[#524b6b] hover:text-[#1c1636] hover:bg-[#ede8f5] border border-[#e5deef]'
+                  ? 'bg-guardian-dark text-white shadow-sm'
+                  : 'bg-guardian-surface text-guardian-plum hover:text-guardian-dark hover:bg-[#ede8f5] border border-[#e5deef]'
               }`}
               aria-label={`Go to slide ${idx + 1}: ${slide.tabTitle}`}
               aria-selected={idx === currentIndex}
@@ -266,7 +266,7 @@ export default function SecurityTrustCarousel() {
                   initial={{ width: '0%' }}
                   animate={{ width: '100%' }}
                   transition={{ duration: 10, ease: 'linear' }}
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#10b981] via-[#7b3fc7] to-[#ff7a57]"
+                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#10b981] via-guardian-purple to-guardian-coral"
                 />
               )}
             </button>
@@ -275,12 +275,12 @@ export default function SecurityTrustCarousel() {
 
         {/* Carousel Controls: Counter, Pause/Play, Prev, Next */}
         <div className="flex items-center gap-2 shrink-0">
-          <span className="font-mono text-xs font-bold text-[#8e8a9f] mr-1">
+          <span className="font-mono text-xs font-bold text-guardian-plum-subtle mr-1">
             0{currentIndex + 1} / 0{securitySlides.length}
           </span>
           <button
             onClick={() => setIsPaused((prev) => !prev)}
-            className="w-9 h-9 rounded-full bg-white border border-[#e1e1e5] hover:border-[#7b3fc7] text-[#1c1636] hover:text-[#7b3fc7] flex items-center justify-center transition-all shadow-xs hover:shadow-md cursor-pointer active:scale-95"
+            className="w-9 h-9 rounded-full bg-white border border-guardian-border hover:border-guardian-purple text-guardian-dark hover:text-guardian-purple flex items-center justify-center transition-all shadow-xs hover:shadow-md cursor-pointer active:scale-95"
             aria-label={isPaused ? "Resume auto rotation" : "Pause auto rotation"}
             title={isPaused ? "Resume auto rotation (10s)" : "Pause auto rotation"}
           >
@@ -288,14 +288,14 @@ export default function SecurityTrustCarousel() {
           </button>
           <button
             onClick={prevSlide}
-            className="w-9 h-9 rounded-full bg-white border border-[#e1e1e5] hover:border-[#7b3fc7] text-[#1c1636] hover:text-[#7b3fc7] flex items-center justify-center transition-all shadow-xs hover:shadow-md cursor-pointer active:scale-95"
+            className="w-9 h-9 rounded-full bg-white border border-guardian-border hover:border-guardian-purple text-guardian-dark hover:text-guardian-purple flex items-center justify-center transition-all shadow-xs hover:shadow-md cursor-pointer active:scale-95"
             aria-label="Previous security topic"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             onClick={nextSlide}
-            className="w-9 h-9 rounded-full bg-white border border-[#e1e1e5] hover:border-[#7b3fc7] text-[#1c1636] hover:text-[#7b3fc7] flex items-center justify-center transition-all shadow-xs hover:shadow-md cursor-pointer active:scale-95"
+            className="w-9 h-9 rounded-full bg-white border border-guardian-border hover:border-guardian-purple text-guardian-dark hover:text-guardian-purple flex items-center justify-center transition-all shadow-xs hover:shadow-md cursor-pointer active:scale-95"
             aria-label="Next security topic"
           >
             <ChevronRight className="w-4 h-4" />
@@ -303,14 +303,14 @@ export default function SecurityTrustCarousel() {
         </div>
       </div>
 
-      {/* ── Animated Slide Deck (Pauses auto-rotation on hover) ── */}
+      {/* Animated Slide Deck (Pauses auto-rotation on hover) */}
       <div 
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         className="relative overflow-hidden min-h-[460px] rounded-3xl bg-gradient-to-br from-[#120b24] via-[#1a1233] to-[#241744] text-white p-6 sm:p-10 border border-white/15 shadow-2xl"
       >
         {/* Background glow illumination */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#7b3fc7]/20 blur-[130px] rounded-full pointer-events-none" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-guardian-purple/20 blur-[130px] rounded-full pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#10b981]/15 blur-[120px] rounded-full pointer-events-none" />
         <div className="absolute inset-0 ambient-grid opacity-10 pointer-events-none" />
 
@@ -328,7 +328,7 @@ export default function SecurityTrustCarousel() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-purple-200 text-[11px] font-semibold tracking-wider uppercase mb-3 backdrop-blur-md">
-                  <Icon className="w-3.5 h-3.5 text-[#ff7a57]" />
+                  <Icon className="w-3.5 h-3.5 text-guardian-coral" />
                   <span>{currentSlide.badge}</span>
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
@@ -357,7 +357,7 @@ export default function SecurityTrustCarousel() {
                     className="p-5 sm:p-6 rounded-2xl bg-white/8 hover:bg-white/12 border border-white/15 backdrop-blur-md transition-all duration-300 shadow-sm"
                   >
                     <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-[#7b3fc7]/40 border border-[#7b3fc7]/60 flex items-center justify-center shrink-0 mt-0.5 text-purple-200">
+                      <div className="w-8 h-8 rounded-lg bg-guardian-purple/40 border border-guardian-purple/60 flex items-center justify-center shrink-0 mt-0.5 text-purple-200">
                         <CheckCircle2 className="w-4 h-4 text-[#10b981]" />
                       </div>
                       <div>
@@ -388,7 +388,7 @@ export default function SecurityTrustCarousel() {
         </AnimatePresence>
       </div>
 
-      {/* ── Slide Progress Dot Indicators ── */}
+      {/* Slide Progress Dot Indicators */}
       <div className="flex items-center justify-center gap-2.5 mt-5">
         {securitySlides.map((slide, idx) => (
           <button
@@ -397,8 +397,8 @@ export default function SecurityTrustCarousel() {
             aria-label={`Jump to slide ${idx + 1}`}
             className={`relative overflow-hidden transition-all duration-300 cursor-pointer rounded-full ${
               idx === currentIndex
-                ? 'w-10 h-2 bg-[#7b3fc7]'
-                : 'w-2 h-2 bg-[#d1cadb] hover:bg-[#adabb7]'
+                ? 'w-10 h-2 bg-guardian-purple'
+                : 'w-2 h-2 bg-[#d1cadb] hover:bg-guardian-gray'
             }`}
           >
             {idx === currentIndex && !isPaused && !isHovered && (

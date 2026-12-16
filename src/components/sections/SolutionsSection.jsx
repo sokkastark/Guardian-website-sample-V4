@@ -43,7 +43,7 @@ export default function SolutionsSection() {
       pillTagline: 'Executive Cockpits & Forecasts',
       gradientId: 'grad-purple',
       color: '#7b3fc7',
-      gradientCss: 'from-[#7b3fc7] to-[#9333ea]',
+      gradientCss: 'from-guardian-purple to-guardian-violet',
       icon: Search,
       desc: 'Executive cockpits, network utilization patterns, and predictive contract forecasts.',
       midDeg: 180,
@@ -117,7 +117,7 @@ export default function SolutionsSection() {
       pillTagline: 'HEDIS & Gap Closure Prompts',
       gradientId: 'grad-pink',
       color: '#ec4899',
-      gradientCss: 'from-[#ec4899] to-[#ff7a57]',
+      gradientCss: 'from-[#ec4899] to-guardian-coral',
       icon: Target,
       desc: 'Real-time HEDIS surveillance, automated gap closure prompts, and MIPS compliance.',
       midDeg: 60,
@@ -154,11 +154,11 @@ export default function SolutionsSection() {
   return (
     <section 
       id="solutions" 
-      className="relative py-8 sm:py-10 lg:py-12 bg-[#f8f7fc] text-[#1c1636] overflow-hidden select-none border-t border-[#f0edf7]"
+      className="relative py-8 sm:py-10 lg:py-12 bg-[#f8f7fc] text-guardian-dark overflow-hidden select-none border-t border-[#f0edf7]"
     >
       {/* Background ambient accents */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-tr from-[#7b3fc7]/6 via-[#ff7a57]/4 to-transparent rounded-full blur-[120px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-tr from-guardian-purple/6 via-guardian-coral/4 to-transparent rounded-full blur-[120px]" />
         <div className="absolute inset-0 ambient-grid opacity-[0.03]" />
       </div>
 
@@ -167,19 +167,19 @@ export default function SolutionsSection() {
         {/* SECTION HEADER (With Explore Button placed compactly on the top right) */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-4 sm:mb-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f3edf9] border border-[#7b3fc7]/25 text-[#7b3fc7] text-[11px] font-semibold tracking-wider uppercase mb-2 shadow-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#7b3fc7] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f3edf9] border border-guardian-purple/25 text-guardian-purple text-[11px] font-semibold tracking-wider uppercase mb-2 shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-guardian-purple animate-pulse" />
               <span>SOLUTIONS</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1c1636] leading-[1.15] mb-2">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-guardian-dark leading-[1.15] mb-2">
               Built around the work{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7b3fc7] via-[#9333ea] to-[#ff7a57]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-guardian-purple via-guardian-violet to-guardian-coral">
                 healthcare organizations need to get done.
               </span>
             </h2>
 
-            <p className="text-xs sm:text-sm text-[#524b6b] leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm text-guardian-plum leading-relaxed font-normal">
               From population health to quality, our solutions help you improve care, performance, and outcomes.
             </p>
           </div>
@@ -188,7 +188,7 @@ export default function SolutionsSection() {
           <div className="shrink-0 pb-1">
             <Link
               to="/solutions"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-[#7b3fc7] via-[#8b5cf6] to-[#a855f7] hover:from-[#8b5cf6] hover:to-[#c084fc] shadow-[0_4px_20px_rgba(123,63,199,0.3)] hover:shadow-[0_6px_25px_rgba(123,63,199,0.45)] hover:scale-[1.02] active:scale-95 transition-all duration-300 group"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-guardian-purple via-[#8b5cf6] to-[#a855f7] hover:from-[#8b5cf6] hover:to-[#c084fc] shadow-[0_4px_20px_rgba(123,63,199,0.3)] hover:shadow-[0_6px_25px_rgba(123,63,199,0.45)] hover:scale-[1.02] active:scale-95 transition-all duration-300 group"
             >
               <span>Explore solutions</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -196,11 +196,7 @@ export default function SolutionsSection() {
           </div>
         </div>
 
-        {/* ─────────────────────────────────────────────────────────────
-            INFOGRAPHIC DIAGRAM AREA
-            Desktop (lg): SVG diagram layout (viewBox 0 0 1000 460)
-            Mobile (<lg): Stacked cards + Interactive Wheel
-            ───────────────────────────────────────────────────────────── */}
+        {/* INFOGRAPHIC DIAGRAM AREA — Desktop (lg): SVG diagram layout (viewBox 0 0 1000 460) — Mobile (<lg): Stacked cards + Interactive Wheel */}
         <div className="relative pt-1 pb-1">
           
           {/* DESKTOP UNIFIED VIEW (lg+) */}
@@ -428,7 +424,7 @@ export default function SolutionsSection() {
                   <span className="text-[10px] font-extrabold tracking-wider text-[#475569] uppercase block">
                     GUARDIAN
                   </span>
-                  <span className="text-[11px] font-black text-[#1c1636] uppercase block">
+                  <span className="text-[11px] font-black text-guardian-dark uppercase block">
                     SOLUTIONS
                   </span>
                   <div className="flex items-center justify-center gap-1 mt-1">
@@ -492,7 +488,7 @@ export default function SolutionsSection() {
                 <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#94a3b8] block">
                   ACTIVE SOLUTION MODULE:
                 </span>
-                <h4 className="text-sm font-extrabold text-[#1c1636]">
+                <h4 className="text-sm font-extrabold text-guardian-dark">
                   {activeSolution.title} — <span style={{ color: activeSolution.color }}>{activeSolution.subtitle}</span>
                 </h4>
               </div>
@@ -505,7 +501,7 @@ export default function SolutionsSection() {
 
           {/* HANDWRITTEN ANNOTATION */}
           <div className="w-full text-right mt-3 pr-2 sm:pr-4">
-            <span className="font-['Caveat',cursive] text-xl sm:text-2xl text-[#7b3fc7]/85 -rotate-2 inline-block tracking-wide">
+            <span className="font-['Caveat',cursive] text-xl sm:text-2xl text-guardian-purple/85 -rotate-2 inline-block tracking-wide">
               Connected solutions. Real impact.
             </span>
           </div>

@@ -7,7 +7,7 @@ export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
   const [showFloater, setShowFloater] = useState(false);
 
-  // Title mapping for routes and sections (Resolves F14 audit requirement)
+  // Route and section document titles
   useEffect(() => {
     const titles = {
       '/': 'Guardian Health Service | Healthcare Intelligence',
@@ -150,7 +150,7 @@ export default function ScrollToTop() {
           transition={{ duration: 0.2, ease: 'easeOut' }}
           onClick={scrollToTop}
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#7b3fc7] hover:bg-[#6833ab] text-white font-semibold text-xs sm:text-sm shadow-[0_8px_25px_rgba(123,63,199,0.45)] border border-white/20 backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer group"
+          className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-guardian-purple hover:bg-[#6833ab] text-white font-semibold text-xs sm:text-sm shadow-[0_8px_25px_rgba(123,63,199,0.45)] border border-white/20 backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer group"
         >
           <span>Back to top</span>
           <ArrowUp className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" />

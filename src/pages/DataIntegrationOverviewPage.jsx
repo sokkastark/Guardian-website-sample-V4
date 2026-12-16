@@ -1,6 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useAutoRotate } from '../hooks/useAutoRotate';
+import { useHashScroll } from '../hooks/useHashNavigation';
 import { 
   Database, 
   Network, 
@@ -33,6 +35,12 @@ import {
 } from 'lucide-react';
 import { RibbonStepGrid } from '../components/common/RibbonStepCard';
 
+const DATA_ALIAS_MAP = {
+  'clinical-integration': 'clinical',
+  'claims-integration': 'claims',
+  'labs-pharmacy-other': 'labs-pharmacy'
+};
+
 export default function DataIntegrationOverviewPage() {
   const [dataStage1Tab, setDataStage1Tab] = useState(0);
   const [dataStage1Paused, setDataStage1Paused] = useState(false);
@@ -40,87 +48,35 @@ export default function DataIntegrationOverviewPage() {
   const [dataStage2Paused, setDataStage2Paused] = useState(false);
   const [activeProofIdx, setActiveProofIdx] = useState(0);
   const [proofPaused, setProofPaused] = useState(false);
-  const location = useLocation();
 
-  // Auto 15-second timer for Carousel Stage 1 (Clinical, Claims, HIE & ADT)
-  useEffect(() => {
-    if (dataStage1Paused) return;
-    const timer = setInterval(() => {
-      setDataStage1Tab((prev) => (prev + 1) % 3);
-    }, 15000);
-    return () => clearInterval(timer);
-  }, [dataStage1Paused, dataStage1Tab]);
+  useAutoRotate(dataStage1Paused, 3, setDataStage1Tab, 15000, dataStage1Tab);
+  useAutoRotate(dataStage2Paused, 3, setDataStage2Tab, 15000, dataStage2Tab);
+  useAutoRotate(proofPaused, 4, setActiveProofIdx, 15000, activeProofIdx);
 
-  // Auto 15-second timer for Carousel Stage 2 (Labs & Pharmacy, Data Foundation, APIs & Mobile)
-  useEffect(() => {
-    if (dataStage2Paused) return;
-    const timer = setInterval(() => {
-      setDataStage2Tab((prev) => (prev + 1) % 3);
-    }, 15000);
-    return () => clearInterval(timer);
-  }, [dataStage2Paused, dataStage2Tab]);
-
-  // Auto 15-second carousel timer for Interoperability Proof (pauses on hover, resets on manual change)
-  useEffect(() => {
-    if (proofPaused) return;
-    const timer = setInterval(() => {
-      setActiveProofIdx((prev) => (prev + 1) % 4);
-    }, 15000);
-    return () => clearInterval(timer);
-  }, [proofPaused, activeProofIdx]);
-
-  // Smooth hash scrolling for direct links and dropdown navigation
-  useEffect(() => {
-    if (location.hash) {
-      const rawHash = location.hash.replace('#', '');
-      const aliasMap = {
-        'clinical-integration': 'clinical',
-        'claims-integration': 'claims',
-        'labs-pharmacy-other': 'labs-pharmacy'
-      };
-      const targetId = aliasMap[rawHash] || rawHash;
-
-      // Automatically switch to the matching tab in Carousel Stage 1 or 2
-      if (targetId === 'clinical') {
-        setDataStage1Tab(0);
-      } else if (targetId === 'claims') {
-        setDataStage1Tab(1);
-      } else if (targetId === 'hie-adt') {
-        setDataStage1Tab(2);
-      } else if (targetId === 'labs-pharmacy') {
-        setDataStage2Tab(0);
-      } else if (targetId === 'data-foundation') {
-        setDataStage2Tab(1);
-      } else if (targetId === 'apis-mobile') {
-        setDataStage2Tab(2);
-      }
-
-      const timer = setTimeout(() => {
-        const el = document.getElementById(targetId);
-        if (el) {
-          const headerOffset = 90;
-          const elementPosition = el.getBoundingClientRect().top + window.pageYOffset;
-          const offsetPosition = Math.max(0, elementPosition - headerOffset);
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: 'smooth'
-          });
-        }
-      }, 80);
-      return () => clearTimeout(timer);
+  const hash = useHashScroll({ aliasMap: DATA_ALIAS_MAP, delay: 80 });
+  const [prevHash, setPrevHash] = useState('');
+  if (hash !== prevHash) {
+    setPrevHash(hash);
+    if (hash) {
+      const rawHash = hash.slice(1);
+      const targetId = DATA_ALIAS_MAP[rawHash] || rawHash;
+      if (targetId === 'clinical') setDataStage1Tab(0);
+      else if (targetId === 'claims') setDataStage1Tab(1);
+      else if (targetId === 'hie-adt') setDataStage1Tab(2);
+      else if (targetId === 'labs-pharmacy') setDataStage2Tab(0);
+      else if (targetId === 'data-foundation') setDataStage2Tab(1);
+      else if (targetId === 'apis-mobile') setDataStage2Tab(2);
     }
-  }, [location.hash, location.pathname]);
+  }
 
-  // ─────────────────────────────────────────────────────────────
   // 5-STAGE INTEROPERABILITY PIPELINE (BRAND PALETTE)
-  // ─────────────────────────────────────────────────────────────
   const pipelineSteps = [
     {
       num: '01',
       label: 'INGEST',
       title: 'Multi-Source Feed Ingestion',
       desc: 'Connect ambulatory EHRs, 837/835 EDI claims, regional HIE feeds, ADT event streams, diagnostic labs, and CMS CCLF/BCDA files.',
-      ribbonBg: 'bg-[#7b3fc7]',
+      ribbonBg: 'bg-guardian-purple',
       foldColor: '#582799',
       numberColor: 'text-[#582799]'
     },
@@ -129,7 +85,7 @@ export default function DataIntegrationOverviewPage() {
       label: 'PARSE & MAP',
       title: 'Format Parsing & MPI Matching',
       desc: 'Parse FHIR R4, HL7 v2, and C-CDA payloads with deterministic and probabilistic Master Patient Index (MPI) identity resolution.',
-      ribbonBg: 'bg-[#4f46e5]',
+      ribbonBg: 'bg-guardian-indigo',
       foldColor: '#3730a3',
       numberColor: 'text-[#3730a3]'
     },
@@ -138,7 +94,7 @@ export default function DataIntegrationOverviewPage() {
       label: 'NORMALIZE',
       title: 'Semantic Code Standardization',
       desc: 'Standardize disparate vendor codes into canonical ICD-10, CPT, LOINC, and RxNorm clinical terminologies.',
-      ribbonBg: 'bg-[#9333ea]',
+      ribbonBg: 'bg-guardian-violet',
       foldColor: '#6b21a8',
       numberColor: 'text-[#6b21a8]'
     },
@@ -147,7 +103,7 @@ export default function DataIntegrationOverviewPage() {
       label: 'ENRICH',
       title: 'Longitudinal Record Synthesis',
       desc: 'Synthesize data into unified Patient Master Charts (PMC), risk stratification models, and quality care gap engines.',
-      ribbonBg: 'bg-[#ea580c]',
+      ribbonBg: 'bg-guardian-amber',
       foldColor: '#9a3412',
       numberColor: 'text-[#9a3412]'
     },
@@ -156,15 +112,13 @@ export default function DataIntegrationOverviewPage() {
       label: 'DELIVER',
       title: 'Workflow & API Delivery',
       desc: 'Expose real-time data to care manager workspaces, point-of-care alerts, and developer REST/FHIR APIs.',
-      ribbonBg: 'bg-[#ff7a57]',
+      ribbonBg: 'bg-guardian-coral',
       foldColor: '#c2410c',
       numberColor: 'text-[#c2410c]'
     }
   ];
 
-  // ─────────────────────────────────────────────────────────────
   // UI PROOF APPLICATION SHOWCASE (GENUINE APPLICATION VIEWS)
-  // ─────────────────────────────────────────────────────────────
   const uiShowcase = [
     {
       id: 'clinical-integration',
@@ -223,12 +177,10 @@ export default function DataIntegrationOverviewPage() {
   ];
 
   return (
-    <div className="bg-white text-[#35304c] min-h-screen">
+    <div className="bg-white text-guardian-body min-h-screen">
       
-      {/* ─────────────────────────────────────────────────────────────
-          SECTION 1: HERO (PANORAMIC CORPORATE HERO BANNER)
-          ───────────────────────────────────────────────────────────── */}
-      <section className="relative w-full pt-32 sm:pt-40 pb-20 sm:pb-28 bg-[#0d1527] text-white overflow-hidden border-b border-[#1c1636]">
+      {/* SECTION 1: HERO (PANORAMIC CORPORATE HERO BANNER) */}
+      <section className="relative w-full pt-32 sm:pt-40 pb-20 sm:pb-28 bg-guardian-navy text-white overflow-hidden border-b border-guardian-dark">
         
         {/* Full-Bleed Background Overlay */}
         <div className="absolute inset-0 pointer-events-none z-0">
@@ -237,12 +189,12 @@ export default function DataIntegrationOverviewPage() {
             alt="Guardian Data & Integration Ingestion Infrastructure" 
             className="w-full h-full object-cover object-center filter brightness-[0.55] contrast-110"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0d1527]/95 via-[#0d1527]/80 to-[#0d1527]/65" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0d1527]/80 via-transparent to-[#0d1527]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-guardian-navy/95 via-guardian-navy/80 to-guardian-navy/65" />
+          <div className="absolute inset-0 bg-gradient-to-b from-guardian-navy/80 via-transparent to-guardian-navy" />
           
           {/* Ambient Lighting Accents */}
-          <div className="absolute top-1/4 left-1/4 w-[600px] h-[450px] bg-[#7b3fc7]/30 blur-[140px] rounded-full" />
-          <div className="absolute bottom-10 right-10 w-[500px] h-[350px] bg-[#ff7a57]/20 blur-[120px] rounded-full" />
+          <div className="absolute top-1/4 left-1/4 w-[600px] h-[450px] bg-guardian-purple/30 blur-[140px] rounded-full" />
+          <div className="absolute bottom-10 right-10 w-[500px] h-[350px] bg-guardian-coral/20 blur-[120px] rounded-full" />
           <div className="absolute inset-0 ambient-grid opacity-25" />
         </div>
 
@@ -257,12 +209,12 @@ export default function DataIntegrationOverviewPage() {
               className="lg:col-span-7"
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-purple-200 text-xs font-semibold tracking-wider uppercase mb-6 shadow-xs">
-                <Database className="w-3.5 h-3.5 text-[#ff7a57]" />
+                <Database className="w-3.5 h-3.5 text-guardian-coral" />
                 <span>GUARDIAN DATA &amp; INTEGRATION SUITE</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
-                Connecting the healthcare ecosystem across <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-white to-[#ff7a57]">EHRs, claims, HIEs, and APIs.</span>
+                Connecting the healthcare ecosystem across <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-white to-guardian-coral">EHRs, claims, HIEs, and APIs.</span>
               </h1>
 
               <p className="text-base sm:text-lg text-purple-100/90 leading-relaxed max-w-2xl mb-8 font-normal">
@@ -272,10 +224,10 @@ export default function DataIntegrationOverviewPage() {
               <div className="flex flex-wrap items-center gap-4">
                 <Link
                   to="/company?intent=demo#contact"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold text-xs sm:text-sm text-white bg-[#7b3fc7] hover:bg-[#9565d2] shadow-[0_4px_25px_rgba(123,63,199,0.45)] transition-all duration-300 hover:scale-[1.02] active:scale-95 whitespace-nowrap shrink-0 group"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold text-xs sm:text-sm text-white bg-guardian-purple hover:bg-guardian-purple-light shadow-[0_4px_25px_rgba(123,63,199,0.45)] transition-all duration-300 hover:scale-[1.02] active:scale-95 whitespace-nowrap shrink-0 group"
                 >
                   <span>Request an Integration Demo</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-[#ff7a57]" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform text-guardian-coral" />
                 </Link>
 
                 <a
@@ -295,21 +247,21 @@ export default function DataIntegrationOverviewPage() {
               className="lg:col-span-5 hidden lg:block transform lg:scale-108 transition-transform duration-300"
             >
               <div className="relative group">
-                <div className="absolute -inset-2 bg-gradient-to-tr from-[#7b3fc7]/40 to-[#ff7a57]/30 rounded-3xl blur-2xl opacity-90 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                <div className="absolute -inset-2 bg-gradient-to-tr from-guardian-purple/40 to-guardian-coral/30 rounded-3xl blur-2xl opacity-90 group-hover:opacity-100 transition-opacity pointer-events-none" />
                 <div className="relative rounded-2xl bg-[#1a1233]/95 border border-white/30 backdrop-blur-xl p-3 shadow-2xl overflow-hidden">
                   <div className="flex items-center justify-between px-3 py-1.5 bg-[#120b24] rounded-lg border-b border-white/15 mb-2">
                     <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#ff7a57]/80 inline-block" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-guardian-coral/80 inline-block" />
                       <span className="w-2.5 h-2.5 rounded-full bg-[#eab308]/80 inline-block" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#7b3fc7]/80 inline-block" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-guardian-purple/80 inline-block" />
                       <span className="text-[10px] text-purple-200 font-mono ml-2">data.itsguardian.com</span>
                     </div>
-                    <span className="text-[9px] font-mono px-2.5 py-0.5 rounded bg-[#7b3fc7] text-white font-bold">
+                    <span className="text-[9px] font-mono px-2.5 py-0.5 rounded bg-guardian-purple text-white font-bold">
                       Integration Pipeline
                     </span>
                   </div>
 
-                  <div className="relative rounded-md overflow-hidden bg-white border border-[#e9e4f0] shadow-md">
+                  <div className="relative rounded-md overflow-hidden bg-white border border-guardian-border-soft shadow-md">
                     <img 
                       src="/images/appliction images/ui-adt-notifications.png" 
                       alt="Guardian Real-Time ADT & Data Integration Suite" 
@@ -323,7 +275,7 @@ export default function DataIntegrationOverviewPage() {
 
                   <div className="mt-2.5 flex items-center justify-between text-[11px] text-purple-200 font-mono px-1 font-medium">
                     <span className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#ff7a57]" /> Standardized Exchange Protocols
+                      <CheckCircle2 className="w-3.5 h-3.5 text-guardian-coral" /> Standardized Exchange Protocols
                     </span>
                     <span className="text-purple-300 font-bold">Multi-Source Ingestion</span>
                   </div>
@@ -335,21 +287,19 @@ export default function DataIntegrationOverviewPage() {
         </div>
       </section>
 
-      {/* ─────────────────────────────────────────────────────────────
-          SECTION 2: THE INTEROPERABILITY PIPELINE (INFOGRAPHIC PATHWAY)
-          ───────────────────────────────────────────────────────────── */}
-      <section id="pipeline" className="py-20 sm:py-28 bg-[#faf8fd] border-b border-[#e9e4f0] relative overflow-hidden scroll-mt-24">
+      {/* SECTION 2: THE INTEROPERABILITY PIPELINE (INFOGRAPHIC PATHWAY) */}
+      <section id="pipeline" className="py-20 sm:py-28 bg-guardian-surface border-b border-guardian-border-soft relative overflow-hidden scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="max-w-3xl mb-14">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#7b3fc7]/10 text-[#7b3fc7] text-xs font-semibold tracking-wider uppercase mb-3 border border-[#7b3fc7]/20 shadow-2xs">
-              <Cpu className="w-3.5 h-3.5 text-[#ff7a57]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-guardian-purple/10 text-guardian-purple text-xs font-semibold tracking-wider uppercase mb-3 border border-guardian-purple/20 shadow-2xs">
+              <Cpu className="w-3.5 h-3.5 text-guardian-coral" />
               <span>THE INTEROPERABILITY PIPELINE</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1c1636] tracking-tight mb-4 leading-tight">
-              From fragmented feeds to a <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7b3fc7] via-[#4f46e5] to-[#ff7a57]">synchronized data foundation.</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-guardian-dark tracking-tight mb-4 leading-tight">
+              From fragmented feeds to a <span className="text-transparent bg-clip-text bg-gradient-to-r from-guardian-purple via-guardian-indigo to-guardian-coral">synchronized data foundation.</span>
             </h2>
-            <p className="text-base sm:text-lg text-[#524b6b] leading-relaxed">
+            <p className="text-base sm:text-lg text-guardian-plum leading-relaxed">
               Guardian’s ingestion engine transforms siloed healthcare data streams into a unified longitudinal record across 5 automated stages:
             </p>
           </div>
@@ -362,18 +312,12 @@ export default function DataIntegrationOverviewPage() {
         </div>
       </section>
 
-      {/* ─────────────────────────────────────────────────────────────
-          CAROUSEL STAGE 1: INGESTION & REAL-TIME FEEDS (SECTIONS 1, 2, 3)
-          Contains Modules:
-          - 01 / Clinical Integration (#clinical)
-          - 02 / Claims Integration (#claims)
-          - 03 / HIE & ADT Event Monitoring (#hie-adt)
-          ───────────────────────────────────────────────────────────── */}
+      {/* CAROUSEL STAGE 1: INGESTION & REAL-TIME FEEDS (SECTIONS 1, 2, 3) — Contains Modules: — - 01 / Clinical Integration (#clinical) — - 02 / Claims Integration (#claims) — - 03 / HIE & ADT Event Monitoring (#hie-adt) */}
       <section 
         id="data-stage-1" 
         onMouseEnter={() => setDataStage1Paused(true)}
         onMouseLeave={() => setDataStage1Paused(false)}
-        className="py-20 sm:py-28 bg-white border-b border-[#e9e4f0] scroll-mt-24 relative"
+        className="py-20 sm:py-28 bg-white border-b border-guardian-border-soft scroll-mt-24 relative"
       >
         {/* Invisible anchor target points for header dropdown links */}
         <div id="clinical" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
@@ -383,13 +327,13 @@ export default function DataIntegrationOverviewPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Carousel Stage Header & Controller */}
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5 mb-10 pb-6 border-b border-[#e9e4f0]">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5 mb-10 pb-6 border-b border-guardian-border-soft">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7b3fc7]/10 text-[#7b3fc7] font-mono text-xs font-bold uppercase tracking-wider mb-2">
-                <Sparkles className="w-3.5 h-3.5 text-[#7b3fc7]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-guardian-purple/10 text-guardian-purple font-mono text-xs font-bold uppercase tracking-wider mb-2">
+                <Sparkles className="w-3.5 h-3.5 text-guardian-purple" />
                 <span>DATA &amp; INTEGRATION STAGE 01 • INGESTION &amp; REAL-TIME FEEDS</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#1c1636]">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-guardian-dark">
                 {dataStage1Tabs[dataStage1Tab].title}
               </h2>
             </div>
@@ -398,31 +342,31 @@ export default function DataIntegrationOverviewPage() {
             <div className="flex items-center gap-2 sm:gap-3 flex-nowrap shrink-0 overflow-x-auto scrollbar-none max-w-full py-1">
               {/* 15-second Auto-Change Visual Indicator */}
               <div 
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#faf8fd] border border-[#e5deee] text-[11px] font-mono text-[#716b89] shrink-0 whitespace-nowrap"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-guardian-surface border border-guardian-border-tint text-[11px] font-mono text-guardian-plum-muted shrink-0 whitespace-nowrap"
                 title={dataStage1Paused ? "Auto-play paused on hover" : "Auto-advancing every 15s"}
               >
-                <Clock className="w-3.5 h-3.5 text-[#7b3fc7]" />
-                <div className="w-12 h-1 bg-[#e5deee] rounded-full overflow-hidden">
+                <Clock className="w-3.5 h-3.5 text-guardian-purple" />
+                <div className="w-12 h-1 bg-guardian-border-tint rounded-full overflow-hidden">
                   <motion.div
                     key={`data1-${dataStage1Tab}-${dataStage1Paused}`}
                     initial={{ width: '0%' }}
                     animate={{ width: dataStage1Paused ? '0%' : '100%' }}
                     transition={{ duration: dataStage1Paused ? 0 : 15, ease: 'linear' }}
-                    className="h-full bg-[#7b3fc7] rounded-full"
+                    className="h-full bg-guardian-purple rounded-full"
                   />
                 </div>
                 <span>15s</span>
               </div>
 
-              <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-[#faf8fd] border border-[#e5deee] gap-1 shadow-2xs shrink-0 whitespace-nowrap">
+              <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-guardian-surface border border-guardian-border-tint gap-1 shadow-2xs shrink-0 whitespace-nowrap">
                 {dataStage1Tabs.map((tab, idx) => (
                   <button
                     key={tab.id}
                     onClick={() => setDataStage1Tab(idx)}
                     className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
                       dataStage1Tab === idx
-                        ? 'bg-[#7b3fc7] text-white shadow-xs'
-                        : 'text-[#524b6b] hover:text-[#1c1636] hover:bg-white'
+                        ? 'bg-guardian-purple text-white shadow-xs'
+                        : 'text-guardian-plum hover:text-guardian-dark hover:bg-white'
                     }`}
                   >
                     {tab.badge}
@@ -435,17 +379,17 @@ export default function DataIntegrationOverviewPage() {
                 <button
                   onClick={() => setDataStage1Tab((prev) => (prev > 0 ? prev - 1 : dataStage1Tabs.length - 1))}
                   aria-label="Previous integration feed"
-                  className="w-8 h-8 rounded-xl bg-[#faf8fd] border border-[#e5deee] hover:border-[#7b3fc7] text-[#524b6b] hover:text-[#7b3fc7] flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
+                  className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
-                <span className="text-xs font-mono font-bold text-[#716b89] px-1 shrink-0">
+                <span className="text-xs font-mono font-bold text-guardian-plum-muted px-1 shrink-0">
                   {dataStage1Tab + 1}/{dataStage1Tabs.length}
                 </span>
                 <button
                   onClick={() => setDataStage1Tab((prev) => (prev < dataStage1Tabs.length - 1 ? prev + 1 : 0))}
                   aria-label="Next integration feed"
-                  className="w-8 h-8 rounded-xl bg-[#faf8fd] border border-[#e5deee] hover:border-[#7b3fc7] text-[#524b6b] hover:text-[#7b3fc7] flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
+                  className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -466,72 +410,72 @@ export default function DataIntegrationOverviewPage() {
               >
                 {/* Left Narrative */}
                 <div className="lg:col-span-5">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#7b3fc7]/10 text-[#7b3fc7] text-xs font-semibold tracking-wider uppercase mb-4 border border-[#7b3fc7]/20 shadow-2xs">
-                    <Network className="w-3.5 h-3.5 text-[#ff7a57]" />
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-guardian-purple/10 text-guardian-purple text-xs font-semibold tracking-wider uppercase mb-4 border border-guardian-purple/20 shadow-2xs">
+                    <Network className="w-3.5 h-3.5 text-guardian-coral" />
                     <span>01 / CLINICAL EHR INTEGRATION</span>
                   </div>
 
-                  <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1c1636] tracking-tight mb-4 leading-tight">
-                    Bi-directional clinical data exchange across <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7b3fc7] via-[#4f46e5] to-[#ff7a57]">disparate EHR platforms.</span>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold text-guardian-dark tracking-tight mb-4 leading-tight">
+                    Bi-directional clinical data exchange across <span className="text-transparent bg-clip-text bg-gradient-to-r from-guardian-purple via-guardian-indigo to-guardian-coral">disparate EHR platforms.</span>
                   </h2>
 
-                  <p className="text-base text-[#524b6b] leading-relaxed mb-6 font-normal">
+                  <p className="text-base text-guardian-plum leading-relaxed mb-6 font-normal">
                     Connect ambulatory and acute EHR systems across hospital networks, independent practices, and specialized clinics. Ingest clinical encounters, problem lists, vital signs, and discharge summaries with write-back capabilities directly into clinician workflows.
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-[#faf8fd] border border-[#e9e4f0] mb-6 space-y-2.5">
-                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#7b3fc7]">
+                  <div className="p-4 rounded-2xl bg-guardian-surface border border-guardian-border-soft mb-6 space-y-2.5">
+                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-guardian-purple">
                       Supported Standards &amp; Formats
                     </div>
-                    <div className="flex flex-wrap gap-2 text-xs text-[#1c1636]">
-                      <span className="px-2.5 py-1 rounded-md bg-white border border-[#e9e4f0] font-mono font-medium">C-CDA XML</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white border border-[#e9e4f0] font-mono font-medium">FHIR R4</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white border border-[#e9e4f0] font-mono font-medium">Direct Messaging (DSM)</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white border border-[#e9e4f0] font-mono font-medium">LOINC / SNOMED</span>
+                    <div className="flex flex-wrap gap-2 text-xs text-guardian-dark">
+                      <span className="px-2.5 py-1 rounded-md bg-white border border-guardian-border-soft font-mono font-medium">C-CDA XML</span>
+                      <span className="px-2.5 py-1 rounded-md bg-white border border-guardian-border-soft font-mono font-medium">FHIR R4</span>
+                      <span className="px-2.5 py-1 rounded-md bg-white border border-guardian-border-soft font-mono font-medium">Direct Messaging (DSM)</span>
+                      <span className="px-2.5 py-1 rounded-md bg-white border border-guardian-border-soft font-mono font-medium">LOINC / SNOMED</span>
                     </div>
                   </div>
 
                   <Link
                     to="/platform/patient-intelligence/patient-360"
-                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#7b3fc7] hover:text-[#9565d2] transition-colors group"
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-guardian-purple hover:text-guardian-purple-light transition-colors group"
                   >
                     <span>Explore Longitudinal Patient Master Chart</span>
-                    <ArrowRight className="w-4 h-4 text-[#ff7a57] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-guardian-coral group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
 
                 {/* Right Capability Cards (2x2 Grid) */}
                 <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="p-6 rounded-2xl bg-[#faf8fd] border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#7b3fc7]/10 text-[#7b3fc7] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-guardian-surface border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-purple/10 text-guardian-purple flex items-center justify-center mb-3">
                       <Database className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">Multi-EHR Feed Connectivity</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Connect disparate ambulatory and acute EHR platforms into a single unified clinical integration network across multi-practice systems.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">Multi-EHR Feed Connectivity</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Connect disparate ambulatory and acute EHR platforms into a single unified clinical integration network across multi-practice systems.</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-[#faf8fd] border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#7b3fc7]/10 text-[#7b3fc7] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-guardian-surface border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-purple/10 text-guardian-purple flex items-center justify-center mb-3">
                       <FileCode className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">C-CDA &amp; FHIR Ingestion</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Ingest and parse structured C-CDA XML documents, CCD summaries, FHIR R4 resources, and clinical notes in real time.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">C-CDA &amp; FHIR Ingestion</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Ingest and parse structured C-CDA XML documents, CCD summaries, FHIR R4 resources, and clinical notes in real time.</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-[#faf8fd] border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#7b3fc7]/10 text-[#7b3fc7] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-guardian-surface border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-purple/10 text-guardian-purple flex items-center justify-center mb-3">
                       <Share2 className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">Direct Secure Messaging (DSM)</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Automated DSM protocol integration for securely transmitting and receiving patient summary documents and referral packets.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">Direct Secure Messaging (DSM)</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Automated DSM protocol integration for securely transmitting and receiving patient summary documents and referral packets.</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-[#faf8fd] border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#7b3fc7]/10 text-[#7b3fc7] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-guardian-surface border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-purple/10 text-guardian-purple flex items-center justify-center mb-3">
                       <Workflow className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">Point-of-Care Write-Back</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Route validated care plans, suspected risk conditions, and quality care gap alerts back into clinician EHR encounter workflows.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">Point-of-Care Write-Back</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Route validated care plans, suspected risk conditions, and quality care gap alerts back into clinician EHR encounter workflows.</p>
                   </div>
                 </div>
               </motion.div>
@@ -548,72 +492,72 @@ export default function DataIntegrationOverviewPage() {
               >
                 {/* Left Narrative */}
                 <div className="lg:col-span-5">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ff7a57]/10 text-[#ea580c] text-xs font-semibold tracking-wider uppercase mb-4 border border-[#ff7a57]/20 shadow-2xs">
-                    <FileText className="w-3.5 h-3.5 text-[#ff7a57]" />
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-guardian-coral/10 text-guardian-amber text-xs font-semibold tracking-wider uppercase mb-4 border border-guardian-coral/20 shadow-2xs">
+                    <FileText className="w-3.5 h-3.5 text-guardian-coral" />
                     <span>02 / PAYER CLAIMS &amp; FINANCIAL FEEDS</span>
                   </div>
 
-                  <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1c1636] tracking-tight mb-4 leading-tight">
-                    Ingest 837/835 claims, CMS CCLF files, and <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff7a57] via-[#ea580c] to-[#7b3fc7]">payer remittance feeds.</span>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold text-guardian-dark tracking-tight mb-4 leading-tight">
+                    Ingest 837/835 claims, CMS CCLF files, and <span className="text-transparent bg-clip-text bg-gradient-to-r from-guardian-coral via-guardian-amber to-guardian-purple">payer remittance feeds.</span>
                   </h2>
 
-                  <p className="text-base text-[#524b6b] leading-relaxed mb-6 font-normal">
+                  <p className="text-base text-guardian-plum leading-relaxed mb-6 font-normal">
                     Aggregate historical and ongoing medical, pharmacy, and institutional claims files. Ingest CMS Bulk BCDA and CCLF 1–9 files to reconstruct complete patient utilization histories, calculate PMPM/PMPY expenditure trajectories, and reconcile multi-payer attribution rosters.
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-white border border-[#e9e4f0] mb-6 space-y-2.5">
-                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+                  <div className="p-4 rounded-2xl bg-white border border-guardian-border-soft mb-6 space-y-2.5">
+                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-guardian-amber">
                       Supported Claims Standards
                     </div>
-                    <div className="flex flex-wrap gap-2 text-xs text-[#1c1636]">
-                      <span className="px-2.5 py-1 rounded-md bg-[#faf8fd] border border-[#e9e4f0] font-mono font-medium">CMS CCLF 1–9</span>
-                      <span className="px-2.5 py-1 rounded-md bg-[#faf8fd] border border-[#e9e4f0] font-mono font-medium">EDI 837P / 837I</span>
-                      <span className="px-2.5 py-1 rounded-md bg-[#faf8fd] border border-[#e9e4f0] font-mono font-medium">EDI 835 Remittance</span>
-                      <span className="px-2.5 py-1 rounded-md bg-[#faf8fd] border border-[#e9e4f0] font-mono font-medium">CMS BCDA Bulk Data</span>
+                    <div className="flex flex-wrap gap-2 text-xs text-guardian-dark">
+                      <span className="px-2.5 py-1 rounded-md bg-guardian-surface border border-guardian-border-soft font-mono font-medium">CMS CCLF 1–9</span>
+                      <span className="px-2.5 py-1 rounded-md bg-guardian-surface border border-guardian-border-soft font-mono font-medium">EDI 837P / 837I</span>
+                      <span className="px-2.5 py-1 rounded-md bg-guardian-surface border border-guardian-border-soft font-mono font-medium">EDI 835 Remittance</span>
+                      <span className="px-2.5 py-1 rounded-md bg-guardian-surface border border-guardian-border-soft font-mono font-medium">CMS BCDA Bulk Data</span>
                     </div>
                   </div>
 
                   <Link
                     to="/platform/analytics"
-                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#ea580c] hover:text-[#c2410c] transition-colors group"
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-guardian-amber hover:text-[#c2410c] transition-colors group"
                   >
                     <span>Explore Financial Analytics Cockpit</span>
-                    <ArrowRight className="w-4 h-4 text-[#ff7a57] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-guardian-coral group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
 
                 {/* Right Capability Cards (2x2 Grid) */}
                 <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="p-6 rounded-2xl bg-white border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#ff7a57]/10 text-[#ea580c] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-white border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-coral/10 text-guardian-amber flex items-center justify-center mb-3">
                       <Database className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">CMS CCLF &amp; BCDA Feed Ingestion</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Automated parsing of monthly CMS CCLF files and API-based Bulk BCDA data for Medicare Advantage and MSSP ACO surveillance.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">CMS CCLF &amp; BCDA Feed Ingestion</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Automated parsing of monthly CMS CCLF files and API-based Bulk BCDA data for Medicare Advantage and MSSP ACO surveillance.</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-white border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#ff7a57]/10 text-[#ea580c] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-white border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-coral/10 text-guardian-amber flex items-center justify-center mb-3">
                       <FileCheck2 className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">EDI 837 / 835 Processing</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Automated processing of professional (837P) and institutional (837I) claims feeds paired with payment remittance advice.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">EDI 837 / 835 Processing</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Automated processing of professional (837P) and institutional (837I) claims feeds paired with payment remittance advice.</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-white border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#ff7a57]/10 text-[#ea580c] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-white border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-coral/10 text-guardian-amber flex items-center justify-center mb-3">
                       <LineChart className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">PMPM / PMPY Cost Analytics</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Synthesize multi-payer claims into Per Member Per Month financial baselines, medical loss trends, and risk cost trajectories.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">PMPM / PMPY Cost Analytics</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Synthesize multi-payer claims into Per Member Per Month financial baselines, medical loss trends, and risk cost trajectories.</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-white border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#ff7a57]/10 text-[#ea580c] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-white border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-coral/10 text-guardian-amber flex items-center justify-center mb-3">
                       <Activity className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">Attribution Roster Matching</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Reconcile payer attribution rosters against live clinical encounters to track assigned patient panel changes continuously.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">Attribution Roster Matching</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Reconcile payer attribution rosters against live clinical encounters to track assigned patient panel changes continuously.</p>
                   </div>
                 </div>
               </motion.div>
@@ -630,72 +574,72 @@ export default function DataIntegrationOverviewPage() {
               >
                 {/* Left Narrative */}
                 <div className="lg:col-span-5">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#4f46e5]/10 text-[#4f46e5] text-xs font-semibold tracking-wider uppercase mb-4 border border-[#4f46e5]/20 shadow-2xs">
-                    <Radio className="w-3.5 h-3.5 text-[#ff7a57]" />
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-guardian-indigo/10 text-guardian-indigo text-xs font-semibold tracking-wider uppercase mb-4 border border-guardian-indigo/20 shadow-2xs">
+                    <Radio className="w-3.5 h-3.5 text-guardian-coral" />
                     <span>03 / REAL-TIME HIE &amp; ADT EVENT STREAMING</span>
                   </div>
 
-                  <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1c1636] tracking-tight mb-4 leading-tight">
-                    Real-time hospital event notifications for <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4f46e5] via-[#7b3fc7] to-[#ff7a57]">acute admissions and discharges.</span>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold text-guardian-dark tracking-tight mb-4 leading-tight">
+                    Real-time hospital event notifications for <span className="text-transparent bg-clip-text bg-gradient-to-r from-guardian-indigo via-guardian-purple to-guardian-coral">acute admissions and discharges.</span>
                   </h2>
 
-                  <p className="text-base text-[#524b6b] leading-relaxed mb-6 font-normal">
+                  <p className="text-base text-guardian-plum leading-relaxed mb-6 font-normal">
                     Stream event notifications from regional Health Information Exchanges (HIEs), hospital networks, and emergency departments. Automatically detect acute inpatient admissions and ER visits to trigger timely 48-hour clinical outreach and 30-day transition-of-care protocols.
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-[#faf8fd] border border-[#e9e4f0] mb-6 space-y-2.5">
-                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#4f46e5]">
+                  <div className="p-4 rounded-2xl bg-guardian-surface border border-guardian-border-soft mb-6 space-y-2.5">
+                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-guardian-indigo">
                       HL7 v2 ADT Specifications
                     </div>
-                    <div className="flex flex-wrap gap-2 text-xs text-[#1c1636]">
-                      <span className="px-2.5 py-1 rounded-md bg-white border border-[#e9e4f0] font-mono font-medium">A01 Inpatient Admission</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white border border-[#e9e4f0] font-mono font-medium">A03 Hospital Discharge</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white border border-[#e9e4f0] font-mono font-medium">A08 Patient Update</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white border border-[#e9e4f0] font-mono font-medium">Regional HIE Feeds</span>
+                    <div className="flex flex-wrap gap-2 text-xs text-guardian-dark">
+                      <span className="px-2.5 py-1 rounded-md bg-white border border-guardian-border-soft font-mono font-medium">A01 Inpatient Admission</span>
+                      <span className="px-2.5 py-1 rounded-md bg-white border border-guardian-border-soft font-mono font-medium">A03 Hospital Discharge</span>
+                      <span className="px-2.5 py-1 rounded-md bg-white border border-guardian-border-soft font-mono font-medium">A08 Patient Update</span>
+                      <span className="px-2.5 py-1 rounded-md bg-white border border-guardian-border-soft font-mono font-medium">Regional HIE Feeds</span>
                     </div>
                   </div>
 
                   <Link
                     to="/platform/transitions-of-care-adt"
-                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#4f46e5] hover:text-[#7b3fc7] transition-colors group"
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-guardian-indigo hover:text-guardian-purple transition-colors group"
                   >
                     <span>Explore Transitions-of-Care (TOC) Protocols</span>
-                    <ArrowRight className="w-4 h-4 text-[#ff7a57] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-guardian-coral group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
 
                 {/* Right Capability Cards (2x2 Grid) */}
                 <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="p-6 rounded-2xl bg-[#faf8fd] border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#4f46e5]/10 text-[#4f46e5] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-guardian-surface border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-indigo/10 text-guardian-indigo flex items-center justify-center mb-3">
                       <Radio className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">Real-Time HL7 v2 ADT Ingestion</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Instant parsing of acute hospital Admit, Discharge, and Transfer feeds directly into active patient queues.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">Real-Time HL7 v2 ADT Ingestion</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Instant parsing of acute hospital Admit, Discharge, and Transfer feeds directly into active patient queues.</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-[#faf8fd] border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#4f46e5]/10 text-[#4f46e5] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-guardian-surface border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-indigo/10 text-guardian-indigo flex items-center justify-center mb-3">
                       <Globe className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">Regional HIE Interoperability</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Connect with regional health information exchanges to capture out-of-network utilization across non-affiliated health systems.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">Regional HIE Interoperability</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Connect with regional health information exchanges to capture out-of-network utilization across non-affiliated health systems.</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-[#faf8fd] border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#4f46e5]/10 text-[#4f46e5] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-guardian-surface border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-indigo/10 text-guardian-indigo flex items-center justify-center mb-3">
                       <Clock className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">ED High-Utilizer Event Triggers</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Automated alert logic that flags frequent emergency department visits to redirect patients to primary care resources.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">ED High-Utilizer Event Triggers</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Automated alert logic that flags frequent emergency department visits to redirect patients to primary care resources.</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-[#faf8fd] border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#4f46e5]/10 text-[#4f46e5] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-guardian-surface border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-indigo/10 text-guardian-indigo flex items-center justify-center mb-3">
                       <Workflow className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">30-Day TCM Workflow Automation</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Automatically trigger medication reconciliation and primary care follow-up visit scheduling upon hospital discharge.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">30-Day TCM Workflow Automation</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Automatically trigger medication reconciliation and primary care follow-up visit scheduling upon hospital discharge.</p>
                   </div>
                 </div>
               </motion.div>
@@ -705,18 +649,12 @@ export default function DataIntegrationOverviewPage() {
         </div>
       </section>
 
-      {/* ─────────────────────────────────────────────────────────────
-          CAROUSEL STAGE 2: DATA FOUNDATION & CONNECTIVITY (SECTIONS 4, 5, 6)
-          Contains Modules:
-          - 04 / Labs, Pharmacy & Supplemental (#labs-pharmacy)
-          - 05 / Data Foundation & Longitudinal Mesh (#data-foundation)
-          - 06 / APIs & Mobile Integration (#apis-mobile)
-          ───────────────────────────────────────────────────────────── */}
+      {/* CAROUSEL STAGE 2: DATA FOUNDATION & CONNECTIVITY (SECTIONS 4, 5, 6) — Contains Modules: — - 04 / Labs, Pharmacy & Supplemental (#labs-pharmacy) — - 05 / Data Foundation & Longitudinal Mesh (#data-foundation) — - 06 / APIs & Mobile Integration (#apis-mobile) */}
       <section 
         id="data-stage-2" 
         onMouseEnter={() => setDataStage2Paused(true)}
         onMouseLeave={() => setDataStage2Paused(false)}
-        className="py-20 sm:py-28 bg-[#faf8fd] border-b border-[#e9e4f0] scroll-mt-24 relative"
+        className="py-20 sm:py-28 bg-guardian-surface border-b border-guardian-border-soft scroll-mt-24 relative"
       >
         {/* Invisible anchor target points for header dropdown links */}
         <div id="labs-pharmacy" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
@@ -726,13 +664,13 @@ export default function DataIntegrationOverviewPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Carousel Stage Header & Controller */}
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5 mb-10 pb-6 border-b border-[#e9e4f0]">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5 mb-10 pb-6 border-b border-guardian-border-soft">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4f46e5]/10 text-[#4f46e5] font-mono text-xs font-bold uppercase tracking-wider mb-2">
-                <Sparkles className="w-3.5 h-3.5 text-[#4f46e5]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-guardian-indigo/10 text-guardian-indigo font-mono text-xs font-bold uppercase tracking-wider mb-2">
+                <Sparkles className="w-3.5 h-3.5 text-guardian-indigo" />
                 <span>DATA &amp; INTEGRATION STAGE 02 • DATA FOUNDATION &amp; CONNECTIVITY</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#1c1636]">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-guardian-dark">
                 {dataStage2Tabs[dataStage2Tab].title}
               </h2>
             </div>
@@ -741,31 +679,31 @@ export default function DataIntegrationOverviewPage() {
             <div className="flex items-center gap-2 sm:gap-3 flex-nowrap shrink-0 overflow-x-auto scrollbar-none max-w-full py-1">
               {/* 15-second Auto-Change Visual Indicator */}
               <div 
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-[#e5deee] text-[11px] font-mono text-[#716b89] shrink-0 whitespace-nowrap"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-guardian-border-tint text-[11px] font-mono text-guardian-plum-muted shrink-0 whitespace-nowrap"
                 title={dataStage2Paused ? "Auto-play paused on hover" : "Auto-advancing every 15s"}
               >
-                <Clock className="w-3.5 h-3.5 text-[#4f46e5]" />
-                <div className="w-12 h-1 bg-[#e5deee] rounded-full overflow-hidden">
+                <Clock className="w-3.5 h-3.5 text-guardian-indigo" />
+                <div className="w-12 h-1 bg-guardian-border-tint rounded-full overflow-hidden">
                   <motion.div
                     key={`data2-${dataStage2Tab}-${dataStage2Paused}`}
                     initial={{ width: '0%' }}
                     animate={{ width: dataStage2Paused ? '0%' : '100%' }}
                     transition={{ duration: dataStage2Paused ? 0 : 15, ease: 'linear' }}
-                    className="h-full bg-[#4f46e5] rounded-full"
+                    className="h-full bg-guardian-indigo rounded-full"
                   />
                 </div>
                 <span>15s</span>
               </div>
 
-              <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-white border border-[#e5deee] gap-1 shadow-2xs shrink-0 whitespace-nowrap">
+              <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-white border border-guardian-border-tint gap-1 shadow-2xs shrink-0 whitespace-nowrap">
                 {dataStage2Tabs.map((tab, idx) => (
                   <button
                     key={tab.id}
                     onClick={() => setDataStage2Tab(idx)}
                     className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
                       dataStage2Tab === idx
-                        ? 'bg-[#4f46e5] text-white shadow-xs'
-                        : 'text-[#524b6b] hover:text-[#1c1636] hover:bg-[#faf8fd]'
+                        ? 'bg-guardian-indigo text-white shadow-xs'
+                        : 'text-guardian-plum hover:text-guardian-dark hover:bg-guardian-surface'
                     }`}
                   >
                     {tab.badge}
@@ -778,17 +716,17 @@ export default function DataIntegrationOverviewPage() {
                 <button
                   onClick={() => setDataStage2Tab((prev) => (prev > 0 ? prev - 1 : dataStage2Tabs.length - 1))}
                   aria-label="Previous data capability"
-                  className="w-8 h-8 rounded-xl bg-white border border-[#e5deee] hover:border-[#4f46e5] text-[#524b6b] hover:text-[#4f46e5] flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
+                  className="w-8 h-8 rounded-xl bg-white border border-guardian-border-tint hover:border-guardian-indigo text-guardian-plum hover:text-guardian-indigo flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
-                <span className="text-xs font-mono font-bold text-[#716b89] px-1 shrink-0">
+                <span className="text-xs font-mono font-bold text-guardian-plum-muted px-1 shrink-0">
                   {dataStage2Tab + 1}/{dataStage2Tabs.length}
                 </span>
                 <button
                   onClick={() => setDataStage2Tab((prev) => (prev < dataStage2Tabs.length - 1 ? prev + 1 : 0))}
                   aria-label="Next data capability"
-                  className="w-8 h-8 rounded-xl bg-white border border-[#e5deee] hover:border-[#4f46e5] text-[#524b6b] hover:text-[#4f46e5] flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
+                  className="w-8 h-8 rounded-xl bg-white border border-guardian-border-tint hover:border-guardian-indigo text-guardian-plum hover:text-guardian-indigo flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -809,72 +747,72 @@ export default function DataIntegrationOverviewPage() {
               >
                 {/* Left Narrative */}
                 <div className="lg:col-span-5">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#7b3fc7]/10 text-[#7b3fc7] text-xs font-semibold tracking-wider uppercase mb-4 border border-[#7b3fc7]/20 shadow-2xs">
-                    <Pill className="w-3.5 h-3.5 text-[#ff7a57]" />
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-guardian-purple/10 text-guardian-purple text-xs font-semibold tracking-wider uppercase mb-4 border border-guardian-purple/20 shadow-2xs">
+                    <Pill className="w-3.5 h-3.5 text-guardian-coral" />
                     <span>04 / DIAGNOSTIC LABS, PHARMACY &amp; RPM</span>
                   </div>
 
-                  <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1c1636] tracking-tight mb-4 leading-tight">
-                    Connect diagnostic lab feeds, pharmacy fill records, and <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7b3fc7] via-[#9333ea] to-[#4f46e5]">clinical assessments.</span>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold text-guardian-dark tracking-tight mb-4 leading-tight">
+                    Connect diagnostic lab feeds, pharmacy fill records, and <span className="text-transparent bg-clip-text bg-gradient-to-r from-guardian-purple via-guardian-violet to-guardian-indigo">clinical assessments.</span>
                   </h2>
 
-                  <p className="text-base text-[#524b6b] leading-relaxed mb-6 font-normal">
+                  <p className="text-base text-guardian-plum leading-relaxed mb-6 font-normal">
                     Standardize incoming laboratory test results, pharmacy dispensing history, and validated clinical assessment scales directly into the patient longitudinal health record. Monitor ongoing medication adherence trends and remote patient monitoring readings continuously.
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-white border border-[#e9e4f0] mb-6 space-y-2.5">
-                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#7b3fc7]">
+                  <div className="p-4 rounded-2xl bg-white border border-guardian-border-soft mb-6 space-y-2.5">
+                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-guardian-purple">
                       Standardized Clinical Terminologies
                     </div>
-                    <div className="flex flex-wrap gap-2 text-xs text-[#1c1636]">
-                      <span className="px-2.5 py-1 rounded-md bg-[#faf8fd] border border-[#e9e4f0] font-mono font-medium">LOINC Test Codes</span>
-                      <span className="px-2.5 py-1 rounded-md bg-[#faf8fd] border border-[#e9e4f0] font-mono font-medium">RxNorm CUIs</span>
-                      <span className="px-2.5 py-1 rounded-md bg-[#faf8fd] border border-[#e9e4f0] font-mono font-medium">150+ Assessment Scales</span>
-                      <span className="px-2.5 py-1 rounded-md bg-[#faf8fd] border border-[#e9e4f0] font-mono font-medium">Biometric RPM Feeds</span>
+                    <div className="flex flex-wrap gap-2 text-xs text-guardian-dark">
+                      <span className="px-2.5 py-1 rounded-md bg-guardian-surface border border-guardian-border-soft font-mono font-medium">LOINC Test Codes</span>
+                      <span className="px-2.5 py-1 rounded-md bg-guardian-surface border border-guardian-border-soft font-mono font-medium">RxNorm CUIs</span>
+                      <span className="px-2.5 py-1 rounded-md bg-guardian-surface border border-guardian-border-soft font-mono font-medium">150+ Assessment Scales</span>
+                      <span className="px-2.5 py-1 rounded-md bg-guardian-surface border border-guardian-border-soft font-mono font-medium">Biometric RPM Feeds</span>
                     </div>
                   </div>
 
                   <Link
                     to="/platform/care-management"
-                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#7b3fc7] hover:text-[#9565d2] transition-colors group"
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-guardian-purple hover:text-guardian-purple-light transition-colors group"
                   >
                     <span>Explore Care Management Applications</span>
-                    <ArrowRight className="w-4 h-4 text-[#ff7a57] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-guardian-coral group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
 
                 {/* Right Capability Cards (2x2 Grid) */}
                 <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="p-6 rounded-2xl bg-white border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#7b3fc7]/10 text-[#7b3fc7] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-white border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-purple/10 text-guardian-purple flex items-center justify-center mb-3">
                       <Database className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">LOINC-Standardized Lab Ingestion</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Harmonize disparate reference lab results, HbA1c panels, and creatinine trends to standard LOINC terminologies.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">LOINC-Standardized Lab Ingestion</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Harmonize disparate reference lab results, HbA1c panels, and creatinine trends to standard LOINC terminologies.</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-white border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#7b3fc7]/10 text-[#7b3fc7] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-white border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-purple/10 text-guardian-purple flex items-center justify-center mb-3">
                       <Pill className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">RxNorm Pharmacy &amp; Adherence Feeds</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Track pharmacy dispensing claims and calculate Proportion of Days Covered (PDC) medication adherence metrics.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">RxNorm Pharmacy &amp; Adherence Feeds</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Track pharmacy dispensing claims and calculate Proportion of Days Covered (PDC) medication adherence metrics.</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-white border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#7b3fc7]/10 text-[#7b3fc7] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-white border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-purple/10 text-guardian-purple flex items-center justify-center mb-3">
                       <Stethoscope className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">150+ Standardized Assessment Scales</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Ingest standardized assessment scales (PHQ-9, GAD-7, Morse Fall, SDOH) directly into multi-disciplinary care plans.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">150+ Standardized Assessment Scales</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Ingest standardized assessment scales (PHQ-9, GAD-7, Morse Fall, SDOH) directly into multi-disciplinary care plans.</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-white border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#7b3fc7]/10 text-[#7b3fc7] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-white border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-purple/10 text-guardian-purple flex items-center justify-center mb-3">
                       <Activity className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">Biometric RPM Device Ingestion</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Continuous ingestion of cellular blood pressure cuffs, glucometers, and weight scale readings into patient profiles.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">Biometric RPM Device Ingestion</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Continuous ingestion of cellular blood pressure cuffs, glucometers, and weight scale readings into patient profiles.</p>
                   </div>
                 </div>
               </motion.div>
@@ -891,72 +829,72 @@ export default function DataIntegrationOverviewPage() {
               >
                 {/* Left Narrative */}
                 <div className="lg:col-span-5">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1c1636] text-white text-xs font-semibold tracking-wider uppercase mb-4 shadow-2xs">
-                    <Server className="w-3.5 h-3.5 text-[#ff7a57]" />
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-guardian-dark text-white text-xs font-semibold tracking-wider uppercase mb-4 shadow-2xs">
+                    <Server className="w-3.5 h-3.5 text-guardian-coral" />
                     <span>05 / DATA FOUNDATION &amp; LONGITUDINAL MESH</span>
                   </div>
 
-                  <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1c1636] tracking-tight mb-4 leading-tight">
-                    Enterprise longitudinal data architecture with <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1c1636] via-[#4f46e5] to-[#7b3fc7]">robust security and tenant isolation.</span>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold text-guardian-dark tracking-tight mb-4 leading-tight">
+                    Enterprise longitudinal data architecture with <span className="text-transparent bg-clip-text bg-gradient-to-r from-guardian-dark via-guardian-indigo to-guardian-purple">robust security and tenant isolation.</span>
                   </h2>
 
-                  <p className="text-base text-[#524b6b] leading-relaxed mb-6 font-normal">
+                  <p className="text-base text-guardian-plum leading-relaxed mb-6 font-normal">
                     The core operational data layer featuring deterministic and probabilistic Master Patient Indexing (MPI), a canonical Patient Master Chart unifying 13 clinical domains, multi-tenant row-level isolation, and complete audit trail lineage.
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-[#faf8fd] border border-[#e9e4f0] mb-6 space-y-2.5">
-                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#1c1636]">
+                  <div className="p-4 rounded-2xl bg-guardian-surface border border-guardian-border-soft mb-6 space-y-2.5">
+                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-guardian-dark">
                       Data Foundation Components
                     </div>
-                    <div className="flex flex-wrap gap-2 text-xs text-[#1c1636]">
-                      <span className="px-2.5 py-1 rounded-md bg-white border border-[#e9e4f0] font-mono font-medium">Deterministic &amp; Probabilistic MPI</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white border border-[#e9e4f0] font-mono font-medium">13-Domain Clinical Schema</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white border border-[#e9e4f0] font-mono font-medium">Row-Level Tenant Isolation</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white border border-[#e9e4f0] font-mono font-medium">AES-256 / TLS 1.3 Encryption</span>
+                    <div className="flex flex-wrap gap-2 text-xs text-guardian-dark">
+                      <span className="px-2.5 py-1 rounded-md bg-white border border-guardian-border-soft font-mono font-medium">Deterministic &amp; Probabilistic MPI</span>
+                      <span className="px-2.5 py-1 rounded-md bg-white border border-guardian-border-soft font-mono font-medium">13-Domain Clinical Schema</span>
+                      <span className="px-2.5 py-1 rounded-md bg-white border border-guardian-border-soft font-mono font-medium">Row-Level Tenant Isolation</span>
+                      <span className="px-2.5 py-1 rounded-md bg-white border border-guardian-border-soft font-mono font-medium">AES-256 / TLS 1.3 Encryption</span>
                     </div>
                   </div>
 
                   <Link
                     to="/company#security"
-                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#7b3fc7] hover:text-[#9565d2] transition-colors group"
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-guardian-purple hover:text-guardian-purple-light transition-colors group"
                   >
                     <span>Explore Security &amp; Compliance Specifications</span>
-                    <ArrowRight className="w-4 h-4 text-[#ff7a57] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-guardian-coral group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
 
                 {/* Right Capability Cards (2x2 Grid) */}
                 <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="p-6 rounded-2xl bg-[#faf8fd] border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#7b3fc7]/10 text-[#7b3fc7] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-guardian-surface border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-purple/10 text-guardian-purple flex items-center justify-center mb-3">
                       <Search className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">Master Patient Indexing (MPI)</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Deterministic and probabilistic identity resolution algorithms that eliminate duplicate medical records across fragmented networks.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">Master Patient Indexing (MPI)</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Deterministic and probabilistic identity resolution algorithms that eliminate duplicate medical records across fragmented networks.</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-[#faf8fd] border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#7b3fc7]/10 text-[#7b3fc7] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-guardian-surface border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-purple/10 text-guardian-purple flex items-center justify-center mb-3">
                       <Layers className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">Patient Master Chart (PMC) Model</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Unified canonical data model synthesizing 13 clinical domains (demographics, encounters, meds, labs, gaps) into a single timeline.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">Patient Master Chart (PMC) Model</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Unified canonical data model synthesizing 13 clinical domains (demographics, encounters, meds, labs, gaps) into a single timeline.</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-[#faf8fd] border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#7b3fc7]/10 text-[#7b3fc7] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-guardian-surface border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-purple/10 text-guardian-purple flex items-center justify-center mb-3">
                       <KeyRound className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">Multi-Tenant Isolation &amp; RBAC</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Granular row-level data segregation preventing cross-organization leakage with strict role-based access control policies.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">Multi-Tenant Isolation &amp; RBAC</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Granular row-level data segregation preventing cross-organization leakage with strict role-based access control policies.</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-[#faf8fd] border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#7b3fc7]/10 text-[#7b3fc7] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-guardian-surface border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-purple/10 text-guardian-purple flex items-center justify-center mb-3">
                       <ShieldCheck className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">Data Lineage &amp; Audit Logging</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Complete provenance tracking for every clinical data point, documenting original source feeds, transformation history, and access logs.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">Data Lineage &amp; Audit Logging</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Complete provenance tracking for every clinical data point, documenting original source feeds, transformation history, and access logs.</p>
                   </div>
                 </div>
               </motion.div>
@@ -973,72 +911,72 @@ export default function DataIntegrationOverviewPage() {
               >
                 {/* Left Narrative */}
                 <div className="lg:col-span-5">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ff7a57]/10 text-[#ea580c] text-xs font-semibold tracking-wider uppercase mb-4 border border-[#ff7a57]/20 shadow-2xs">
-                    <Smartphone className="w-3.5 h-3.5 text-[#ff7a57]" />
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-guardian-coral/10 text-guardian-amber text-xs font-semibold tracking-wider uppercase mb-4 border border-guardian-coral/20 shadow-2xs">
+                    <Smartphone className="w-3.5 h-3.5 text-guardian-coral" />
                     <span>06 / DEVELOPER APIS &amp; MOBILE CONNECTORS</span>
                   </div>
 
-                  <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1c1636] tracking-tight mb-4 leading-tight">
-                    Secure RESTful APIs, FHIR endpoints, and <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff7a57] via-[#f97316] to-[#7b3fc7]">real-time event webhooks.</span>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold text-guardian-dark tracking-tight mb-4 leading-tight">
+                    Secure RESTful APIs, FHIR endpoints, and <span className="text-transparent bg-clip-text bg-gradient-to-r from-guardian-coral via-[#f97316] to-guardian-purple">real-time event webhooks.</span>
                   </h2>
 
-                  <p className="text-base text-[#524b6b] leading-relaxed mb-6 font-normal">
+                  <p className="text-base text-guardian-plum leading-relaxed mb-6 font-normal">
                     Equip technical teams with standardized FHIR R4 interfaces, webhook subscriptions, and scheduling connectors to integrate Guardian intelligence into third-party portals, mobile apps, and clinical systems.
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-white border border-[#e9e4f0] mb-6 space-y-2.5">
-                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#ea580c]">
+                  <div className="p-4 rounded-2xl bg-white border border-guardian-border-soft mb-6 space-y-2.5">
+                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-guardian-amber">
                       Developer &amp; Integration Specs
                     </div>
-                    <div className="flex flex-wrap gap-2 text-xs text-[#1c1636]">
-                      <span className="px-2.5 py-1 rounded-md bg-[#faf8fd] border border-[#e9e4f0] font-mono font-medium">RESTful FHIR R4 APIs</span>
-                      <span className="px-2.5 py-1 rounded-md bg-[#faf8fd] border border-[#e9e4f0] font-mono font-medium">Real-Time Event Webhooks</span>
-                      <span className="px-2.5 py-1 rounded-md bg-[#faf8fd] border border-[#e9e4f0] font-mono font-medium">Mobile Patient SDKs</span>
-                      <span className="px-2.5 py-1 rounded-md bg-[#faf8fd] border border-[#e9e4f0] font-mono font-medium">EMR Scheduling Connectors</span>
+                    <div className="flex flex-wrap gap-2 text-xs text-guardian-dark">
+                      <span className="px-2.5 py-1 rounded-md bg-guardian-surface border border-guardian-border-soft font-mono font-medium">RESTful FHIR R4 APIs</span>
+                      <span className="px-2.5 py-1 rounded-md bg-guardian-surface border border-guardian-border-soft font-mono font-medium">Real-Time Event Webhooks</span>
+                      <span className="px-2.5 py-1 rounded-md bg-guardian-surface border border-guardian-border-soft font-mono font-medium">Mobile Patient SDKs</span>
+                      <span className="px-2.5 py-1 rounded-md bg-guardian-surface border border-guardian-border-soft font-mono font-medium">EMR Scheduling Connectors</span>
                     </div>
                   </div>
 
                   <Link
                     to="/platform/patient-engagement"
-                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#ea580c] hover:text-[#c2410c] transition-colors group"
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-guardian-amber hover:text-[#c2410c] transition-colors group"
                   >
                     <span>Explore Patient Engagement Connectors</span>
-                    <ArrowRight className="w-4 h-4 text-[#ff7a57] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-guardian-coral group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
 
                 {/* Right Capability Cards (2x2 Grid) */}
                 <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="p-6 rounded-2xl bg-white border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#ff7a57]/10 text-[#ea580c] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-white border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-coral/10 text-guardian-amber flex items-center justify-center mb-3">
                       <Globe className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">Standardized FHIR R4 Endpoints</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Secure RESTful query endpoints supporting standard FHIR R4 resources (Patient, Condition, Observation, Encounter).</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">Standardized FHIR R4 Endpoints</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Secure RESTful query endpoints supporting standard FHIR R4 resources (Patient, Condition, Observation, Encounter).</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-white border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#ff7a57]/10 text-[#ea580c] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-white border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-coral/10 text-guardian-amber flex items-center justify-center mb-3">
                       <Zap className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">Real-Time Webhook Subscriptions</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Event-driven webhook engine notifying downstream clinical platforms immediately upon acute ADT alerts or gap closures.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">Real-Time Webhook Subscriptions</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Event-driven webhook engine notifying downstream clinical platforms immediately upon acute ADT alerts or gap closures.</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-white border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#ff7a57]/10 text-[#ea580c] flex items-center justify-center mb-3">
+                  <div className="p-6 rounded-2xl bg-white border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-coral/10 text-guardian-amber flex items-center justify-center mb-3">
                       <Smartphone className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">Mobile Engagement &amp; Portals</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Connect external patient portals, SMS communication channels, and remote digital intake tools directly to Guardian.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">Mobile Engagement &amp; Portals</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Connect external patient portals, SMS communication channels, and remote digital intake tools directly to Guardian.</p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-white border border-[#e9e4f0] shadow-xs hover:shadow-md transition-all">
-                    <div className="w-10 h-10 rounded-xl bg-[#ff7a57]/10 text-[#ea580c] flex items-center justify-center mb-3">
-                      <Calendar className="w-5 h-5 text-[#ea580c]" />
+                  <div className="p-6 rounded-2xl bg-white border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-guardian-coral/10 text-guardian-amber flex items-center justify-center mb-3">
+                      <Calendar className="w-5 h-5 text-guardian-amber" />
                     </div>
-                    <h3 className="text-base font-extrabold text-[#1c1636] mb-1.5">EMR Scheduling Connectors</h3>
-                    <p className="text-xs text-[#524b6b] leading-relaxed">Bi-directional scheduling connectors enabling automated patient appointment booking directly within host EMR systems.</p>
+                    <h3 className="text-base font-extrabold text-guardian-dark mb-1.5">EMR Scheduling Connectors</h3>
+                    <p className="text-xs text-guardian-plum leading-relaxed">Bi-directional scheduling connectors enabling automated patient appointment booking directly within host EMR systems.</p>
                   </div>
                 </div>
               </motion.div>
@@ -1048,28 +986,26 @@ export default function DataIntegrationOverviewPage() {
         </div>
       </section>
 
-      {/* ─────────────────────────────────────────────────────────────
-          SECTION 9: #proof (INTEROPERABILITY UI PROOF CAROUSEL)
-          ───────────────────────────────────────────────────────────── */}
+      {/* SECTION 9: #proof (INTEROPERABILITY UI PROOF CAROUSEL) */}
       <section 
         id="proof" 
         onMouseEnter={() => setProofPaused(true)}
         onMouseLeave={() => setProofPaused(false)}
-        className="py-16 sm:py-24 bg-white border-b border-[#e9e4f0] scroll-mt-24 relative"
+        className="py-16 sm:py-24 bg-white border-b border-guardian-border-soft scroll-mt-24 relative"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Section Header & Carousel Controller */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-10 pb-6 border-b border-[#e9e4f0]">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-10 pb-6 border-b border-guardian-border-soft">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#7b3fc7]/10 text-[#7b3fc7] text-xs font-semibold tracking-wider uppercase mb-3 border border-[#7b3fc7]/20 shadow-2xs">
-                <Zap className="w-3.5 h-3.5 text-[#ff7a57]" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-guardian-purple/10 text-guardian-purple text-xs font-semibold tracking-wider uppercase mb-3 border border-guardian-purple/20 shadow-2xs">
+                <Zap className="w-3.5 h-3.5 text-guardian-coral" />
                 <span>INTEROPERABILITY PROOF</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1c1636] tracking-tight mb-2 leading-tight">
-                Enterprise connectors processing <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7b3fc7] via-[#4f46e5] to-[#ff7a57]">millions of records daily.</span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-guardian-dark tracking-tight mb-2 leading-tight">
+                Enterprise connectors processing <span className="text-transparent bg-clip-text bg-gradient-to-r from-guardian-purple via-guardian-indigo to-guardian-coral">millions of records daily.</span>
               </h2>
-              <p className="text-sm text-[#524b6b] leading-relaxed">
+              <p className="text-sm text-guardian-plum leading-relaxed">
                 Discover how Guardian’s Data &amp; Integration connectors surface real-time events and longitudinal patient records in live clinical interfaces:
               </p>
             </div>
@@ -1078,17 +1014,17 @@ export default function DataIntegrationOverviewPage() {
             <div className="flex items-center gap-3 flex-wrap">
               {/* 15-second Auto-Change Visual Indicator */}
               <div 
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#faf8fd] border border-[#e5deee] text-[11px] font-mono text-[#716b89]"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-guardian-surface border border-guardian-border-tint text-[11px] font-mono text-guardian-plum-muted"
                 title={proofPaused ? "Auto-play paused on hover" : "Auto-advancing every 15s"}
               >
-                <Clock className="w-3 h-3 text-[#7b3fc7]" />
-                <div className="w-12 h-1 bg-[#e5deee] rounded-full overflow-hidden">
+                <Clock className="w-3 h-3 text-guardian-purple" />
+                <div className="w-12 h-1 bg-guardian-border-tint rounded-full overflow-hidden">
                   <motion.div
                     key={`data-proof-timer-${activeProofIdx}-${proofPaused}`}
                     initial={{ width: '0%' }}
                     animate={{ width: proofPaused ? '0%' : '100%' }}
                     transition={{ duration: proofPaused ? 0 : 15, ease: 'linear' }}
-                    className="h-full bg-[#7b3fc7] rounded-full"
+                    className="h-full bg-guardian-purple rounded-full"
                   />
                 </div>
                 <span>15s</span>
@@ -1099,17 +1035,17 @@ export default function DataIntegrationOverviewPage() {
                 <button
                   onClick={() => setActiveProofIdx((prev) => (prev > 0 ? prev - 1 : uiShowcase.length - 1))}
                   aria-label="Previous interface"
-                  className="w-8 h-8 rounded-xl bg-[#faf8fd] border border-[#e5deee] hover:border-[#7b3fc7] text-[#524b6b] hover:text-[#7b3fc7] flex items-center justify-center transition-all shadow-2xs cursor-pointer"
+                  className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
-                <span className="text-xs font-mono font-bold text-[#716b89] px-1">
+                <span className="text-xs font-mono font-bold text-guardian-plum-muted px-1">
                   {activeProofIdx + 1}/{uiShowcase.length}
                 </span>
                 <button
                   onClick={() => setActiveProofIdx((prev) => (prev < uiShowcase.length - 1 ? prev + 1 : 0))}
                   aria-label="Next interface"
-                  className="w-8 h-8 rounded-xl bg-[#faf8fd] border border-[#e5deee] hover:border-[#7b3fc7] text-[#524b6b] hover:text-[#7b3fc7] flex items-center justify-center transition-all shadow-2xs cursor-pointer"
+                  className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -1119,19 +1055,19 @@ export default function DataIntegrationOverviewPage() {
 
           {/* Top Segmented Tab Switcher Pills */}
           <div className="mb-8 overflow-x-auto pb-2 scrollbar-none">
-            <div className="inline-flex items-center p-1.5 rounded-2xl bg-[#faf8fd] border border-[#e5deee] gap-1.5 shadow-2xs min-w-full sm:min-w-0">
+            <div className="inline-flex items-center p-1.5 rounded-2xl bg-guardian-surface border border-guardian-border-tint gap-1.5 shadow-2xs min-w-full sm:min-w-0">
               {uiShowcase.map((item, idx) => (
                 <button
                   key={item.id}
                   onClick={() => setActiveProofIdx(idx)}
                   className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer whitespace-nowrap flex items-center gap-2 ${
                     activeProofIdx === idx
-                      ? 'bg-[#7b3fc7] text-white shadow-xs'
-                      : 'text-[#524b6b] hover:text-[#1c1636] hover:bg-white'
+                      ? 'bg-guardian-purple text-white shadow-xs'
+                      : 'text-guardian-plum hover:text-guardian-dark hover:bg-white'
                   }`}
                 >
                   <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
-                    activeProofIdx === idx ? 'bg-white/20 text-white' : 'bg-gray-100 text-[#716b89]'
+                    activeProofIdx === idx ? 'bg-white/20 text-white' : 'bg-gray-100 text-guardian-plum-muted'
                   }`}>
                     0${idx + 1}
                   </span>
@@ -1156,52 +1092,52 @@ export default function DataIntegrationOverviewPage() {
                 >
                   {/* Left Narrative Detail Card */}
                   <div className="lg:col-span-5">
-                    <div className="p-6 sm:p-8 rounded-3xl bg-[#faf8fd] border border-[#e9e4f0] shadow-sm">
+                    <div className="p-6 sm:p-8 rounded-3xl bg-guardian-surface border border-guardian-border-soft shadow-sm">
                       <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="text-xs font-mono font-bold text-[#7b3fc7] uppercase tracking-wider px-2.5 py-1 rounded-lg bg-[#7b3fc7]/10 border border-[#7b3fc7]/20">
+                        <span className="text-xs font-mono font-bold text-guardian-purple uppercase tracking-wider px-2.5 py-1 rounded-lg bg-guardian-purple/10 border border-guardian-purple/20">
                           {current.badge}
                         </span>
-                        <span className="text-[11px] font-mono text-[#716b89]">
+                        <span className="text-[11px] font-mono text-guardian-plum-muted">
                           Interface 0${activeProofIdx + 1} of 0${uiShowcase.length}
                         </span>
                       </div>
 
-                      <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1c1636] tracking-tight mb-2 leading-tight">
+                      <h3 className="text-2xl sm:text-3xl font-extrabold text-guardian-dark tracking-tight mb-2 leading-tight">
                         {current.title}
                       </h3>
 
-                      <p className="text-xs sm:text-sm font-semibold text-[#7b3fc7] mb-4">
+                      <p className="text-xs sm:text-sm font-semibold text-guardian-purple mb-4">
                         {current.subtitle}
                       </p>
 
-                      <p className="text-xs sm:text-sm text-[#524b6b] leading-relaxed mb-6 font-normal">
+                      <p className="text-xs sm:text-sm text-guardian-plum leading-relaxed mb-6 font-normal">
                         {current.desc}
                       </p>
 
-                      <div className="pt-4 border-t border-[#e9e4f0]">
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#716b89] block mb-2.5">
+                      <div className="pt-4 border-t border-guardian-border-soft">
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-guardian-plum-muted block mb-2.5">
                           Key Functional Highlights:
                         </span>
                         <div className="flex flex-wrap gap-2">
                           {current.highlights.map((h, i) => (
                             <span 
                               key={i}
-                              className="text-xs font-semibold px-3 py-1 rounded-full bg-white text-[#1c1636] border border-[#e5deee] shadow-2xs flex items-center gap-1.5"
+                              className="text-xs font-semibold px-3 py-1 rounded-full bg-white text-guardian-dark border border-guardian-border-tint shadow-2xs flex items-center gap-1.5"
                             >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#ff7a57]" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-guardian-coral" />
                               <span>{h}</span>
                             </span>
                           ))}
                         </div>
                       </div>
 
-                      <div className="mt-6 pt-4 border-t border-[#e9e4f0] flex items-center justify-between">
+                      <div className="mt-6 pt-4 border-t border-guardian-border-soft flex items-center justify-between">
                         <Link
                           to={current.path || '/company?intent=demo#contact'}
-                          className="inline-flex items-center gap-2 text-xs font-bold text-[#7b3fc7] hover:text-[#9333ea] transition-colors"
+                          className="inline-flex items-center gap-2 text-xs font-bold text-guardian-purple hover:text-guardian-violet transition-colors"
                         >
                           <span>Explore capability details</span>
-                          <ArrowRight className="w-3.5 h-3.5 text-[#ff7a57]" />
+                          <ArrowRight className="w-3.5 h-3.5 text-guardian-coral" />
                         </Link>
                       </div>
                     </div>
@@ -1209,7 +1145,7 @@ export default function DataIntegrationOverviewPage() {
 
                   {/* Right Application Window Mockup */}
                   <div className="lg:col-span-7">
-                    <div className="relative rounded-2xl bg-[#1c1636] p-3.5 border border-[#2e1065] shadow-2xl overflow-hidden">
+                    <div className="relative rounded-2xl bg-guardian-dark p-3.5 border border-[#2e1065] shadow-2xl overflow-hidden">
                       {/* Application Window Top Bar */}
                       <div className="flex items-center justify-between px-3 py-2 bg-[#120b24] rounded-xl border-b border-white/10 mb-3">
                         <div className="flex items-center gap-2">
@@ -1220,13 +1156,13 @@ export default function DataIntegrationOverviewPage() {
                             {current.subtitle}
                           </span>
                         </div>
-                        <span className="text-[10px] font-mono px-2.5 py-0.5 rounded bg-[#7b3fc7] text-white font-medium">
+                        <span className="text-[10px] font-mono px-2.5 py-0.5 rounded bg-guardian-purple text-white font-medium">
                           Verified Application UI
                         </span>
                       </div>
 
                       {/* Genuine Product Image Viewport */}
-                      <div className="relative rounded-lg overflow-hidden bg-white border border-[#e9e4f0] shadow-inner">
+                      <div className="relative rounded-lg overflow-hidden bg-white border border-guardian-border-soft shadow-inner">
                         <img 
                           src={current.image}
                           alt={`${current.title} Platform Interface Demonstration`}
@@ -1235,7 +1171,7 @@ export default function DataIntegrationOverviewPage() {
                       </div>
                     </div>
 
-                    <p className="text-[11px] text-[#716b89] text-center mt-3 italic">
+                    <p className="text-[11px] text-guardian-plum-muted text-center mt-3 italic">
                       *Illustrative sample demonstration data. Module records and metrics are for demonstration purposes only.
                     </p>
                   </div>
@@ -1248,25 +1184,23 @@ export default function DataIntegrationOverviewPage() {
       </section>
 
 
-      {/* ─────────────────────────────────────────────────────────────
-          SECTION 11: #contact (FINAL EXECUTIVE CTA)
-          ───────────────────────────────────────────────────────────── */}
-      <section id="contact" className="py-20 sm:py-28 bg-gradient-to-b from-white to-[#faf8fd] scroll-mt-24">
+      {/* SECTION 11: #contact (FINAL EXECUTIVE CTA) */}
+      <section id="contact" className="py-20 sm:py-28 bg-gradient-to-b from-white to-guardian-surface scroll-mt-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           
-          <div className="p-10 sm:p-16 rounded-3xl bg-gradient-to-br from-[#1c1636] via-[#2d1b54] to-[#0d1527] text-white shadow-2xl relative overflow-hidden border border-white/10">
+          <div className="p-10 sm:p-16 rounded-3xl bg-gradient-to-br from-guardian-dark via-[#2d1b54] to-guardian-navy text-white shadow-2xl relative overflow-hidden border border-white/10">
             
-            <div className="absolute top-0 right-0 w-80 h-80 bg-[#7b3fc7]/30 blur-[120px] rounded-full pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#ff7a57]/20 blur-[120px] rounded-full pointer-events-none" />
+            <div className="absolute top-0 right-0 w-80 h-80 bg-guardian-purple/30 blur-[120px] rounded-full pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-80 h-80 bg-guardian-coral/20 blur-[120px] rounded-full pointer-events-none" />
 
             <div className="relative z-10 max-w-2xl mx-auto">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-purple-200 text-xs font-semibold tracking-wider uppercase mb-6">
-                <Database className="w-3.5 h-3.5 text-[#ff7a57]" />
+                <Database className="w-3.5 h-3.5 text-guardian-coral" />
                 <span>UNIFY YOUR DATA ECOSYSTEM</span>
               </div>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4 tracking-tight leading-tight">
-                Turn fragmented healthcare data into <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-white to-[#ff7a57]">real-time clinical action.</span>
+                Turn fragmented healthcare data into <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-white to-guardian-coral">real-time clinical action.</span>
               </h2>
 
               <p className="text-sm sm:text-base text-purple-100/90 mb-8 leading-relaxed font-normal">
@@ -1276,10 +1210,10 @@ export default function DataIntegrationOverviewPage() {
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <Link
                   to="/company?intent=demo#contact"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#7b3fc7] text-white font-semibold text-xs sm:text-sm hover:bg-[#9565d2] shadow-[0_4px_25px_rgba(123,63,199,0.45)] transition-all duration-300 hover:scale-[1.02] active:scale-95"
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-guardian-purple text-white font-semibold text-xs sm:text-sm hover:bg-guardian-purple-light shadow-[0_4px_25px_rgba(123,63,199,0.45)] transition-all duration-300 hover:scale-[1.02] active:scale-95"
                 >
                   <span>Request an Integration Demo</span>
-                  <ArrowRight className="w-4 h-4 text-[#ff7a57]" />
+                  <ArrowRight className="w-4 h-4 text-guardian-coral" />
                 </Link>
                 
                 <Link
