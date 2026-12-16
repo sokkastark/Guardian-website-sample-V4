@@ -7,8 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview",
-    "revert-homepage": "git checkout homepage-baseline -- src/pages/HomePage.jsx src/components/sections/ src/components/journey/"
+    "preview": "vite preview"
   },
   "dependencies": {
     "clsx": "^2.1.1",

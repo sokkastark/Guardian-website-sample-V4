@@ -4,14 +4,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Building2, 
   Stethoscope, 
-  CheckCircle, 
   ArrowRight, 
   Calendar, 
   Eye, 
   Activity, 
-  HeartPulse,
-  ChevronRight,
-  Sparkles
+  HeartPulse
 } from 'lucide-react';
 
 export default function AudienceSwitcher() {

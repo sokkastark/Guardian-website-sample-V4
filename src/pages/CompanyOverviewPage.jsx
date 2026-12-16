@@ -19,8 +19,7 @@ import {
 
 import InfographicMilestoneTimeline from '../components/common/InfographicMilestoneTimeline';
 import EditorialLeadershipDirectory from '../components/sections/EditorialLeadershipDirectory';
-// Preserved for future reuse per feedback:
-import UnifiedLeadershipCarousel from '../components/sections/UnifiedLeadershipCarousel';
+// Note: UnifiedLeadershipCarousel.jsx is preserved in src/components/sections/ for future reuse per feedback.
 import SecurityTrustCarousel from '../components/sections/SecurityTrustCarousel';
 import { RibbonStepGrid } from '../components/common/RibbonStepCard';
 
@@ -93,6 +92,8 @@ export default function CompanyOverviewPage() {
 
   const handleContactSubmit = (e) => {
     e.preventDefault();
+    // TODO: Connect form submission to email delivery API (e.g., Vercel /api/contact + SMTP/Resend)
+    // once the target mailbox and email provider credentials are confirmed.
     setFormSubmitted(true);
   };
 

@@ -4,12 +4,7 @@ import {
   Users, 
   ChevronLeft, 
   ChevronRight, 
-  X,
-  Stethoscope,
-  BarChart3,
-  ShieldCheck,
-  Compass,
-  Workflow
+  X
 } from 'lucide-react';
 import { onsiteTeam, offshoreTeam } from './UnifiedLeadershipCarousel';
 

@@ -5,11 +5,9 @@ import {
   CheckCircle2, 
   Search, 
   FileText, 
-  SlidersHorizontal,
-  ChevronRight,
-  ExternalLink
+  SlidersHorizontal
 } from 'lucide-react';
-import { productFeatureCategories, totalFeaturesCount, totalCategoriesCount } from '../../data/productFeatures';
+import { productFeatureCategories, totalCategoriesCount } from '../../data/productFeatures';
 
 export default function PlatformFeatureInventory() {
   const [activeCategoryId, setActiveCategoryId] = useState(productFeatureCategories[0].id);

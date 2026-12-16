@@ -47,11 +47,7 @@ import PlatformPage from './pages/PlatformPage';
 import IntelligencePage from './pages/IntelligencePage';
 import DataIntegrationOverviewPage from './pages/DataIntegrationOverviewPage';
 import CompanyOverviewPage from './pages/CompanyOverviewPage';
-import WhyGuardianPage from './pages/WhyGuardianPage';
 import ResourcesPage from './pages/ResourcesPage';
-
-// Audience / Segment Pages
-import ServicesPage from './pages/ServicesPage';
 
 
 

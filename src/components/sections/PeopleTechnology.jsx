@@ -2,16 +2,13 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  Users, 
   HeartHandshake, 
   FileCheck2, 
   Compass, 
   Briefcase, 
   ArrowRight,
   ChevronRight,
-  CheckCircle2,
-  Sparkles,
-  ShieldCheck
+  CheckCircle2
 } from 'lucide-react';
 
 export default function PeopleTechnology() {

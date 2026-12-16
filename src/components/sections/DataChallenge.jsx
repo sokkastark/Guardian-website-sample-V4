@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   Database, 
@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 
 export default function DataChallenge() {
-  const [hoveredNode, setHoveredNode] = useState(null);
 
   // Diverse healthcare portraits: doctors, nurses, patients, and lab specialists
   const peopleNodes = [
@@ -381,8 +380,6 @@ export default function DataChallenge() {
                   transform: 'translate(-50%, -50%)',
                 }}
                 className="z-20 group"
-                onMouseEnter={() => setHoveredNode(person.id)}
-                onMouseLeave={() => setHoveredNode(null)}
               >
                 <div className={`relative ${person.size} ${person.aspect} overflow-hidden bg-white border-2 border-white/90 shadow-[0_8px_24px_rgba(28,22,54,0.12)] group-hover:shadow-[0_16px_36px_rgba(123,63,199,0.28)] group-hover:scale-108 group-hover:border-[#7b3fc7]/60 transition-all duration-300 cursor-pointer`}>
                   <img
@@ -427,8 +424,6 @@ export default function DataChallenge() {
                     transform: 'translate(-50%, -50%)',
                   }}
                   className={`z-25 group ${badge.isCenter ? 'z-30' : 'z-20'}`}
-                  onMouseEnter={() => setHoveredNode(badge.id)}
-                  onMouseLeave={() => setHoveredNode(null)}
                 >
                   <div
                     className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-2xl ${badge.bg} text-white shadow-lg ${badge.ring} group-hover:scale-112 group-hover:shadow-xl transition-all duration-300 cursor-pointer backdrop-blur-xs`}

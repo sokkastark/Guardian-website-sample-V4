@@ -13,11 +13,7 @@ import {
   Zap,
   AlertCircle,
   CheckCircle2,
-  Clock,
-  HeartPulse,
-  Activity,
-  FileText,
-  Check
+  Clock
 } from 'lucide-react';
 
 export default function PlatformSection() {

@@ -527,8 +527,8 @@ export default function PlatformPage() {
                     key={tab.id}
                     onClick={() => setStage1Tab(idx)}
                     className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${stage1Tab === idx
-                        ? 'bg-[#7b3fc7] text-white shadow-xs'
-                        : 'text-[#524b6b] hover:text-[#1c1636] hover:bg-white'
+                      ? 'bg-[#7b3fc7] text-white shadow-xs'
+                      : 'text-[#524b6b] hover:text-[#1c1636] hover:bg-white'
                       }`}
                   >
                     {tab.badge}
@@ -711,8 +711,8 @@ export default function PlatformPage() {
                             key={dom.name}
                             onClick={() => setActivePmcDomain(dom.name)}
                             className={`p-1.5 rounded transition-all cursor-pointer ${activePmcDomain === dom.name
-                                ? 'bg-[#7b3fc7] text-white font-bold border border-[#9565d2]'
-                                : 'bg-white/5 border border-white/10 text-purple-200 hover:bg-white/10'
+                              ? 'bg-[#7b3fc7] text-white font-bold border border-[#9565d2]'
+                              : 'bg-white/5 border border-white/10 text-purple-200 hover:bg-white/10'
                               }`}
                           >
                             {dom.name}
@@ -869,8 +869,8 @@ export default function PlatformPage() {
                     key={tab.id}
                     onClick={() => setStage2Tab(idx)}
                     className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${stage2Tab === idx
-                        ? 'bg-[#9333ea] text-white shadow-xs'
-                        : 'text-[#524b6b] hover:text-[#1c1636] hover:bg-[#faf8fd]'
+                      ? 'bg-[#9333ea] text-white shadow-xs'
+                      : 'text-[#524b6b] hover:text-[#1c1636] hover:bg-[#faf8fd]'
                       }`}
                   >
                     {tab.badge}
@@ -1199,8 +1199,8 @@ export default function PlatformPage() {
                     key={tab.id}
                     onClick={() => setStage3Tab(idx)}
                     className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${stage3Tab === idx
-                        ? 'bg-[#7b3fc7] text-white shadow-xs'
-                        : 'text-[#524b6b] hover:text-[#1c1636] hover:bg-white'
+                      ? 'bg-[#7b3fc7] text-white shadow-xs'
+                      : 'text-[#524b6b] hover:text-[#1c1636] hover:bg-white'
                       }`}
                   >
                     {tab.badge}
@@ -1547,8 +1547,8 @@ export default function PlatformPage() {
                     key={tab.id}
                     onClick={() => setStage4Tab(idx)}
                     className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${stage4Tab === idx
-                        ? 'bg-[#ea580c] text-white shadow-xs'
-                        : 'text-[#524b6b] hover:text-[#1c1636] hover:bg-[#faf8fd]'
+                      ? 'bg-[#ea580c] text-white shadow-xs'
+                      : 'text-[#524b6b] hover:text-[#1c1636] hover:bg-[#faf8fd]'
                       }`}
                   >
                     {tab.badge}

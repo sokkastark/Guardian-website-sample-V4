@@ -11,7 +11,6 @@ import {
   ChevronRight,
   Sparkles, 
   CheckCircle2, 
-  Lock, 
   Cpu, 
   Server, 
   Activity, 

@@ -1,97 +1,55 @@
-# Guardian — Healthcare Intelligence Platform
+# Guardian Health Service — Website V4
 
 > Healthcare data, turned into action. Guardian connects healthcare data, clinical intelligence, technology, and healthcare expertise to help organizations make better decisions and take meaningful action.
 
-![Guardian Preview](/docs/guardian-logo.png)
-
-## Overview
-
-This repository contains the interactive corporate website for **Guardian Healthcare**. It features state-of-the-art interactive healthcare intelligence visualizations, dynamic multi-plane 3D parallax hero interactions, interactive patient/journey consoles, and smooth scroll-triggered entrance animations across all sections.
-
-### Key Highlights
-- **Multi-Plane 3D Parallax Hero**: Cinematic hospital skyline background with dynamic mouse tracking, static clinician anchor, 5 frosted holographic data stream pills (EHR, Claims, Labs, ADT, HIE), and 3D floating patient HUD cards (Eleanor Vance master record + Care Opportunity alert).
-- **Interactive Guardian Journey Console**: 4-stage value-based care cycle (Aggregate, Translate, Coordinate, Realize) with live clinical case switcher and real-time metric projections.
-- **Platform Architecture Deep-Dive**: 6-layer capability inspector spanning Connect, Normalize, Intelligence Engine, Clinical Workflows, Analytics, and Extensibility.
-- **Dual Perspective Audience Console**: Interactive toggle between **Providers & Clinicians** and **Payers & Risk-Bearing Entities**.
-- **People + Technology Operational Grid**: Interactive role inspector highlighting Nurse Case Managers, VBC Directors, Primary Care Providers, and Quality Officers.
-- **Scroll Entrance Animations**: Buttery smooth Framer Motion entrance reveals across all sections.
-
----
-
 ## Tech Stack
-- **Framework**: [React 19](https://react.dev/) + [Vite](https://vite.dev/)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/) + custom rAF 3D Parallax hooks
-- **Icons**: [Lucide React](https://lucide.dev/)
-
----
+- **Framework:** [React 19](https://react.dev/) + [Vite 8](https://vite.dev/)
+- **Routing:** [React Router v7](https://reactrouter.com/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) + SCSS partials (`src/styles/`)
+- **Animations:** [Framer Motion](https://www.framer.com/motion/) + custom parallax hook (`useMouseParallax`)
+- **Icons:** [Lucide React](https://lucide.dev/)
+- **Linting:** `oxlint`
 
 ## Getting Started
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v18 or higher recommended)
-- `npm` or `pnpm`
-
-### Installation
-
 ```bash
-# Clone repository
-git clone https://github.com/sokkastark/Guardian-website-sample-1.git
-
-# Navigate to project directory
-cd Guardian-website-sample-1
-
-# Install dependencies
 npm install
-```
-
-### Development
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
-
-### Production Build
-
-```bash
-npm run build
-```
-
-To preview the built production site locally:
-```bash
-npm run preview
-```
-
----
+### Scripts
+- `npm run dev` — Start local Vite dev server
+- `npm run build` — Build production bundle into `dist/`
+- `npm run preview` — Preview production build locally
+- `npm run lint` — Run `oxlint` checks
 
 ## Project Structure
 
 ```
-Guardian-website-sample-1/
-├── docs/                      # Original creative notes, branding, and docx source copy
-│   ├── Agents.md
-│   ├── Guardian_Homepage_Content_V1.docx
-│   └── ...
-├── public/                    # Static assets (images, cutouts, icons)
-│   └── images/
+├── docs/                          # Reference content documents & brand assets
+├── public/                        # Static public assets (logos, team photos, UI screenshots, favicons)
 ├── src/
 │   ├── components/
-│   │   ├── hero/              # Hero, 3D Parallax visual cards & data pills
-│   │   ├── journey/           # 4-stage Guardian Journey interactive canvas
-│   │   ├── layout/            # Sticky Header & Footer
-│   │   └── sections/          # All interactive homepage sections
-│   ├── hooks/                 # Custom animation hooks (useMouseParallax)
-│   ├── App.jsx                # Main single-page application layout
-│   ├── main.jsx               # React entry point
-│   └── index.css              # Tailwind CSS imports & global styles
-├── index.html                 # HTML template with metadata & SEO tags
+│   │   ├── common/                # Shared UI helpers (InfographicMilestoneTimeline, RibbonStepCard, ScrollToTop)
+│   │   ├── hero/                  # Homepage hero section
+│   │   ├── journey/               # Interactive Guardian Journey showcase
+│   │   ├── layout/                # Global Header, NavDropdown, Footer
+│   │   ├── platform/              # PlatformFeatureInventory matrix
+│   │   └── sections/              # Homepage & company directory sections
+│   ├── config/navigation.js       # Top-level navigation configuration
+│   ├── data/productFeatures.js    # Product feature inventory dataset
+│   ├── hooks/useMouseParallax.js  # Mouse parallax hook
+│   ├── pages/                     # Canonical routes (Home, Platform, Solutions, Intelligence, Data Integration, Resources, Company)
+│   ├── styles/                    # SCSS variables, mixins, glass/effect partials
+│   ├── App.jsx                    # Router configuration & legacy path redirects
+│   └── main.jsx                   # React entry point
+├── index.html
 ├── package.json
-└── vite.config.js
+└── vercel.json                    # Vercel SPA rewrite configuration
 ```
 
----
+## Pending Integration Note (Handoff)
+- **Contact / Demo Email Integration:** All contact and demo links route to `/company#contact` in `src/pages/CompanyOverviewPage.jsx` (`handleContactSubmit`). The form UI is complete and aligned with `support@itsguardian.com` and the Winter Park HQ address, and currently sets local submitted state (`setFormSubmitted(true)`). Connect `handleContactSubmit` to a serverless endpoint (such as Vercel `api/contact.js` with Resend/SMTP, excluding `/api/*` from `vercel.json` rewrites) once the recipient routing and email credentials are confirmed.
 
 ## License
 Private & Confidential. All rights reserved.

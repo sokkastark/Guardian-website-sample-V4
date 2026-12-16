@@ -3,17 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ShieldCheck, 
   Lock, 
-  KeyRound, 
-  Server, 
-  UserCheck, 
-  Eye, 
-  Award, 
   ChevronLeft, 
   ChevronRight, 
   CheckCircle2, 
   Shield, 
-  Sparkles,
-  Layers,
   Database,
   Play,
   Pause

@@ -6,10 +6,7 @@ import {
   Share2, 
   Users, 
   Rocket, 
-  Target, 
-  ChevronRight,
-  Sparkles,
-  ArrowRight
+  Target
 } from 'lucide-react';
 
 export const milestonesData = [
