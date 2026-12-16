@@ -356,6 +356,7 @@ export default function SolutionsPage() {
               <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-guardian-surface border border-guardian-border-tint gap-1 shadow-2xs shrink-0 whitespace-nowrap">
                 {solStage1Tabs.map((tab, idx) => (
                   <button
+                    type="button"
                     key={tab.id}
                     onClick={() => setSolStage1Tab(idx)}
                     className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
@@ -372,6 +373,7 @@ export default function SolutionsPage() {
               {/* Prev / Next Chevrons */}
               <div className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
                 <button
+                  type="button"
                   onClick={() => setSolStage1Tab((prev) => (prev > 0 ? prev - 1 : solStage1Tabs.length - 1))}
                   aria-label="Previous solution"
                   className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
@@ -382,6 +384,7 @@ export default function SolutionsPage() {
                   {solStage1Tab + 1}/{solStage1Tabs.length}
                 </span>
                 <button
+                  type="button"
                   onClick={() => setSolStage1Tab((prev) => (prev < solStage1Tabs.length - 1 ? prev + 1 : 0))}
                   aria-label="Next solution"
                   className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
@@ -626,6 +629,7 @@ export default function SolutionsPage() {
               <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-white border border-guardian-border-tint gap-1 shadow-2xs shrink-0 whitespace-nowrap">
                 {solStage2Tabs.map((tab, idx) => (
                   <button
+                    type="button"
                     key={tab.id}
                     onClick={() => setSolStage2Tab(idx)}
                     className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
@@ -642,6 +646,7 @@ export default function SolutionsPage() {
               {/* Prev / Next Chevrons */}
               <div className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
                 <button
+                  type="button"
                   onClick={() => setSolStage2Tab((prev) => (prev > 0 ? prev - 1 : solStage2Tabs.length - 1))}
                   aria-label="Previous solution"
                   className="w-8 h-8 rounded-xl bg-white border border-guardian-border-tint hover:border-guardian-violet text-guardian-plum hover:text-guardian-violet flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
@@ -652,6 +657,7 @@ export default function SolutionsPage() {
                   {solStage2Tab + 1}/{solStage2Tabs.length}
                 </span>
                 <button
+                  type="button"
                   onClick={() => setSolStage2Tab((prev) => (prev < solStage2Tabs.length - 1 ? prev + 1 : 0))}
                   aria-label="Next solution"
                   className="w-8 h-8 rounded-xl bg-white border border-guardian-border-tint hover:border-guardian-violet text-guardian-plum hover:text-guardian-violet flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
@@ -895,6 +901,7 @@ export default function SolutionsPage() {
               {/* Prev / Next Chevrons & Counter */}
               <div className="inline-flex items-center gap-1.5">
                 <button
+                  type="button"
                   onClick={() => setActiveProofIdx((prev) => (prev > 0 ? prev - 1 : uiShowcase.length - 1))}
                   aria-label="Previous interface"
                   className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer"
@@ -905,6 +912,7 @@ export default function SolutionsPage() {
                   {activeProofIdx + 1}/{uiShowcase.length}
                 </span>
                 <button
+                  type="button"
                   onClick={() => setActiveProofIdx((prev) => (prev < uiShowcase.length - 1 ? prev + 1 : 0))}
                   aria-label="Next interface"
                   className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer"
@@ -920,6 +928,7 @@ export default function SolutionsPage() {
             <div className="inline-flex items-center p-1.5 rounded-2xl bg-guardian-surface border border-guardian-border-tint gap-1.5 shadow-2xs min-w-full sm:min-w-0">
               {uiShowcase.map((item, idx) => (
                 <button
+                  type="button"
                   key={item.id}
                   onClick={() => setActiveProofIdx(idx)}
                   className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer whitespace-nowrap flex items-center gap-2 ${

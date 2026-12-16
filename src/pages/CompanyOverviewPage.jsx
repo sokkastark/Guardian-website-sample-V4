@@ -511,6 +511,7 @@ export default function CompanyOverviewPage() {
                     Your inquiry has been received. Our team will review your organization’s request and follow up directly.
                   </p>
                   <button
+                    type="button"
                     onClick={() => {
                       setFormSubmitted(false);
                       setFormData({

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { isParentActive, isChildActive } from '../../config/navigation';
+import { scrollToSection } from '../../utils/scroll';
 
 export default function NavDropdown({ item, isScrolled, currentPath }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -97,17 +98,7 @@ export default function NavDropdown({ item, isScrolled, currentPath }) {
                           const currentNorm = window.location.pathname.replace(/\/$/, '') || '/';
                           const targetNorm = targetPath.split('?')[0].replace(/\/$/, '') || '/';
                           if (currentNorm === targetNorm && targetHash) {
-                            setTimeout(() => {
-                              const el = document.getElementById(targetHash);
-                              if (el) {
-                                const offset = 90;
-                                const elementPosition = el.getBoundingClientRect().top + window.pageYOffset;
-                                window.scrollTo({
-                                  top: Math.max(0, elementPosition - offset),
-                                  behavior: 'smooth'
-                                });
-                              }
-                            }, 50);
+                            setTimeout(() => scrollToSection(targetHash), 50);
                           }
                         }
                       }}

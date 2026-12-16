@@ -764,6 +764,7 @@ export default function ResourcesPage() {
             <div className="flex items-center gap-2">
               {categories.map((cat, idx) => (
                 <button
+                  type="button"
                   key={`dot-${cat.id}`}
                   onClick={() => setActiveCategory(idx)}
                   aria-label={`Go to slide ${idx + 1}: ${cat.title}`}
@@ -781,6 +782,7 @@ export default function ResourcesPage() {
 
             <div className="flex items-center gap-2">
               <button
+                type="button"
                 onClick={handlePrev}
                 className="w-9 h-9 rounded-xl bg-white border border-guardian-border-soft text-guardian-dark hover:text-guardian-purple hover:border-guardian-purple/40 flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95"
                 aria-label="Previous Section"
@@ -789,6 +791,7 @@ export default function ResourcesPage() {
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
+                type="button"
                 onClick={() => setIsPaused(!isPaused)}
                 className="w-9 h-9 rounded-xl bg-white border border-guardian-border-soft text-guardian-dark hover:text-guardian-purple hover:border-guardian-purple/40 flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95"
                 aria-label={isPaused ? "Resume auto-rotation" : "Pause auto-rotation"}
@@ -797,6 +800,7 @@ export default function ResourcesPage() {
                 {isPaused ? <Play className="w-3.5 h-3.5 fill-current text-guardian-purple" /> : <Pause className="w-3.5 h-3.5 fill-current text-guardian-purple" />}
               </button>
               <button
+                type="button"
                 onClick={handleNext}
                 className="w-9 h-9 rounded-xl bg-white border border-guardian-border-soft text-guardian-dark hover:text-guardian-purple hover:border-guardian-purple/40 flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95"
                 aria-label="Next Section"

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { scrollToSection } from '../utils/scroll';
 
 /**
  * Smooth-scrolls to a section matched by the current URL hash,
@@ -15,16 +16,12 @@ export function useHashScroll({ aliasMap = null, stageMap = null, fallbackId = n
     const stageId = stageMap ? stageMap[rawHash] : null;
 
     const scrollToTarget = () => {
-      const el =
-        document.getElementById(rawHash) ||
-        document.getElementById(mappedId) ||
-        (stageId ? document.getElementById(stageId) : null) ||
-        (fallbackId ? document.getElementById(fallbackId) : null);
-
-      if (!el) return false;
-      const top = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - offset);
-      window.scrollTo({ top, behavior: 'smooth' });
-      return true;
+      const targetId =
+        (document.getElementById(rawHash) && rawHash) ||
+        (document.getElementById(mappedId) && mappedId) ||
+        (stageId && document.getElementById(stageId) && stageId) ||
+        fallbackId;
+      return scrollToSection(targetId, { offset });
     };
 
     if (fallbackId && scrollToTarget()) return;

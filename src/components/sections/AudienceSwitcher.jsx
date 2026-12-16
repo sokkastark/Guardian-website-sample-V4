@@ -110,6 +110,7 @@ export default function AudienceSwitcher() {
           {/* Audience Switcher Toggle Pill */}
           <div className="inline-flex items-center p-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xl shadow-lg">
             <button
+              type="button"
               onClick={() => setActiveTab('providers')}
               className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 ${
                 activeTab === 'providers'
@@ -122,6 +123,7 @@ export default function AudienceSwitcher() {
             </button>
 
             <button
+              type="button"
               onClick={() => setActiveTab('payers')}
               className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 ${
                 activeTab === 'payers'
@@ -217,7 +219,7 @@ export default function AudienceSwitcher() {
               </div>
 
               {/* Action Button */}
-              <button className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-guardian-purple to-[#8b5cf6] hover:from-[#8b5cf6] hover:to-[#a855f7] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-all active:scale-95">
+              <button type="button" className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-guardian-purple to-[#8b5cf6] hover:from-[#8b5cf6] hover:to-[#a855f7] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-all active:scale-95">
                 <span>{current.ctaText}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>

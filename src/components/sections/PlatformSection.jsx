@@ -163,6 +163,7 @@ export default function PlatformSection() {
                       const isActive = activeCapability === cap.id;
                       return (
                         <button
+                          type="button"
                           key={cap.id}
                           onClick={() => handleCapabilityClick(cap)}
                           className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 text-left cursor-pointer ${
@@ -216,6 +217,7 @@ export default function PlatformSection() {
                   <div className="flex items-center gap-3 sm:gap-4 border-b border-guardian-border-muted pb-2 text-[11px] font-semibold overflow-x-auto scrollbar-none">
                     {subTabs.map((tab) => (
                       <button
+                        type="button"
                         key={tab}
                         onClick={() => handleTabClick(tab)}
                         className={`pb-1.5 whitespace-nowrap transition-colors relative cursor-pointer ${
@@ -451,7 +453,7 @@ export default function PlatformSection() {
                                 <span className="font-bold text-guardian-dark block text-xs">HCC 19: Diabetes w/ Chronic Complications</span>
                                 <span className="text-[10px] text-guardian-muted">Lab A1C 8.7 &amp; Neuropathy prescription evidence</span>
                               </div>
-                              <button className="px-2.5 py-1 rounded-lg text-[10px] font-bold text-white bg-guardian-purple hover:bg-guardian-purple-light transition-colors">
+                              <button type="button" className="px-2.5 py-1 rounded-lg text-[10px] font-bold text-white bg-guardian-purple hover:bg-guardian-purple-light transition-colors">
                                 Query EHR
                               </button>
                             </div>

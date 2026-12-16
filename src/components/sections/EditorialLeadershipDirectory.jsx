@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Users,
@@ -63,6 +63,21 @@ export default function EditorialLeadershipDirectory() {
   const currentIndex = selectedMember 
     ? currentList.findIndex(m => m.id === selectedMember.id) 
     : -1;
+
+  useEffect(() => {
+    if (!selectedMember) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setSelectedMember(null);
+      } else if (e.key === 'ArrowLeft') {
+        setSelectedMember(currentList[(currentIndex - 1 + currentList.length) % currentList.length]);
+      } else if (e.key === 'ArrowRight') {
+        setSelectedMember(currentList[(currentIndex + 1) % currentList.length]);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedMember, currentIndex, currentList]);
 
   const handlePrev = (e) => {
     e.stopPropagation();
@@ -205,6 +220,9 @@ export default function EditorialLeadershipDirectory() {
             onClick={() => setSelectedMember(null)}
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedMember.name}
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
@@ -216,6 +234,7 @@ export default function EditorialLeadershipDirectory() {
               <div className="flex items-center justify-between pb-4 mb-6 border-b border-slate-100">
                 <div className="flex items-center gap-2">
                   <button
+                    type="button"
                     onClick={handlePrev}
                     aria-label="Previous team member"
                     className="p-1.5 rounded-full hover:bg-slate-100 text-guardian-teal cursor-pointer transition-colors"
@@ -226,6 +245,7 @@ export default function EditorialLeadershipDirectory() {
                     {currentIndex + 1} of {currentList.length}
                   </span>
                   <button
+                    type="button"
                     onClick={handleNext}
                     aria-label="Next team member"
                     className="p-1.5 rounded-full hover:bg-slate-100 text-guardian-teal cursor-pointer transition-colors"
@@ -235,7 +255,9 @@ export default function EditorialLeadershipDirectory() {
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => setSelectedMember(null)}
+                  aria-label="Close profile dialog"
                   className="p-2 rounded-full hover:bg-slate-100 text-slate-500 hover:text-guardian-slate-navy transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />

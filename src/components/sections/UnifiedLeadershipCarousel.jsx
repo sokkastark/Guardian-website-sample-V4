@@ -174,6 +174,7 @@ export default function UnifiedLeadershipCarousel() {
             <div className="flex items-center gap-1.5">
               {/* Tab 0: Executive */}
               <button
+                type="button"
                 onClick={() => setActiveSlide(0)}
                 className={`relative overflow-hidden px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                   activeSlide === 0
@@ -198,6 +199,7 @@ export default function UnifiedLeadershipCarousel() {
 
               {/* Tab 1: Onsite Team */}
               <button
+                type="button"
                 onClick={() => setActiveSlide(1)}
                 className={`relative overflow-hidden px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                   activeSlide === 1
@@ -243,6 +245,7 @@ export default function UnifiedLeadershipCarousel() {
             <div className="flex items-center gap-1 border-l border-white/10 pl-2 ml-1">
               {/* Play/Pause Toggle */}
               <button
+                type="button"
                 onClick={() => setIsPaused((prev) => !prev)}
                 className="p-1.5 rounded-lg bg-white/[0.05] hover:bg-white/10 text-purple-200 hover:text-white transition-all cursor-pointer"
                 title={isPaused ? 'Resume auto-rotation' : 'Pause auto-rotation'}
@@ -253,6 +256,7 @@ export default function UnifiedLeadershipCarousel() {
 
               {/* Previous Slide */}
               <button
+                type="button"
                 onClick={handlePrev}
                 className="p-1.5 rounded-lg bg-white/[0.05] hover:bg-white/10 text-purple-200 hover:text-white transition-all cursor-pointer"
                 title="Previous slide"
@@ -263,6 +267,7 @@ export default function UnifiedLeadershipCarousel() {
 
               {/* Next Slide */}
               <button
+                type="button"
                 onClick={handleNext}
                 className="p-1.5 rounded-lg bg-white/[0.05] hover:bg-white/10 text-purple-200 hover:text-white transition-all cursor-pointer"
                 title="Next slide"
@@ -485,6 +490,7 @@ export default function UnifiedLeadershipCarousel() {
                       const IconComponent = sat.icon;
                       return (
                         <button
+                          type="button"
                           key={`mobile-${sat.id}`}
                           onClick={() => setFocusedMember({ ...sat, _group: 'executive' })}
                           className="w-full text-left rounded-2xl bg-white/[0.04] border border-white/10 p-3 hover:bg-white/[0.08] transition-all flex items-center gap-3 cursor-pointer"
@@ -539,7 +545,8 @@ export default function UnifiedLeadershipCarousel() {
                 {/* 6 Onsite Capsule Cards (Refined compact size with comfortable breathing room) */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-3.5 lg:gap-4 flex-1 content-center my-auto py-2">
                   {onsiteTeam.map((member) => (
-                    <div
+                    <button
+                      type="button"
                       key={member.id}
                       onClick={() => setFocusedMember({
                         ...member,
@@ -548,7 +555,7 @@ export default function UnifiedLeadershipCarousel() {
                         credentials: member.domain,
                         _group: 'onsite'
                       })}
-                      className="group cursor-pointer rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-purple-400/50 backdrop-blur-xl shadow-xs hover:shadow-[0_8px_22px_rgba(123,63,199,0.2)] hover:-translate-y-0.5 transition-all duration-300 p-2.5 sm:p-3 flex items-center justify-between gap-3 sm:gap-3.5"
+                      className="text-left w-full group cursor-pointer rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-purple-400/50 backdrop-blur-xl shadow-xs hover:shadow-[0_8px_22px_rgba(123,63,199,0.2)] hover:-translate-y-0.5 transition-all duration-300 p-2.5 sm:p-3 flex items-center justify-between gap-3 sm:gap-3.5"
                     >
                       {/* Left Circular Portrait */}
                       <div className="relative w-13 h-13 sm:w-14 sm:h-14 lg:w-15 lg:h-15 rounded-full shrink-0 overflow-hidden p-0.5 bg-gradient-to-tr from-guardian-purple via-[#a855f7] to-guardian-coral shadow-xs group-hover:scale-105 transition-transform duration-300">
@@ -592,7 +599,7 @@ export default function UnifiedLeadershipCarousel() {
                       <div className="hidden sm:flex w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/[0.06] border border-white/10 group-hover:bg-guardian-purple group-hover:border-purple-400 group-hover:scale-105 text-purple-300 group-hover:text-white items-center justify-center shrink-0 mr-0.5 transition-all duration-200 shadow-xs">
                         <ChevronRight className="w-3.5 h-3.5" />
                       </div>
-                    </div>
+                    </button>
                   ))}
                 </div>
 
@@ -613,6 +620,7 @@ export default function UnifiedLeadershipCarousel() {
                   </div>
 
                   <button
+                    type="button"
                     onClick={openOffshoreView}
                     className="shrink-0 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-guardian-coral via-guardian-amber to-guardian-coral text-white text-xs sm:text-sm font-bold tracking-wide uppercase shadow-md hover:shadow-[0_0_20px_rgba(255,122,87,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
                   >
@@ -647,6 +655,7 @@ export default function UnifiedLeadershipCarousel() {
                   </div>
 
                   <button
+                    type="button"
                     onClick={returnFromOffshore}
                     className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition-all shadow-md cursor-pointer"
                   >
@@ -658,7 +667,8 @@ export default function UnifiedLeadershipCarousel() {
                 {/* 10 Offshore Portrait Cards (Spacious uncropped 2-row layout) */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5 flex-1 content-center my-auto py-1">
                   {offshoreTeam.map((member) => (
-                    <div
+                    <button
+                      type="button"
                       key={member.id}
                       onClick={() => setFocusedMember({
                         ...member,
@@ -667,7 +677,7 @@ export default function UnifiedLeadershipCarousel() {
                         credentials: member.domain,
                         _group: 'offshore'
                       })}
-                      className="group cursor-pointer rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-purple-400/50 backdrop-blur-xl shadow-xs hover:shadow-[0_12px_28px_rgba(123,63,199,0.2)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                      className="text-left w-full group cursor-pointer rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-purple-400/50 backdrop-blur-xl shadow-xs hover:shadow-[0_12px_28px_rgba(123,63,199,0.2)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden flex flex-col justify-between"
                     >
                       <div>
                         {/* Top Portrait Photo Container */}
@@ -734,7 +744,7 @@ export default function UnifiedLeadershipCarousel() {
                           </div>
                         </div>
                       </div>
-                    </div>
+                    </button>
                   ))}
                 </div>
               </motion.div>
@@ -763,6 +773,7 @@ export default function UnifiedLeadershipCarousel() {
 
               {/* Desktop Floating Left Chevron */}
               <button
+                type="button"
                 onClick={handlePrevMember}
                 aria-label="Previous team member"
                 title="Previous person (Left Arrow ←)"
@@ -773,6 +784,7 @@ export default function UnifiedLeadershipCarousel() {
 
               {/* Desktop Floating Right Chevron */}
               <button
+                type="button"
                 onClick={handleNextMember}
                 aria-label="Next team member"
                 title="Next person (Right Arrow →)"
@@ -783,6 +795,9 @@ export default function UnifiedLeadershipCarousel() {
 
               {/* Spotlight Card */}
               <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label={focusedMember.name}
                 initial={{ opacity: 0, scale: 0.94, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.94, y: 20 }}
@@ -794,6 +809,7 @@ export default function UnifiedLeadershipCarousel() {
                   {/* Prev / Next & Counter Pill */}
                   <div className="flex items-center gap-1 bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 rounded-full px-2 py-1 shadow-xs transition-all">
                     <button
+                      type="button"
                       onClick={handlePrevMember}
                       aria-label="Previous person"
                       title="Previous person (←)"
@@ -805,6 +821,7 @@ export default function UnifiedLeadershipCarousel() {
                       {currentMemberIndex + 1}/{currentGroupList.length}
                     </span>
                     <button
+                      type="button"
                       onClick={handleNextMember}
                       aria-label="Next person"
                       title="Next person (→)"
@@ -816,6 +833,7 @@ export default function UnifiedLeadershipCarousel() {
 
                   {/* Close Button */}
                   <button
+                    type="button"
                     onClick={() => setFocusedMember(null)}
                     aria-label="Close profile"
                     title="Close (Esc)"
@@ -906,6 +924,7 @@ export default function UnifiedLeadershipCarousel() {
                     {/* Mobile Bottom Navigation Strip */}
                     <div className="flex sm:hidden items-center justify-between pt-4 mt-6 border-t border-white/10">
                       <button
+                        type="button"
                         onClick={handlePrevMember}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer active:scale-95 transition-all"
                       >
@@ -916,6 +935,7 @@ export default function UnifiedLeadershipCarousel() {
                         {currentMemberIndex + 1} of {currentGroupList.length}
                       </span>
                       <button
+                        type="button"
                         onClick={handleNextMember}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer active:scale-95 transition-all"
                       >

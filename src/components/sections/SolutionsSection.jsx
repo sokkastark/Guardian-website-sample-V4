@@ -347,9 +347,10 @@ export default function SolutionsSection() {
                     className="overflow-visible"
                   >
                     <div className="p-1.5 w-full h-full overflow-visible">
-                      <div
+                      <button
+                        type="button"
                         onClick={() => setActiveNode(item.idx)}
-                        className={`w-[290px] h-[76px] bg-white rounded-full border transition-all duration-300 cursor-pointer flex items-center justify-between overflow-hidden group ${
+                        className={`w-[290px] h-[76px] bg-white rounded-full border transition-all duration-300 cursor-pointer flex items-center justify-between overflow-hidden group text-left ${
                           isLeft ? 'pl-5 pr-0' : 'pl-0 pr-5'
                         } ${
                           isActive 
@@ -388,7 +389,7 @@ export default function SolutionsSection() {
                             <Icon className="w-5 h-5 stroke-[2.2]" />
                           </div>
                         )}
-                      </div>
+                      </button>
                     </div>
                   </foreignObject>
                 );
@@ -446,10 +447,11 @@ export default function SolutionsSection() {
                 const Icon = item.icon;
                 const isActive = activeNode === item.idx;
                 return (
-                  <div
+                  <button
                     key={`mob-card-${item.id}`}
+                    type="button"
                     onClick={() => setActiveNode(item.idx)}
-                    className={`p-3 bg-white rounded-2xl border flex items-center gap-3 cursor-pointer shadow-md transition-all ${
+                    className={`p-3 bg-white rounded-2xl border flex items-center gap-3 cursor-pointer shadow-md transition-all text-left w-full ${
                       isActive ? 'border-2 shadow-lg' : 'border-[#cbd5e1]'
                     }`}
                     style={{ borderColor: isActive ? item.color : undefined }}
@@ -470,7 +472,7 @@ export default function SolutionsSection() {
                         {item.pillTagline}
                       </p>
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>

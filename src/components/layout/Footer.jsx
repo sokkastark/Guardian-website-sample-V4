@@ -1,119 +1,17 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUp, Mail, MapPin } from 'lucide-react';
+import { scrollToSection, scrollToTop } from '../../utils/scroll';
 
 export default function Footer() {
   const location = useLocation();
   const isHomePage = location.pathname === '/';
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleCompanyClick = (e, sectionId) => {
-    const isCompanyPage = location.pathname === '/company' || location.pathname === '/company/';
-    if (isCompanyPage) {
+  const handleSectionClick = (e, basePath, sectionId) => {
+    const normalized = location.pathname.replace(/\/$/, '') || '/';
+    if (normalized === basePath) {
       e.preventDefault();
-      const element = document.getElementById(sectionId);
-      if (element) {
-        const headerOffset = 90;
-        const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
-        const offsetPosition = Math.max(0, elementPosition - headerOffset);
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-        window.history.pushState(null, '', `/company#${sectionId}`);
-      }
-    }
-  };
-
-  const handleResourcesClick = (e, sectionId) => {
-    const isResourcesPage = location.pathname === '/resources' || location.pathname === '/resources/';
-    if (isResourcesPage) {
-      e.preventDefault();
-      const element = document.getElementById(sectionId);
-      if (element) {
-        const headerOffset = 90;
-        const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
-        const offsetPosition = Math.max(0, elementPosition - headerOffset);
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-        window.history.pushState(null, '', `/resources#${sectionId}`);
-      }
-    }
-  };
-
-  const handleDataIntegrationClick = (e, sectionId) => {
-    const isDataIntegrationPage = location.pathname === '/data-integration' || location.pathname === '/data-integration/';
-    if (isDataIntegrationPage) {
-      e.preventDefault();
-      const element = document.getElementById(sectionId);
-      if (element) {
-        const headerOffset = 90;
-        const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
-        const offsetPosition = Math.max(0, elementPosition - headerOffset);
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-        window.history.pushState(null, '', `/data-integration#${sectionId}`);
-      }
-    }
-  };
-
-  const handleIntelligenceClick = (e, sectionId) => {
-    const isIntelligencePage = location.pathname === '/intelligence' || location.pathname === '/intelligence/';
-    if (isIntelligencePage) {
-      e.preventDefault();
-      const element = document.getElementById(sectionId);
-      if (element) {
-        const headerOffset = 90;
-        const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
-        const offsetPosition = Math.max(0, elementPosition - headerOffset);
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-        window.history.pushState(null, '', `/intelligence#${sectionId}`);
-      }
-    }
-  };
-
-  const handleSolutionsClick = (e, sectionId) => {
-    const isSolutionsPage = location.pathname === '/solutions' || location.pathname === '/solutions/';
-    if (isSolutionsPage) {
-      e.preventDefault();
-      const el = document.getElementById(sectionId);
-      if (el) {
-        const headerOffset = 90;
-        const elementPosition = el.getBoundingClientRect().top + window.pageYOffset;
-        const offsetPosition = Math.max(0, elementPosition - headerOffset);
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-        window.history.pushState(null, '', `/solutions#${sectionId}`);
-      }
-    }
-  };
-
-  const handlePlatformClick = (e, sectionId) => {
-    const isPlatformPage = location.pathname === '/platform' || location.pathname === '/platform/';
-    if (isPlatformPage) {
-      e.preventDefault();
-      const el = document.getElementById(sectionId);
-      if (el) {
-        const headerOffset = 90;
-        const elementPosition = el.getBoundingClientRect().top + window.pageYOffset;
-        const offsetPosition = Math.max(0, elementPosition - headerOffset);
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-        window.history.pushState(null, '', `/platform#${sectionId}`);
+      if (scrollToSection(sectionId)) {
+        window.history.pushState(null, '', `${basePath}#${sectionId}`);
       }
     }
   };
@@ -166,6 +64,7 @@ export default function Footer() {
               </div>
               <span className="text-guardian-gray">•</span>
               <button
+                type="button"
                 onClick={scrollToTop}
                 className="inline-flex items-center gap-1 text-guardian-purple hover:text-guardian-purple-light transition-colors focus:outline-none font-medium cursor-pointer"
                 aria-label="Back to top"
@@ -192,22 +91,22 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/platform#population-health" onClick={(e) => handlePlatformClick(e, 'population-health')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/platform#population-health" onClick={(e) => handleSectionClick(e, '/platform', 'population-health')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Population Health
                   </Link>
                 </li>
                 <li>
-                  <Link to="/platform#patient-360" onClick={(e) => handlePlatformClick(e, 'patient-360')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/platform#patient-360" onClick={(e) => handleSectionClick(e, '/platform', 'patient-360')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Patient 360 / PMC
                   </Link>
                 </li>
                 <li>
-                  <Link to="/platform#risk-adjustment" onClick={(e) => handlePlatformClick(e, 'risk-adjustment')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/platform#risk-adjustment" onClick={(e) => handleSectionClick(e, '/platform', 'risk-adjustment')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Risk Adjustment / MRA
                   </Link>
                 </li>
                 <li>
-                  <Link to="/platform#analytics" onClick={(e) => handlePlatformClick(e, 'analytics')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/platform#analytics" onClick={(e) => handleSectionClick(e, '/platform', 'analytics')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Analytics
                   </Link>
                 </li>
@@ -233,22 +132,22 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/solutions#aco-vbc" onClick={(e) => handleSolutionsClick(e, 'aco-vbc')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/solutions#aco-vbc" onClick={(e) => handleSectionClick(e, '/solutions', 'aco-vbc')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     ACO &amp; Value-Based Care
                   </Link>
                 </li>
                 <li>
-                  <Link to="/solutions#health-plans" onClick={(e) => handleSolutionsClick(e, 'health-plans')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/solutions#health-plans" onClick={(e) => handleSectionClick(e, '/solutions', 'health-plans')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Health Plans &amp; Payers
                   </Link>
                 </li>
                 <li>
-                  <Link to="/solutions#cin-providers" onClick={(e) => handleSolutionsClick(e, 'cin-providers')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/solutions#cin-providers" onClick={(e) => handleSectionClick(e, '/solutions', 'cin-providers')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     CIN &amp; Provider Orgs
                   </Link>
                 </li>
                 <li>
-                  <Link to="/solutions#care-teams" onClick={(e) => handleSolutionsClick(e, 'care-teams')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/solutions#care-teams" onClick={(e) => handleSectionClick(e, '/solutions', 'care-teams')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Care Management Teams
                   </Link>
                 </li>
@@ -268,27 +167,27 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/intelligence#knowledge-graph" onClick={(e) => handleIntelligenceClick(e, 'knowledge-graph')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/intelligence#knowledge-graph" onClick={(e) => handleSectionClick(e, '/intelligence', 'knowledge-graph')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Clinical Knowledge Graph
                   </Link>
                 </li>
                 <li>
-                  <Link to="/intelligence#ai-nlp" onClick={(e) => handleIntelligenceClick(e, 'ai-nlp')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/intelligence#ai-nlp" onClick={(e) => handleSectionClick(e, '/intelligence', 'ai-nlp')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     AI &amp; NLP Engine
                   </Link>
                 </li>
                 <li>
-                  <Link to="/intelligence#predictive-intelligence" onClick={(e) => handleIntelligenceClick(e, 'predictive-intelligence')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/intelligence#predictive-intelligence" onClick={(e) => handleSectionClick(e, '/intelligence', 'predictive-intelligence')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Predictive Intelligence
                   </Link>
                 </li>
                 <li>
-                  <Link to="/intelligence#intelligent-workflows" onClick={(e) => handleIntelligenceClick(e, 'intelligent-workflows')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/intelligence#intelligent-workflows" onClick={(e) => handleSectionClick(e, '/intelligence', 'intelligent-workflows')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Intelligent Workflows
                   </Link>
                 </li>
                 <li>
-                  <Link to="/intelligence#human-in-the-loop" onClick={(e) => handleIntelligenceClick(e, 'human-in-the-loop')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/intelligence#human-in-the-loop" onClick={(e) => handleSectionClick(e, '/intelligence', 'human-in-the-loop')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Human-in-the-Loop
                   </Link>
                 </li>
@@ -308,27 +207,27 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/data-integration#clinical" onClick={(e) => handleDataIntegrationClick(e, 'clinical')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/data-integration#clinical" onClick={(e) => handleSectionClick(e, '/data-integration', 'clinical')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Clinical Integration
                   </Link>
                 </li>
                 <li>
-                  <Link to="/data-integration#claims" onClick={(e) => handleDataIntegrationClick(e, 'claims')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/data-integration#claims" onClick={(e) => handleSectionClick(e, '/data-integration', 'claims')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Claims Integration
                   </Link>
                 </li>
                 <li>
-                  <Link to="/data-integration#hie-adt" onClick={(e) => handleDataIntegrationClick(e, 'hie-adt')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/data-integration#hie-adt" onClick={(e) => handleSectionClick(e, '/data-integration', 'hie-adt')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     HIE &amp; ADT Feeds
                   </Link>
                 </li>
                 <li>
-                  <Link to="/data-integration#labs-pharmacy" onClick={(e) => handleDataIntegrationClick(e, 'labs-pharmacy')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/data-integration#labs-pharmacy" onClick={(e) => handleSectionClick(e, '/data-integration', 'labs-pharmacy')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Labs &amp; Pharmacy
                   </Link>
                 </li>
                 <li>
-                  <Link to="/data-integration#data-foundation" onClick={(e) => handleDataIntegrationClick(e, 'data-foundation')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/data-integration#data-foundation" onClick={(e) => handleSectionClick(e, '/data-integration', 'data-foundation')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Data Foundation
                   </Link>
                 </li>
@@ -348,17 +247,17 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/resources#insights" onClick={(e) => handleResourcesClick(e, 'insights')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/resources#insights" onClick={(e) => handleSectionClick(e, '/resources', 'insights')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Insights
                   </Link>
                 </li>
                 <li>
-                  <Link to="/resources#guides" onClick={(e) => handleResourcesClick(e, 'guides')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/resources#guides" onClick={(e) => handleSectionClick(e, '/resources', 'guides')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Implementation Guides
                   </Link>
                 </li>
                 <li>
-                  <Link to="/resources#expertise" onClick={(e) => handleResourcesClick(e, 'expertise')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/resources#expertise" onClick={(e) => handleSectionClick(e, '/resources', 'expertise')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Guardian Expertise
                   </Link>
                 </li>
@@ -373,27 +272,27 @@ export default function Footer() {
               </h3>
               <ul className="space-y-2 text-xs sm:text-[13px]">
                 <li>
-                  <Link to="/company#about" onClick={(e) => handleCompanyClick(e, 'about')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/company#about" onClick={(e) => handleSectionClick(e, '/company', 'about')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     About Guardian
                   </Link>
                 </li>
                 <li>
-                  <Link to="/company#leadership" onClick={(e) => handleCompanyClick(e, 'leadership')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/company#leadership" onClick={(e) => handleSectionClick(e, '/company', 'leadership')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Leadership
                   </Link>
                 </li>
                 <li>
-                  <Link to="/company#security" onClick={(e) => handleCompanyClick(e, 'security')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/company#security" onClick={(e) => handleSectionClick(e, '/company', 'security')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Security &amp; Trust
                   </Link>
                 </li>
                 <li>
-                  <Link to="/company#careers" onClick={(e) => handleCompanyClick(e, 'careers')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/company#careers" onClick={(e) => handleSectionClick(e, '/company', 'careers')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Careers
                   </Link>
                 </li>
                 <li>
-                  <Link to="/company#contact" onClick={(e) => handleCompanyClick(e, 'contact')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/company#contact" onClick={(e) => handleSectionClick(e, '/company', 'contact')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Contact Us
                   </Link>
                 </li>
@@ -410,7 +309,7 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <Link
                 to="/company#security"
-                onClick={(e) => handleCompanyClick(e, 'security')}
+                onClick={(e) => handleSectionClick(e, '/company', 'security')}
                 className="hover:text-guardian-purple transition-colors"
               >
                 Security &amp; Privacy
@@ -418,7 +317,7 @@ export default function Footer() {
               <span className="text-[#d6cde2]">|</span>
               <Link
                 to="/company#careers"
-                onClick={(e) => handleCompanyClick(e, 'careers')}
+                onClick={(e) => handleSectionClick(e, '/company', 'careers')}
                 className="hover:text-guardian-purple transition-colors"
               >
                 Careers
@@ -505,6 +404,7 @@ export default function Footer() {
             </div>
             <span className="text-purple-400/40">•</span>
             <button
+              type="button"
               onClick={scrollToTop}
               className="inline-flex items-center gap-1 text-guardian-coral hover:text-white transition-colors focus:outline-none font-medium cursor-pointer"
               aria-label="Back to top"
@@ -531,22 +431,22 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/platform#population-health" onClick={(e) => handlePlatformClick(e, 'population-health')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/platform#population-health" onClick={(e) => handleSectionClick(e, '/platform', 'population-health')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Population Health
                 </Link>
               </li>
               <li>
-                <Link to="/platform#patient-360" onClick={(e) => handlePlatformClick(e, 'patient-360')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/platform#patient-360" onClick={(e) => handleSectionClick(e, '/platform', 'patient-360')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Patient 360 / PMC
                 </Link>
               </li>
               <li>
-                <Link to="/platform#risk-adjustment" onClick={(e) => handlePlatformClick(e, 'risk-adjustment')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/platform#risk-adjustment" onClick={(e) => handleSectionClick(e, '/platform', 'risk-adjustment')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Risk Adjustment / MRA
                 </Link>
               </li>
               <li>
-                <Link to="/platform#analytics" onClick={(e) => handlePlatformClick(e, 'analytics')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/platform#analytics" onClick={(e) => handleSectionClick(e, '/platform', 'analytics')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Analytics
                 </Link>
               </li>
@@ -572,22 +472,22 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/solutions#aco-vbc" onClick={(e) => handleSolutionsClick(e, 'aco-vbc')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/solutions#aco-vbc" onClick={(e) => handleSectionClick(e, '/solutions', 'aco-vbc')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   ACO &amp; Value-Based Care
                 </Link>
               </li>
               <li>
-                <Link to="/solutions#health-plans" onClick={(e) => handleSolutionsClick(e, 'health-plans')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/solutions#health-plans" onClick={(e) => handleSectionClick(e, '/solutions', 'health-plans')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Health Plans &amp; Payers
                 </Link>
               </li>
               <li>
-                <Link to="/solutions#cin-providers" onClick={(e) => handleSolutionsClick(e, 'cin-providers')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/solutions#cin-providers" onClick={(e) => handleSectionClick(e, '/solutions', 'cin-providers')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   CIN &amp; Provider Orgs
                 </Link>
               </li>
               <li>
-                <Link to="/solutions#care-teams" onClick={(e) => handleSolutionsClick(e, 'care-teams')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/solutions#care-teams" onClick={(e) => handleSectionClick(e, '/solutions', 'care-teams')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Care Management Teams
                 </Link>
               </li>
@@ -607,27 +507,27 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/intelligence#knowledge-graph" onClick={(e) => handleIntelligenceClick(e, 'knowledge-graph')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/intelligence#knowledge-graph" onClick={(e) => handleSectionClick(e, '/intelligence', 'knowledge-graph')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Clinical Knowledge Graph
                 </Link>
               </li>
               <li>
-                <Link to="/intelligence#ai-nlp" onClick={(e) => handleIntelligenceClick(e, 'ai-nlp')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/intelligence#ai-nlp" onClick={(e) => handleSectionClick(e, '/intelligence', 'ai-nlp')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   AI &amp; NLP Engine
                 </Link>
               </li>
               <li>
-                <Link to="/intelligence#predictive-intelligence" onClick={(e) => handleIntelligenceClick(e, 'predictive-intelligence')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/intelligence#predictive-intelligence" onClick={(e) => handleSectionClick(e, '/intelligence', 'predictive-intelligence')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Predictive Intelligence
                 </Link>
               </li>
               <li>
-                <Link to="/intelligence#intelligent-workflows" onClick={(e) => handleIntelligenceClick(e, 'intelligent-workflows')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/intelligence#intelligent-workflows" onClick={(e) => handleSectionClick(e, '/intelligence', 'intelligent-workflows')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Intelligent Workflows
                 </Link>
               </li>
               <li>
-                <Link to="/intelligence#human-in-the-loop" onClick={(e) => handleIntelligenceClick(e, 'human-in-the-loop')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/intelligence#human-in-the-loop" onClick={(e) => handleSectionClick(e, '/intelligence', 'human-in-the-loop')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Human-in-the-Loop
                 </Link>
               </li>
@@ -647,27 +547,27 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/data-integration#clinical" onClick={(e) => handleDataIntegrationClick(e, 'clinical')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/data-integration#clinical" onClick={(e) => handleSectionClick(e, '/data-integration', 'clinical')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Clinical Integration
                 </Link>
               </li>
               <li>
-                <Link to="/data-integration#claims" onClick={(e) => handleDataIntegrationClick(e, 'claims')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/data-integration#claims" onClick={(e) => handleSectionClick(e, '/data-integration', 'claims')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Claims Integration
                 </Link>
               </li>
               <li>
-                <Link to="/data-integration#hie-adt" onClick={(e) => handleDataIntegrationClick(e, 'hie-adt')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/data-integration#hie-adt" onClick={(e) => handleSectionClick(e, '/data-integration', 'hie-adt')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   HIE &amp; ADT Feeds
                 </Link>
               </li>
               <li>
-                <Link to="/data-integration#labs-pharmacy" onClick={(e) => handleDataIntegrationClick(e, 'labs-pharmacy')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/data-integration#labs-pharmacy" onClick={(e) => handleSectionClick(e, '/data-integration', 'labs-pharmacy')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Labs &amp; Pharmacy
                 </Link>
               </li>
               <li>
-                <Link to="/data-integration#data-foundation" onClick={(e) => handleDataIntegrationClick(e, 'data-foundation')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/data-integration#data-foundation" onClick={(e) => handleSectionClick(e, '/data-integration', 'data-foundation')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Data Foundation
                 </Link>
               </li>
@@ -687,17 +587,17 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/resources#insights" onClick={(e) => handleResourcesClick(e, 'insights')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/resources#insights" onClick={(e) => handleSectionClick(e, '/resources', 'insights')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Insights
                 </Link>
               </li>
               <li>
-                <Link to="/resources#guides" onClick={(e) => handleResourcesClick(e, 'guides')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/resources#guides" onClick={(e) => handleSectionClick(e, '/resources', 'guides')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Implementation Guides
                 </Link>
               </li>
               <li>
-                <Link to="/resources#expertise" onClick={(e) => handleResourcesClick(e, 'expertise')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/resources#expertise" onClick={(e) => handleSectionClick(e, '/resources', 'expertise')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Guardian Expertise
                 </Link>
               </li>
@@ -712,27 +612,27 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2 text-xs sm:text-[13px]">
               <li>
-                <Link to="/company#about" onClick={(e) => handleCompanyClick(e, 'about')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/company#about" onClick={(e) => handleSectionClick(e, '/company', 'about')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   About Guardian
                 </Link>
               </li>
               <li>
-                <Link to="/company#leadership" onClick={(e) => handleCompanyClick(e, 'leadership')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/company#leadership" onClick={(e) => handleSectionClick(e, '/company', 'leadership')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Leadership
                 </Link>
               </li>
               <li>
-                <Link to="/company#security" onClick={(e) => handleCompanyClick(e, 'security')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/company#security" onClick={(e) => handleSectionClick(e, '/company', 'security')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Security &amp; Trust
                 </Link>
               </li>
               <li>
-                <Link to="/company#careers" onClick={(e) => handleCompanyClick(e, 'careers')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/company#careers" onClick={(e) => handleSectionClick(e, '/company', 'careers')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Careers
                 </Link>
               </li>
               <li>
-                <Link to="/company#contact" onClick={(e) => handleCompanyClick(e, 'contact')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/company#contact" onClick={(e) => handleSectionClick(e, '/company', 'contact')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Contact Us
                 </Link>
               </li>
@@ -749,7 +649,7 @@ export default function Footer() {
           <div className="flex items-center gap-3">
             <Link
               to="/company#security"
-              onClick={(e) => handleCompanyClick(e, 'security')}
+              onClick={(e) => handleSectionClick(e, '/company', 'security')}
               className="hover:text-guardian-coral transition-colors"
             >
               Security &amp; Privacy
@@ -757,7 +657,7 @@ export default function Footer() {
             <span className="text-purple-400/40">|</span>
             <Link
               to="/company#careers"
-              onClick={(e) => handleCompanyClick(e, 'careers')}
+              onClick={(e) => handleSectionClick(e, '/company', 'careers')}
               className="hover:text-guardian-coral transition-colors"
             >
               Careers

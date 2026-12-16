@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown, Sparkles } from 'lucide-react';
 import { navigationConfig, isParentActive, isChildActive } from '../../config/navigation';
 import NavDropdown from './NavDropdown';
+import { scrollToSection } from '../../utils/scroll';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -114,6 +115,7 @@ export default function Header() {
           {/* Mobile Menu Toggle */}
           <div className="lg:hidden flex items-center">
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={`p-2 rounded-lg focus:outline-none transition-colors cursor-pointer ${
                 isScrolled
@@ -198,17 +200,7 @@ export default function Header() {
                                       const currentNorm = window.location.pathname.replace(/\/$/, '') || '/';
                                       const targetNorm = targetPath.replace(/\/$/, '') || '/';
                                       if (currentNorm === targetNorm && targetHash) {
-                                        setTimeout(() => {
-                                          const el = document.getElementById(targetHash);
-                                          if (el) {
-                                            const offset = 90;
-                                            const elementPosition = el.getBoundingClientRect().top + window.pageYOffset;
-                                            window.scrollTo({
-                                              top: Math.max(0, elementPosition - offset),
-                                              behavior: 'smooth'
-                                            });
-                                          }
-                                        }, 60);
+                                        setTimeout(() => scrollToSection(targetHash), 60);
                                       }
                                     }
                                   }}

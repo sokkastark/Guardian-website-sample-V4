@@ -245,6 +245,7 @@ export default function SecurityTrustCarousel() {
         <div className="flex flex-wrap items-center gap-2">
           {securitySlides.map((slide, idx) => (
             <button
+              type="button"
               key={slide.id}
               onClick={() => goToSlide(idx)}
               className={`relative overflow-hidden px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer flex items-center gap-1.5 ${
@@ -279,6 +280,7 @@ export default function SecurityTrustCarousel() {
             0{currentIndex + 1} / 0{securitySlides.length}
           </span>
           <button
+            type="button"
             onClick={() => setIsPaused((prev) => !prev)}
             className="w-9 h-9 rounded-full bg-white border border-guardian-border hover:border-guardian-purple text-guardian-dark hover:text-guardian-purple flex items-center justify-center transition-all shadow-xs hover:shadow-md cursor-pointer active:scale-95"
             aria-label={isPaused ? "Resume auto rotation" : "Pause auto rotation"}
@@ -287,6 +289,7 @@ export default function SecurityTrustCarousel() {
             {isPaused ? <Play className="w-3.5 h-3.5 fill-current ml-0.5" /> : <Pause className="w-3.5 h-3.5" />}
           </button>
           <button
+            type="button"
             onClick={prevSlide}
             className="w-9 h-9 rounded-full bg-white border border-guardian-border hover:border-guardian-purple text-guardian-dark hover:text-guardian-purple flex items-center justify-center transition-all shadow-xs hover:shadow-md cursor-pointer active:scale-95"
             aria-label="Previous security topic"
@@ -294,6 +297,7 @@ export default function SecurityTrustCarousel() {
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button
+            type="button"
             onClick={nextSlide}
             className="w-9 h-9 rounded-full bg-white border border-guardian-border hover:border-guardian-purple text-guardian-dark hover:text-guardian-purple flex items-center justify-center transition-all shadow-xs hover:shadow-md cursor-pointer active:scale-95"
             aria-label="Next security topic"
@@ -392,6 +396,7 @@ export default function SecurityTrustCarousel() {
       <div className="flex items-center justify-center gap-2.5 mt-5">
         {securitySlides.map((slide, idx) => (
           <button
+            type="button"
             key={slide.id}
             onClick={() => goToSlide(idx)}
             aria-label={`Jump to slide ${idx + 1}`}

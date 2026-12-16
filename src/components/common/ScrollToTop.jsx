@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
+import { scrollToSection, scrollToTop } from '../../utils/scroll';
 
 export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -90,24 +91,8 @@ export default function ScrollToTop() {
   useEffect(() => {
     if (hash) {
       const targetId = hash.replace('#', '');
-      const scrollToElement = () => {
-        const element = document.getElementById(targetId);
-        if (element) {
-          const headerOffset = 90;
-          const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
-          const offsetPosition = Math.max(0, elementPosition - headerOffset);
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: 'smooth'
-          });
-          return true;
-        }
-        return false;
-      };
-
-      // Try immediately, or retry on next animation frame after component render
-      if (!scrollToElement()) {
-        const timer = setTimeout(scrollToElement, 100);
+      if (!scrollToSection(targetId)) {
+        const timer = setTimeout(() => scrollToSection(targetId), 100);
         return () => clearTimeout(timer);
       }
     } else {
@@ -133,17 +118,11 @@ export default function ScrollToTop() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
-
   return (
     <AnimatePresence>
       {showFloater && (
         <motion.button
+          type="button"
           initial={{ opacity: 0, y: 20, scale: 0.8 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.8 }}

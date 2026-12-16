@@ -361,6 +361,7 @@ export default function IntelligencePage() {
               <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-guardian-surface border border-guardian-border-tint gap-1 shadow-2xs shrink-0 whitespace-nowrap">
                 {intelStage1Tabs.map((tab, idx) => (
                   <button
+                    type="button"
                     key={tab.id}
                     onClick={() => setIntelStage1Tab(idx)}
                     className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
@@ -377,6 +378,7 @@ export default function IntelligencePage() {
               {/* Prev / Next Chevrons */}
               <div className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
                 <button
+                  type="button"
                   onClick={() => setIntelStage1Tab((prev) => (prev > 0 ? prev - 1 : intelStage1Tabs.length - 1))}
                   aria-label="Previous capability"
                   className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
@@ -387,6 +389,7 @@ export default function IntelligencePage() {
                   {intelStage1Tab + 1}/{intelStage1Tabs.length}
                 </span>
                 <button
+                  type="button"
                   onClick={() => setIntelStage1Tab((prev) => (prev < intelStage1Tabs.length - 1 ? prev + 1 : 0))}
                   aria-label="Next capability"
                   className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
@@ -721,6 +724,7 @@ export default function IntelligencePage() {
               <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-white border border-guardian-border-tint gap-1 shadow-2xs shrink-0 whitespace-nowrap">
                 {intelStage2Tabs.map((tab, idx) => (
                   <button
+                    type="button"
                     key={tab.id}
                     onClick={() => setIntelStage2Tab(idx)}
                     className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
@@ -737,6 +741,7 @@ export default function IntelligencePage() {
               {/* Prev / Next Chevrons */}
               <div className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
                 <button
+                  type="button"
                   onClick={() => setIntelStage2Tab((prev) => (prev > 0 ? prev - 1 : intelStage2Tabs.length - 1))}
                   aria-label="Previous capability"
                   className="w-8 h-8 rounded-xl bg-white border border-guardian-border-tint hover:border-guardian-amber text-guardian-plum hover:text-guardian-amber flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
@@ -747,6 +752,7 @@ export default function IntelligencePage() {
                   {intelStage2Tab + 1}/{intelStage2Tabs.length}
                 </span>
                 <button
+                  type="button"
                   onClick={() => setIntelStage2Tab((prev) => (prev < intelStage2Tabs.length - 1 ? prev + 1 : 0))}
                   aria-label="Next capability"
                   className="w-8 h-8 rounded-xl bg-white border border-guardian-border-tint hover:border-guardian-amber text-guardian-plum hover:text-guardian-amber flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
@@ -990,6 +996,7 @@ export default function IntelligencePage() {
               {/* Prev / Next Chevrons & Counter */}
               <div className="inline-flex items-center gap-1.5">
                 <button
+                  type="button"
                   onClick={() => setActiveProofIdx((prev) => (prev > 0 ? prev - 1 : uiShowcase.length - 1))}
                   aria-label="Previous interface"
                   className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer"
@@ -1000,6 +1007,7 @@ export default function IntelligencePage() {
                   {activeProofIdx + 1}/{uiShowcase.length}
                 </span>
                 <button
+                  type="button"
                   onClick={() => setActiveProofIdx((prev) => (prev < uiShowcase.length - 1 ? prev + 1 : 0))}
                   aria-label="Next interface"
                   className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer"
@@ -1015,6 +1023,7 @@ export default function IntelligencePage() {
             <div className="inline-flex items-center p-1.5 rounded-2xl bg-guardian-surface border border-guardian-border-tint gap-1.5 shadow-2xs min-w-full sm:min-w-0">
               {uiShowcase.map((item, idx) => (
                 <button
+                  type="button"
                   key={item.id}
                   onClick={() => setActiveProofIdx(idx)}
                   className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer whitespace-nowrap flex items-center gap-2 ${

@@ -466,6 +466,7 @@ export default function PlatformPage() {
               <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-guardian-surface border border-guardian-border-tint gap-1 shadow-2xs shrink-0 whitespace-nowrap">
                 {stage1Tabs.map((tab, idx) => (
                   <button
+                    type="button"
                     key={tab.id}
                     onClick={() => setStage1Tab(idx)}
                     className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${stage1Tab === idx
@@ -481,6 +482,7 @@ export default function PlatformPage() {
               {/* Prev / Next Chevrons */}
               <div className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
                 <button
+                  type="button"
                   onClick={() => setStage1Tab((prev) => (prev > 0 ? prev - 1 : stage1Tabs.length - 1))}
                   aria-label="Previous capability"
                   className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
@@ -491,6 +493,7 @@ export default function PlatformPage() {
                   {stage1Tab + 1}/{stage1Tabs.length}
                 </span>
                 <button
+                  type="button"
                   onClick={() => setStage1Tab((prev) => (prev < stage1Tabs.length - 1 ? prev + 1 : 0))}
                   aria-label="Next capability"
                   className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
@@ -650,6 +653,7 @@ export default function PlatformPage() {
                       <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-1.5 text-[9.5px] font-mono text-center">
                         {pmcDomains.map((dom) => (
                           <button
+                            type="button"
                             key={dom.name}
                             onClick={() => setActivePmcDomain(dom.name)}
                             className={`p-1.5 rounded transition-all cursor-pointer ${activePmcDomain === dom.name
@@ -802,6 +806,7 @@ export default function PlatformPage() {
               <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-white border border-guardian-border-tint gap-1 shadow-2xs shrink-0 whitespace-nowrap">
                 {stage2Tabs.map((tab, idx) => (
                   <button
+                    type="button"
                     key={tab.id}
                     onClick={() => setStage2Tab(idx)}
                     className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${stage2Tab === idx
@@ -817,6 +822,7 @@ export default function PlatformPage() {
               {/* Prev / Next Chevrons */}
               <div className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
                 <button
+                  type="button"
                   onClick={() => setStage2Tab((prev) => (prev > 0 ? prev - 1 : stage2Tabs.length - 1))}
                   aria-label="Previous capability"
                   className="w-8 h-8 rounded-xl bg-white border border-guardian-border-tint hover:border-guardian-violet text-guardian-plum hover:text-guardian-violet flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
@@ -827,6 +833,7 @@ export default function PlatformPage() {
                   {stage2Tab + 1}/{stage2Tabs.length}
                 </span>
                 <button
+                  type="button"
                   onClick={() => setStage2Tab((prev) => (prev < stage2Tabs.length - 1 ? prev + 1 : 0))}
                   aria-label="Next capability"
                   className="w-8 h-8 rounded-xl bg-white border border-guardian-border-tint hover:border-guardian-violet text-guardian-plum hover:text-guardian-violet flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
@@ -1126,6 +1133,7 @@ export default function PlatformPage() {
               <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-guardian-surface border border-guardian-border-tint gap-1 shadow-2xs shrink-0 whitespace-nowrap">
                 {stage3Tabs.map((tab, idx) => (
                   <button
+                    type="button"
                     key={tab.id}
                     onClick={() => setStage3Tab(idx)}
                     className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${stage3Tab === idx
@@ -1141,6 +1149,7 @@ export default function PlatformPage() {
               {/* Prev / Next Chevrons */}
               <div className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
                 <button
+                  type="button"
                   onClick={() => setStage3Tab((prev) => (prev > 0 ? prev - 1 : stage3Tabs.length - 1))}
                   aria-label="Previous capability"
                   className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
@@ -1151,6 +1160,7 @@ export default function PlatformPage() {
                   {stage3Tab + 1}/{stage3Tabs.length}
                 </span>
                 <button
+                  type="button"
                   onClick={() => setStage3Tab((prev) => (prev < stage3Tabs.length - 1 ? prev + 1 : 0))}
                   aria-label="Next capability"
                   className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
@@ -1469,6 +1479,7 @@ export default function PlatformPage() {
               <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-white border border-guardian-border-tint gap-1 shadow-2xs shrink-0 whitespace-nowrap">
                 {stage4Tabs.map((tab, idx) => (
                   <button
+                    type="button"
                     key={tab.id}
                     onClick={() => setStage4Tab(idx)}
                     className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${stage4Tab === idx
@@ -1484,6 +1495,7 @@ export default function PlatformPage() {
               {/* Prev / Next Chevrons */}
               <div className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
                 <button
+                  type="button"
                   onClick={() => setStage4Tab((prev) => (prev > 0 ? prev - 1 : stage4Tabs.length - 1))}
                   aria-label="Previous capability"
                   className="w-8 h-8 rounded-xl bg-white border border-guardian-border-tint hover:border-guardian-amber text-guardian-plum hover:text-guardian-amber flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
@@ -1494,6 +1506,7 @@ export default function PlatformPage() {
                   {stage4Tab + 1}/{stage4Tabs.length}
                 </span>
                 <button
+                  type="button"
                   onClick={() => setStage4Tab((prev) => (prev < stage4Tabs.length - 1 ? prev + 1 : 0))}
                   aria-label="Next capability"
                   className="w-8 h-8 rounded-xl bg-white border border-guardian-border-tint hover:border-guardian-amber text-guardian-plum hover:text-guardian-amber flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"

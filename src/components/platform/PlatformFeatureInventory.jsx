@@ -74,6 +74,7 @@ export default function PlatformFeatureInventory() {
             />
             {isSearching && (
               <button 
+                type="button"
                 onClick={() => setSearchQuery('')}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-guardian-muted hover:text-guardian-dark px-1.5 py-0.5 rounded bg-guardian-purple-soft"
                 aria-label="Clear search query"
@@ -137,6 +138,7 @@ export default function PlatformFeatureInventory() {
                 const isActive = category.id === activeCategoryId;
                 return (
                   <button
+                    type="button"
                     key={category.id}
                     role="tab"
                     id={`tab-${category.id}`}
