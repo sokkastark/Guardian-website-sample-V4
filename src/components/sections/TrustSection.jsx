@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ShieldCheck, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export default function TrustSection() {
   const certifications = [
@@ -26,7 +26,7 @@ export default function TrustSection() {
     {
       name: 'HITRUST & SOC 2 Security Alignment',
       badge: 'Cybersecurity Maturity',
-      isHitrust: true,
+      image: '/images/HITRUST.webp',
       desc: 'Rigorous architectural alignment with HITRUST CSF and SOC 2 security controls protecting PHI.',
     },
   ];
@@ -98,21 +98,11 @@ export default function TrustSection() {
                 <div>
                   {/* Logo Container */}
                   <div className="h-16 flex items-center justify-start mb-4">
-                    {cert.image ? (
-                      <img
-                        src={cert.image}
-                        alt={cert.name}
-                        className="h-11 w-auto object-contain max-w-[130px] group-hover:scale-105 transition-transform"
-                      />
-                    ) : cert.isHitrust ? (
-                      <div className="flex items-center gap-1.5 font-serif font-black text-xl text-[#b91c1c] tracking-wider">
-                        <span className="text-2xl font-black text-[#dc2626]">HITRUST</span>
-                      </div>
-                    ) : (
-                      <div className="p-3 rounded-2xl bg-guardian-purple-soft text-guardian-purple">
-                        <ShieldCheck className="w-6 h-6" />
-                      </div>
-                    )}
+                    <img
+                      src={cert.image}
+                      alt={cert.name}
+                      className="h-11 w-auto object-contain max-w-[130px] group-hover:scale-105 transition-transform"
+                    />
                   </div>
 
                   {/* Name */}

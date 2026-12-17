@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown, Sparkles } from 'lucide-react';
 import { navigationConfig, isParentActive, isChildActive } from '../../config/navigation';
 import NavDropdown from './NavDropdown';
-import { scrollToSection } from '../../utils/scroll';
+import { handleInPageLinkClick } from '../../utils/scroll';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -150,7 +150,10 @@ export default function Header() {
                       {/* Tapping label navigates to page */}
                       <Link
                         to={item.path}
-                        onClick={closeMobileMenu}
+                        onClick={(e) => {
+                          closeMobileMenu();
+                          handleInPageLinkClick(e, location.pathname, location.hash, item.path, { delay: 60 });
+                        }}
                         className={`flex-1 py-2 text-base font-medium rounded-lg px-2 transition-colors ${
                           parentActive
                             ? 'text-guardian-purple font-semibold bg-guardian-purple-soft'
@@ -193,16 +196,9 @@ export default function Header() {
                               <React.Fragment key={child.path + child.label}>
                                 <Link
                                   to={child.path}
-                                  onClick={() => {
+                                  onClick={(e) => {
                                     closeMobileMenu();
-                                    if (child.path.includes('#')) {
-                                      const [targetPath, targetHash] = child.path.split('#');
-                                      const currentNorm = window.location.pathname.replace(/\/$/, '') || '/';
-                                      const targetNorm = targetPath.replace(/\/$/, '') || '/';
-                                      if (currentNorm === targetNorm && targetHash) {
-                                        setTimeout(() => scrollToSection(targetHash), 60);
-                                      }
-                                    }
+                                    handleInPageLinkClick(e, location.pathname, location.hash, child.path, { delay: 60 });
                                   }}
                                   className={`py-1.5 px-3 rounded-lg text-sm transition-colors ${
                                     childActive
@@ -221,7 +217,10 @@ export default function Header() {
                                         <Link
                                           key={sub.path + sub.label}
                                           to={sub.path}
-                                          onClick={closeMobileMenu}
+                                          onClick={(e) => {
+                                            closeMobileMenu();
+                                            handleInPageLinkClick(e, location.pathname, location.hash, sub.path, { delay: 60 });
+                                          }}
                                           className={`py-1 px-3 rounded-lg text-xs transition-colors flex items-center gap-1.5 ${
                                             subActive
                                               ? 'bg-guardian-purple-soft text-guardian-purple font-semibold'

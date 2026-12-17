@@ -1,11 +1,14 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUp, Mail, MapPin } from 'lucide-react';
-import { scrollToSection, scrollToTop } from '../../utils/scroll';
+import { handleInPageLinkClick, scrollToSection, scrollToTop } from '../../utils/scroll';
 
 export default function Footer() {
   const location = useLocation();
   const isHomePage = location.pathname === '/';
+  const handleLinkClick = (e, targetPath) => {
+    handleInPageLinkClick(e, location.pathname, location.hash, targetPath, { updateHistory: true });
+  };
   const handleSectionClick = (e, basePath, sectionId) => {
     const normalized = location.pathname.replace(/\/$/, '') || '/';
     if (normalized === basePath) {
@@ -86,7 +89,7 @@ export default function Footer() {
               </h3>
               <ul className="space-y-2 text-xs sm:text-[13px]">
                 <li>
-                  <Link to="/platform" className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/platform" onClick={(e) => handleLinkClick(e, '/platform')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Platform Overview
                   </Link>
                 </li>
@@ -111,7 +114,7 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li className="pt-1">
-                  <Link to="/platform" className="text-guardian-purple hover:text-guardian-purple-light transition-colors font-semibold text-xs inline-flex items-center gap-1">
+                  <Link to="/platform" onClick={(e) => handleLinkClick(e, '/platform')} className="text-guardian-purple hover:text-guardian-purple-light transition-colors font-semibold text-xs inline-flex items-center gap-1">
                     <span>Explore all 11 modules</span>
                     <span className="text-[11px]">→</span>
                   </Link>
@@ -127,7 +130,7 @@ export default function Footer() {
               </h3>
               <ul className="space-y-2 text-xs sm:text-[13px]">
                 <li>
-                  <Link to="/solutions" className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/solutions" onClick={(e) => handleLinkClick(e, '/solutions')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Solutions Overview
                   </Link>
                 </li>
@@ -162,7 +165,7 @@ export default function Footer() {
               </h3>
               <ul className="space-y-2 text-xs sm:text-[13px]">
                 <li>
-                  <Link to="/intelligence" className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/intelligence" onClick={(e) => handleLinkClick(e, '/intelligence')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Intelligence Overview
                   </Link>
                 </li>
@@ -202,7 +205,7 @@ export default function Footer() {
               </h3>
               <ul className="space-y-2 text-xs sm:text-[13px]">
                 <li>
-                  <Link to="/data-integration" className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/data-integration" onClick={(e) => handleLinkClick(e, '/data-integration')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Integration Overview
                   </Link>
                 </li>
@@ -242,7 +245,7 @@ export default function Footer() {
               </h3>
               <ul className="space-y-2 text-xs sm:text-[13px]">
                 <li>
-                  <Link to="/resources" className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
+                  <Link to="/resources" onClick={(e) => handleLinkClick(e, '/resources')} className="text-guardian-dark hover:text-guardian-purple transition-colors font-medium block py-0.5">
                     Resources Overview
                   </Link>
                 </li>
@@ -426,7 +429,7 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2 text-xs sm:text-[13px]">
               <li>
-                <Link to="/platform" className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/platform" onClick={(e) => handleLinkClick(e, '/platform')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Platform Overview
                 </Link>
               </li>
@@ -451,7 +454,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li className="pt-1">
-                <Link to="/platform" className="text-guardian-coral hover:text-white transition-colors font-semibold text-xs inline-flex items-center gap-1">
+                <Link to="/platform" onClick={(e) => handleLinkClick(e, '/platform')} className="text-guardian-coral hover:text-white transition-colors font-semibold text-xs inline-flex items-center gap-1">
                   <span>Explore all 11 modules</span>
                   <span className="text-[11px]">→</span>
                 </Link>
@@ -467,7 +470,7 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2 text-xs sm:text-[13px]">
               <li>
-                <Link to="/solutions" className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/solutions" onClick={(e) => handleLinkClick(e, '/solutions')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Solutions Overview
                 </Link>
               </li>
@@ -502,7 +505,7 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2 text-xs sm:text-[13px]">
               <li>
-                <Link to="/intelligence" className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/intelligence" onClick={(e) => handleLinkClick(e, '/intelligence')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Intelligence Overview
                 </Link>
               </li>
@@ -542,7 +545,7 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2 text-xs sm:text-[13px]">
               <li>
-                <Link to="/data-integration" className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/data-integration" onClick={(e) => handleLinkClick(e, '/data-integration')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Integration Overview
                 </Link>
               </li>
@@ -582,7 +585,7 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2 text-xs sm:text-[13px]">
               <li>
-                <Link to="/resources" className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
+                <Link to="/resources" onClick={(e) => handleLinkClick(e, '/resources')} className="text-purple-100/90 hover:text-white transition-colors font-medium block py-0.5">
                   Resources Overview
                 </Link>
               </li>

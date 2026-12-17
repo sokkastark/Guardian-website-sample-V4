@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { isParentActive, isChildActive } from '../../config/navigation';
-import { scrollToSection } from '../../utils/scroll';
+import { handleInPageLinkClick } from '../../utils/scroll';
 
 export default function NavDropdown({ item, isScrolled, currentPath }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -46,6 +46,10 @@ export default function NavDropdown({ item, isScrolled, currentPath }) {
       {/* Top-Level Link */}
       <Link
         to={item.path}
+        onClick={(e) => {
+          setIsOpen(false);
+          handleInPageLinkClick(e, window.location.pathname, window.location.hash, item.path, { delay: 50 });
+        }}
         aria-haspopup={item.children ? 'true' : 'false'}
         aria-expanded={isOpen}
         className={`group inline-flex items-center gap-1 px-3 py-1.5 text-xs xl:text-sm font-medium rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-guardian-purple ${
@@ -91,16 +95,9 @@ export default function NavDropdown({ item, isScrolled, currentPath }) {
                   <React.Fragment key={child.path + child.label}>
                     <Link
                       to={child.path}
-                      onClick={() => {
+                      onClick={(e) => {
                         setIsOpen(false);
-                        if (child.path.includes('#')) {
-                          const [targetPath, targetHash] = child.path.split('#');
-                          const currentNorm = window.location.pathname.replace(/\/$/, '') || '/';
-                          const targetNorm = targetPath.split('?')[0].replace(/\/$/, '') || '/';
-                          if (currentNorm === targetNorm && targetHash) {
-                            setTimeout(() => scrollToSection(targetHash), 50);
-                          }
-                        }
+                        handleInPageLinkClick(e, window.location.pathname, window.location.hash, child.path, { delay: 50 });
                       }}
                       className={`flex items-center justify-between px-3 py-1.5 rounded-xl text-xs xl:text-sm font-medium transition-all ${
                         childActive

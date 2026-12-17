@@ -29,6 +29,7 @@ export default function AudienceSwitcher() {
         { title: 'Annual Wellness Visit', due: 'Due Dec 03', icon: Calendar, color: '#10b981' },
       ],
       ctaText: 'View Care Plan',
+      ctaHref: '/platform/care-management',
     },
     payers: {
       tag: 'PAYERS',
@@ -44,6 +45,7 @@ export default function AudienceSwitcher() {
         { title: 'RAF Recapture Audit', due: '99.2% Accurate', icon: Activity, color: '#10b981' },
       ],
       ctaText: 'View Network Dashboard',
+      ctaHref: '/platform/analytics',
     },
   };
 
@@ -218,11 +220,14 @@ export default function AudienceSwitcher() {
                 })}
               </div>
 
-              {/* Action Button */}
-              <button type="button" className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-guardian-purple to-[#8b5cf6] hover:from-[#8b5cf6] hover:to-[#a855f7] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-all active:scale-95">
+              {/* Action Link */}
+              <Link
+                to={current.ctaHref}
+                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-guardian-purple to-[#8b5cf6] hover:from-[#8b5cf6] hover:to-[#a855f7] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-all active:scale-95"
+              >
                 <span>{current.ctaText}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              </Link>
             </div>
 
             {/* Closing Handwritten Annotation */}

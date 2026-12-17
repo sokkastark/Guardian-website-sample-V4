@@ -19,6 +19,7 @@ import {
 export default function PlatformSection() {
   const [activeCapability, setActiveCapability] = useState('master-chart');
   const [activeTab, setActiveTab] = useState('Overview');
+  const [ehrQueried, setEhrQueried] = useState(false);
 
   const capabilities = [
     { id: 'integration', label: 'Data Integration', icon: Database, tab: 'Timeline' },
@@ -453,8 +454,16 @@ export default function PlatformSection() {
                                 <span className="font-bold text-guardian-dark block text-xs">HCC 19: Diabetes w/ Chronic Complications</span>
                                 <span className="text-[10px] text-guardian-muted">Lab A1C 8.7 &amp; Neuropathy prescription evidence</span>
                               </div>
-                              <button type="button" className="px-2.5 py-1 rounded-lg text-[10px] font-bold text-white bg-guardian-purple hover:bg-guardian-purple-light transition-colors">
-                                Query EHR
+                              <button
+                                type="button"
+                                onClick={() => setEhrQueried((prev) => !prev)}
+                                className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-colors cursor-pointer ${
+                                  ehrQueried
+                                    ? 'text-emerald-700 bg-emerald-50 border border-emerald-200'
+                                    : 'text-white bg-guardian-purple hover:bg-guardian-purple-light'
+                                }`}
+                              >
+                                {ehrQueried ? 'EHR Queried ✓' : 'Query EHR'}
                               </button>
                             </div>
 

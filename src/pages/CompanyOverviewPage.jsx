@@ -21,6 +21,17 @@ import InfographicMilestoneTimeline from '../components/common/InfographicMilest
 import EditorialLeadershipDirectory from '../components/sections/EditorialLeadershipDirectory';
 import SecurityTrustCarousel from '../components/sections/SecurityTrustCarousel';
 import { RibbonStepGrid } from '../components/common/RibbonStepCard';
+import SelectField from '../components/common/SelectField';
+
+const INTEREST_OPTIONS = [
+  'Solutions / Demo',
+  'Platform',
+  'Healthcare Services',
+  'Provider Solutions',
+  'Health Plan Solutions',
+  'Careers',
+  'Partnership / Business Inquiry'
+];
 
 function CountUpNumber({ target, prefix = '', suffix = '', duration = 3500 }) {
   const [count, setCount] = useState(0);
@@ -612,21 +623,14 @@ export default function CompanyOverviewPage() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="contact-interest" className="block text-xs font-semibold text-guardian-dark mb-1.5">Area of Interest</label>
-                      <select
+                      <label id="contact-interest-label" htmlFor="contact-interest" className="block text-xs font-semibold text-guardian-dark mb-1.5">Area of Interest</label>
+                      <SelectField
                         id="contact-interest"
+                        labelId="contact-interest-label"
                         value={formData.interest}
-                        onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-guardian-border bg-guardian-bg-soft text-sm focus:outline-none focus:ring-2 focus:ring-guardian-purple"
-                      >
-                        <option>Solutions / Demo</option>
-                        <option>Platform</option>
-                        <option>Healthcare Services</option>
-                        <option>Provider Solutions</option>
-                        <option>Health Plan Solutions</option>
-                        <option>Careers</option>
-                        <option>Partnership / Business Inquiry</option>
-                      </select>
+                        onChange={(interest) => setFormData({ ...formData, interest })}
+                        options={INTEREST_OPTIONS}
+                      />
                     </div>
                   </div>
 
