@@ -358,10 +358,10 @@ export default function IntelligencePage() {
                   </p>
                   
                   <div className="p-4 rounded-xl bg-guardian-surface border border-guardian-border-soft mb-6">
-                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
                       <Database className="w-4 h-4 text-guardian-purple" />
                       <span>Semantic Normalization Standards</span>
-                    </h4>
+                    </h3>
                     <p className="text-xs text-guardian-plum leading-relaxed">
                       Maps local hospital and clinical terms directly to national standards including ICD-10-CM, CPT/HCPCS, LOINC, and RxNorm to enable longitudinal cohort evaluation.
                     </p>
@@ -448,10 +448,10 @@ export default function IntelligencePage() {
                   </p>
                   
                   <div className="p-4 rounded-xl bg-white border border-guardian-border-soft mb-6 shadow-2xs">
-                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
                       <FileSearch className="w-4 h-4 text-guardian-indigo" />
                       <span>Dual CMS-HCC &amp; HEDIS Suspecting</span>
-                    </h4>
+                    </h3>
                     <p className="text-xs text-guardian-plum leading-relaxed">
                       Evaluates historical claims and clinical notes concurrently across CMS-HCC V24 and V28 models, surfacing potential uncaptured conditions and screening gaps for human review.
                     </p>
@@ -538,10 +538,10 @@ export default function IntelligencePage() {
                   </p>
                   
                   <div className="p-4 rounded-xl bg-guardian-surface border border-guardian-border-soft mb-6">
-                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
                       <AlertTriangle className="w-4 h-4 text-guardian-violet" />
                       <span>Verified Risk Indicators</span>
-                    </h4>
+                    </h3>
                     <p className="text-xs text-guardian-plum leading-relaxed">
                       Focuses on validated predictive indicators including 30-day post-discharge readmission probability, emergency department high-utilization patterns, and longitudinal RAF trajectory modeling.
                     </p>
@@ -646,10 +646,10 @@ export default function IntelligencePage() {
                   </p>
                   
                   <div className="p-4 rounded-xl bg-white border border-guardian-border-soft mb-6 shadow-2xs">
-                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
                       <Zap className="w-4 h-4 text-guardian-amber" />
                       <span>Evidence-Based Protocol Triggers</span>
-                    </h4>
+                    </h3>
                     <p className="text-xs text-guardian-plum leading-relaxed">
                       Automated routing evaluates rules for Chronic Care Management (CCM), Transitional Care Management (TCM), and Remote Patient Monitoring (RPM) to trigger compliant care plans.
                     </p>
@@ -736,10 +736,10 @@ export default function IntelligencePage() {
                   </p>
                   
                   <div className="p-4 rounded-xl bg-guardian-surface border border-guardian-border-soft mb-6">
-                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
                       <ShieldCheck className="w-4 h-4 text-guardian-amber" />
                       <span>Clinician Decision Authority</span>
-                    </h4>
+                    </h3>
                     <p className="text-xs text-guardian-plum leading-relaxed">
                       Physicians, care managers, and certified risk coders review cited evidence side-by-side with one-click Accept, Modify, or Reject actions. No clinical chart is modified autonomously.
                     </p>

@@ -353,10 +353,10 @@ export default function SolutionsPage() {
                   </p>
                   
                   <div className="p-4 rounded-xl bg-guardian-surface border border-guardian-border-soft mb-6">
-                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
                       <DollarSign className="w-4 h-4 text-guardian-purple" />
                       <span>Contract Financial Analytics</span>
-                    </h4>
+                    </h3>
                     <p className="text-xs text-guardian-plum leading-relaxed">
                       Monitors Per Member Per Month (PMPM) and Per Member Per Year (PMPY) expenditure trends against benchmark targets to track financial performance across risk-bearing arrangements.
                     </p>
@@ -443,10 +443,10 @@ export default function SolutionsPage() {
                   </p>
                   
                   <div className="p-4 rounded-xl bg-guardian-surface border border-guardian-border-soft mb-6 shadow-2xs">
-                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
                       <Award className="w-4 h-4 text-guardian-indigo" />
                       <span>Dual-Engine Suspecting & Quality</span>
-                    </h4>
+                    </h3>
                     <p className="text-xs text-guardian-plum leading-relaxed">
                       Evaluates historical encounter records and clinical narrative notes across CMS-HCC V24 & V28 models, surfacing prospective recapture opportunities with verbatim source citations.
                     </p>
@@ -551,10 +551,10 @@ export default function SolutionsPage() {
                   </p>
                   
                   <div className="p-4 rounded-xl bg-white border border-guardian-border-soft mb-6 shadow-2xs">
-                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
                       <Share2 className="w-4 h-4 text-guardian-violet" />
                       <span>Closed-Loop Referral Coordination</span>
-                    </h4>
+                    </h3>
                     <p className="text-xs text-guardian-plum leading-relaxed">
                       Enables primary care providers to locate in-network specialists by specialty and zip code, dispatch Direct Secure Messaging (DSM) referrals, and automatically file consult notes back to the chart.
                     </p>
@@ -641,10 +641,10 @@ export default function SolutionsPage() {
                   </p>
                   
                   <div className="p-4 rounded-xl bg-white border border-guardian-border-soft mb-6 shadow-2xs">
-                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-guardian-dark mb-2 flex items-center gap-2">
                       <Workflow className="w-4 h-4 text-guardian-amber" />
                       <span>Program Protocol Automation</span>
-                    </h4>
+                    </h3>
                     <p className="text-xs text-guardian-plum leading-relaxed">
                       Automated enrollment qualification and intervention scheduling supporting Chronic Care Management (CCM), Transitional Care Management (TCM), and Remote Patient Monitoring (RPM).
                     </p>

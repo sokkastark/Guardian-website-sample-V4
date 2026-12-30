@@ -162,9 +162,9 @@ export default function ResourcesPage() {
                     <span className="text-[10px] font-mono font-bold text-guardian-purple uppercase tracking-wider block mb-1">
                       Featured Operational Framework
                     </span>
-                    <h3 className="text-base font-extrabold mb-2 text-guardian-dark">
+                    <h2 className="text-base font-extrabold mb-2 text-guardian-dark">
                       CMS-HCC Risk Adjustment & V28 Transition Framework
-                    </h3>
+                    </h2>
                     <p className="text-xs text-guardian-plum leading-relaxed mb-3 font-normal">
                       Structured guidelines for risk coding and care teams navigating dual V24/V28 model transitions and ethical documentation.
                     </p>
@@ -539,9 +539,9 @@ export default function ResourcesPage() {
                         </span>
                         <span className="text-xs sm:text-[11px] font-mono text-guardian-plum-subtle">Application 01</span>
                       </div>
-                      <h4 className="text-xl font-extrabold text-guardian-dark mb-2 leading-snug">
+                      <h3 className="text-xl font-extrabold text-guardian-dark mb-2 leading-snug">
                         Multi-Source Clinical &amp; Claims Integration
-                      </h4>
+                      </h3>
                       <p className="text-xs sm:text-sm text-guardian-plum leading-relaxed mb-6 font-normal">
                         Connecting disparate EMR charts, 837/835 EDI claims, CMS CCLF files, and HL7 ADT streams into a unified longitudinal repository with deterministic Master Patient Indexing (MPI).
                       </p>
@@ -574,9 +574,9 @@ export default function ResourcesPage() {
                         </span>
                         <span className="text-xs sm:text-[11px] font-mono text-guardian-plum-subtle">Application 02</span>
                       </div>
-                      <h4 className="text-xl font-extrabold text-guardian-dark mb-2 leading-snug">
+                      <h3 className="text-xl font-extrabold text-guardian-dark mb-2 leading-snug">
                         Acute Event Detection &amp; 30-Day Transition-of-Care (TOC)
-                      </h4>
+                      </h3>
                       <p className="text-xs sm:text-sm text-guardian-plum leading-relaxed mb-6 font-normal">
                         Automated hospital discharge alerting triggering immediate 48-hour clinical outreach, medication reconciliation, and PCP follow-up to reduce avoidable readmissions.
                       </p>
@@ -621,9 +621,9 @@ export default function ResourcesPage() {
                         </span>
                         <span className="text-xs sm:text-[11px] font-mono text-guardian-plum-subtle">Briefing 01</span>
                       </div>
-                      <h4 className="text-xl font-extrabold text-guardian-dark mb-2 leading-snug">
+                      <h3 className="text-xl font-extrabold text-guardian-dark mb-2 leading-snug">
                         Patient Master Chart (PMC) Longitudinal Architecture
-                      </h4>
+                      </h3>
                       <p className="text-xs sm:text-sm text-guardian-plum leading-relaxed mb-5 font-normal">
                         Technical breakdown of Guardian's multi-tenant longitudinal data schema, FHIR R4 interoperability layer, and deterministic identity deduplication.
                       </p>
@@ -651,9 +651,9 @@ export default function ResourcesPage() {
                         </span>
                         <span className="text-xs sm:text-[11px] font-mono text-guardian-plum-subtle">Briefing 02</span>
                       </div>
-                      <h4 className="text-xl font-extrabold text-guardian-dark mb-2 leading-snug">
+                      <h3 className="text-xl font-extrabold text-guardian-dark mb-2 leading-snug">
                         Dual CMS-HCC Risk Suspecting &amp; Model Evolution
-                      </h4>
+                      </h3>
                       <p className="text-xs sm:text-sm text-guardian-plum leading-relaxed mb-5 font-normal">
                         Technical review of prospective and retrospective suspecting algorithms across dual CMS-HCC V24 and V28 risk models and audit trail logs.
                       </p>
@@ -693,9 +693,9 @@ export default function ResourcesPage() {
                       <span className="text-[10px] font-mono font-bold text-guardian-purple uppercase tracking-wider block mb-1">
                         Patient Longitudinal View
                       </span>
-                      <h4 className="text-lg font-extrabold text-guardian-dark mb-2 leading-tight">
+                      <h3 className="text-lg font-extrabold text-guardian-dark mb-2 leading-tight">
                         Patient 360 Master Chart
-                      </h4>
+                      </h3>
                       <p className="text-xs text-guardian-plum leading-relaxed mb-5 font-normal">
                         Explore how 13 clinical domains consolidate EHR charts, claims, lab trends, and active medications into a single longitudinal timeline.
                       </p>
@@ -717,9 +717,9 @@ export default function ResourcesPage() {
                       <span className="text-[10px] font-mono font-bold text-guardian-purple uppercase tracking-wider block mb-1">
                         Quality Performance
                       </span>
-                      <h4 className="text-lg font-extrabold text-guardian-dark mb-2 leading-tight">
+                      <h3 className="text-lg font-extrabold text-guardian-dark mb-2 leading-tight">
                         Quality Care Gaps Cockpit
-                      </h4>
+                      </h3>
                       <p className="text-xs text-guardian-plum leading-relaxed mb-5 font-normal">
                         Automated HEDIS and MIPS care gap surveillance with point-of-care alert integration and provider performance scorecards.
                       </p>
@@ -741,9 +741,9 @@ export default function ResourcesPage() {
                       <span className="text-[10px] font-mono font-bold text-guardian-purple uppercase tracking-wider block mb-1">
                         Care Coordination
                       </span>
-                      <h4 className="text-lg font-extrabold text-guardian-dark mb-2 leading-tight">
+                      <h3 className="text-lg font-extrabold text-guardian-dark mb-2 leading-tight">
                         Multidisciplinary Care Management
-                      </h4>
+                      </h3>
                       <p className="text-xs text-guardian-plum leading-relaxed mb-5 font-normal">
                         Standardized care plan generator utilizing 150+ validated clinical assessment scales, multidisciplinary task queues, and alert routing.
                       </p>
