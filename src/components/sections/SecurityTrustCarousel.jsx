@@ -403,28 +403,32 @@ export default function SecurityTrustCarousel() {
       </div>
 
       {/* Slide Progress Dot Indicators */}
-      <div className="flex items-center justify-center gap-2.5 mt-5">
+      <div className="flex items-center justify-center gap-1 mt-4">
         {securitySlides.map((slide, idx) => (
           <button
             type="button"
             key={slide.id}
             onClick={() => goToSlide(idx)}
             aria-label={`Jump to slide ${idx + 1}`}
-            className={`relative overflow-hidden transition-all duration-300 cursor-pointer rounded-full ${
-              idx === currentIndex
-                ? 'w-10 h-2 bg-guardian-purple'
-                : 'w-2 h-2 bg-[#d1cadb] hover:bg-guardian-gray'
-            }`}
+            className="min-w-8 min-h-8 flex items-center justify-center cursor-pointer rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-guardian-purple"
           >
-            {idx === currentIndex && !isPaused && !isHovered && (
-              <motion.div
+            <span
+              className={`relative overflow-hidden transition-all duration-300 rounded-full block ${
+                idx === currentIndex
+                  ? 'w-10 h-2 bg-guardian-purple'
+                  : 'w-2 h-2 bg-[#d1cadb] hover:bg-guardian-gray'
+              }`}
+            >
+              {idx === currentIndex && !isPaused && !isHovered && (
+                <motion.div
                 key={`dot-timer-${currentIndex}`}
                 initial={{ width: '0%' }}
                 animate={{ width: '100%' }}
                 transition={{ duration: 10, ease: 'linear' }}
                 className="absolute inset-0 bg-white/70"
               />
-            )}
+              )}
+            </span>
           </button>
         ))}
       </div>

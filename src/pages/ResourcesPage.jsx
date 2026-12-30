@@ -76,7 +76,7 @@ export default function ResourcesPage() {
     <div className="bg-white text-guardian-body min-h-screen">
       
       {/* SECTION 1: HERO (PANORAMIC CORPORATE HERO BANNER) */}
-      <section className="relative w-full pt-32 sm:pt-40 pb-20 sm:pb-28 bg-guardian-navy text-white overflow-hidden border-b border-guardian-dark">
+      <section className="relative w-full pt-24 sm:pt-32 lg:pt-40 pb-14 sm:pb-20 lg:pb-28 bg-guardian-navy text-white overflow-hidden border-b border-guardian-dark">
         
         {/* Full-Bleed Background Overlay */}
         <div className="absolute inset-0 pointer-events-none z-0">
@@ -761,21 +761,25 @@ export default function ResourcesPage() {
 
           {/* Carousel Pagination Dots & Footer Navigation */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 mt-8 border-t border-guardian-border-soft">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1">
               {categories.map((cat, idx) => (
                 <button
                   type="button"
                   key={`dot-${cat.id}`}
                   onClick={() => setActiveCategory(idx)}
                   aria-label={`Go to slide ${idx + 1}: ${cat.title}`}
-                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                    activeCategory === idx 
-                      ? 'w-8 bg-gradient-to-r from-guardian-purple via-guardian-indigo to-guardian-coral' 
-                      : 'w-2 bg-guardian-border-soft hover:bg-guardian-purple/40'
-                  }`}
-                />
+                  className="min-w-8 min-h-8 flex items-center justify-center cursor-pointer rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-guardian-purple"
+                >
+                  <span
+                    className={`h-2 rounded-full transition-all duration-300 block ${
+                      activeCategory === idx
+                        ? 'w-7 bg-gradient-to-r from-guardian-purple via-guardian-indigo to-guardian-coral'
+                        : 'w-2 bg-guardian-border-soft hover:bg-guardian-purple/40'
+                    }`}
+                  />
+                </button>
               ))}
-              <span className="text-xs font-mono text-guardian-plum-subtle ml-3">
+              <span className="text-xs font-mono text-guardian-plum-subtle ml-2">
                 Section 0{activeCategory + 1} of 0{categories.length} — <span className="text-guardian-dark font-semibold">{categories[activeCategory].title}</span>
               </span>
             </div>
@@ -784,7 +788,7 @@ export default function ResourcesPage() {
               <button
                 type="button"
                 onClick={handlePrev}
-                className="w-9 h-9 rounded-xl bg-white border border-guardian-border-soft text-guardian-dark hover:text-guardian-purple hover:border-guardian-purple/40 flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95"
+                className="w-11 h-11 sm:w-9 sm:h-9 rounded-xl bg-white border border-guardian-border-soft text-guardian-dark hover:text-guardian-purple hover:border-guardian-purple/40 flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95"
                 aria-label="Previous Section"
                 title="Previous Section"
               >
@@ -793,7 +797,7 @@ export default function ResourcesPage() {
               <button
                 type="button"
                 onClick={() => setIsPaused(!isPaused)}
-                className="w-9 h-9 rounded-xl bg-white border border-guardian-border-soft text-guardian-dark hover:text-guardian-purple hover:border-guardian-purple/40 flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95"
+                className="w-11 h-11 sm:w-9 sm:h-9 rounded-xl bg-white border border-guardian-border-soft text-guardian-dark hover:text-guardian-purple hover:border-guardian-purple/40 flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95"
                 aria-label={isPaused ? "Resume auto-rotation" : "Pause auto-rotation"}
                 title={isPaused ? "Resume auto-rotation" : "Pause auto-rotation"}
               >
@@ -802,7 +806,7 @@ export default function ResourcesPage() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="w-9 h-9 rounded-xl bg-white border border-guardian-border-soft text-guardian-dark hover:text-guardian-purple hover:border-guardian-purple/40 flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95"
+                className="w-11 h-11 sm:w-9 sm:h-9 rounded-xl bg-white border border-guardian-border-soft text-guardian-dark hover:text-guardian-purple hover:border-guardian-purple/40 flex items-center justify-center transition-all cursor-pointer shadow-2xs active:scale-95"
                 aria-label="Next Section"
                 title="Next Section"
               >

@@ -137,9 +137,14 @@ export default function PlatformFeatureInventory() {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {searchResults.map((item, idx) => (
-                  <div 
-                    key={idx}
-                    className="p-3.5 rounded-xl bg-guardian-surface border border-[#ede7f6] flex items-start gap-3 hover:border-guardian-purple/40 transition-colors"
+                  <button
+                    type="button"
+                    key={`${item.categoryId}-${idx}`}
+                    onClick={() => {
+                      setActiveCategoryId(item.categoryId);
+                      handleClearSearch();
+                    }}
+                    className="p-3.5 rounded-xl bg-guardian-surface border border-[#ede7f6] flex items-start gap-3 text-left hover:border-guardian-purple/40 hover:bg-white transition-colors cursor-pointer"
                   >
                     <CheckCircle2 className="w-4 h-4 text-guardian-coral shrink-0 mt-0.5" />
                     <div>
@@ -150,7 +155,7 @@ export default function PlatformFeatureInventory() {
                         Category: {item.categoryName} • {item.page}
                       </span>
                     </div>
-                  </div>
+                  </button>
                 ))}
               </div>
             )}
@@ -163,6 +168,20 @@ export default function PlatformFeatureInventory() {
               id={tabsListId}
               role="tablist"
               aria-label="Platform Feature Categories"
+              onKeyDown={(e) => {
+                const idx = productFeatureCategories.findIndex((c) => c.id === activeCategoryId);
+                let nextIdx = -1;
+                if (e.key === 'ArrowRight') nextIdx = (idx + 1) % productFeatureCategories.length;
+                else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + productFeatureCategories.length) % productFeatureCategories.length;
+                else if (e.key === 'Home') nextIdx = 0;
+                else if (e.key === 'End') nextIdx = productFeatureCategories.length - 1;
+                if (nextIdx >= 0) {
+                  e.preventDefault();
+                  const nextCat = productFeatureCategories[nextIdx];
+                  setActiveCategoryId(nextCat.id);
+                  document.getElementById(`tab-${nextCat.id}`)?.focus();
+                }
+              }}
               className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-thin focus:outline-none"
             >
               {productFeatureCategories.map((category) => {

@@ -120,10 +120,34 @@ export default function FallingDataPills() {
   ];
 
   return (
-    <div 
-      ref={containerRef} 
-      className="relative w-full h-20 sm:h-24 pointer-events-none select-none"
-    >
+    <div ref={containerRef} className="w-full select-none">
+      {/* Mobile clean wrapping chip strip (<md) — no overlap or scroll-blocking drag */}
+      <div className="md:hidden flex flex-wrap justify-center gap-2 py-2 px-1">
+        {pills.slice(0, 6).map((pill) => {
+          const Icon = pill.icon;
+          return (
+            <div
+              key={`mob-${pill.id}`}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1b1136]/90 backdrop-blur-md border border-white/18 shadow-md"
+            >
+              <span
+                className="w-2 h-2 rounded-full shrink-0"
+                style={{
+                  backgroundColor: pill.color,
+                  boxShadow: `0 0 8px ${pill.color}`,
+                }}
+              />
+              <Icon className="w-3.5 h-3.5 shrink-0" style={{ color: pill.color }} />
+              <span className="text-xs font-semibold text-white/90 leading-tight whitespace-nowrap">
+                {pill.label}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Tablet & Desktop falling interactive pill stage (md+) */}
+      <div className="hidden md:block relative w-full h-24 pointer-events-none">
       {pills.map((pill, idx) => {
         const Icon = pill.icon;
         return (
@@ -166,7 +190,7 @@ export default function FallingDataPills() {
             dragConstraints={{ top: -60, bottom: 40, left: -40, right: 40 }}
             dragElastic={0.2}
             className={`absolute pointer-events-auto cursor-grab active:cursor-grabbing ${
-              idx > 5 ? 'hidden xl:flex' : idx > 3 ? 'hidden md:flex' : 'flex'
+              idx > 5 ? 'hidden xl:flex' : 'flex'
             } items-center gap-2 px-3 py-1.5 rounded-full bg-[#1b1136]/90 hover:bg-[#25164c] backdrop-blur-xl border border-white/18 hover:border-white/35 shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-colors duration-200 group`}
             style={{
               left: pill.left,
@@ -202,6 +226,7 @@ export default function FallingDataPills() {
           </motion.div>
         );
       })}
+      </div>
     </div>
   );
 }

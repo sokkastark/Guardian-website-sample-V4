@@ -161,12 +161,12 @@ export default function ImpactSection() {
 
                     {/* Stat Content */}
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-baseline justify-between mb-0.5">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-2 mb-0.5">
                         <span className="text-xs sm:text-sm font-semibold text-purple-200/90 leading-tight">
                           {card.title}
                         </span>
                         <span 
-                          className="text-2xl sm:text-3xl font-black tracking-tight ml-2"
+                          className="text-2xl sm:text-3xl font-black tracking-tight"
                           style={{ color: card.color }}
                         >
                           {card.stat}

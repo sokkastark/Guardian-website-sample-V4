@@ -66,6 +66,8 @@ export default function EditorialLeadershipDirectory() {
 
   useEffect(() => {
     if (!selectedMember) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setSelectedMember(null);
@@ -76,7 +78,10 @@ export default function EditorialLeadershipDirectory() {
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [selectedMember, currentIndex, currentList]);
 
   const handlePrev = (e) => {
@@ -228,16 +233,16 @@ export default function EditorialLeadershipDirectory() {
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl bg-white rounded-3xl border border-slate-200 shadow-2xl p-6 sm:p-8 text-guardian-slate-navy overflow-hidden"
+              className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto overscroll-contain bg-white rounded-3xl border border-slate-200 shadow-2xl p-5 sm:p-8 text-guardian-slate-navy"
             >
               {/* Header Controls */}
-              <div className="flex items-center justify-between pb-4 mb-6 border-b border-slate-100">
+              <div className="flex items-center justify-between pb-4 mb-5 sm:mb-6 border-b border-slate-100 sticky top-0 bg-white z-10 -mx-5 sm:-mx-8 px-5 sm:px-8 -mt-5 sm:-mt-8 pt-4 sm:pt-6">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={handlePrev}
                     aria-label="Previous team member"
-                    className="p-1.5 rounded-full hover:bg-slate-100 text-guardian-teal cursor-pointer transition-colors"
+                    className="min-w-10 min-h-10 sm:min-w-9 sm:min-h-9 flex items-center justify-center rounded-full hover:bg-slate-100 text-guardian-teal cursor-pointer transition-colors"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
@@ -248,7 +253,7 @@ export default function EditorialLeadershipDirectory() {
                     type="button"
                     onClick={handleNext}
                     aria-label="Next team member"
-                    className="p-1.5 rounded-full hover:bg-slate-100 text-guardian-teal cursor-pointer transition-colors"
+                    className="min-w-10 min-h-10 sm:min-w-9 sm:min-h-9 flex items-center justify-center rounded-full hover:bg-slate-100 text-guardian-teal cursor-pointer transition-colors"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -258,7 +263,7 @@ export default function EditorialLeadershipDirectory() {
                   type="button"
                   onClick={() => setSelectedMember(null)}
                   aria-label="Close profile dialog"
-                  className="p-2 rounded-full hover:bg-slate-100 text-slate-500 hover:text-guardian-slate-navy transition-colors cursor-pointer"
+                  className="min-w-11 min-h-11 sm:min-w-9 sm:min-h-9 flex items-center justify-center rounded-full hover:bg-slate-100 text-slate-500 hover:text-guardian-slate-navy transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>

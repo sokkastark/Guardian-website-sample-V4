@@ -245,13 +245,68 @@ export default function DataChallenge() {
             </div>
           </motion.div>
 
-          {/* RIGHT COLUMN: Dense Scattered Constellation Network (7 cols) */}
+          {/* RIGHT COLUMN: Mobile/Tablet Structured Grid (<lg) + Desktop Constellation (lg+) */}
+          <div className="lg:hidden space-y-5">
+            <div className="text-right pr-1">
+              <span className="font-['Caveat',cursive] text-xl text-guardian-dark/80 -rotate-2 inline-block leading-tight tracking-wide font-medium">
+                Disconnected data. Missed opportunities.
+              </span>
+            </div>
+
+            {/* Fragmented Data Source Badges (clean wrap, zero overlap) */}
+            <div className="flex flex-wrap justify-center gap-2">
+              {dataBadges.map((badge) => {
+                const Icon = badge.icon;
+                return (
+                  <div
+                    key={`mob-${badge.id}`}
+                    className={`inline-flex items-center gap-2 px-3 py-2 rounded-2xl ${badge.bg} text-white shadow-md ${badge.ring}`}
+                  >
+                    <div className="p-1 rounded-lg bg-white/20 shrink-0">
+                      <Icon className="w-3.5 h-3.5 text-white" />
+                    </div>
+                    <div className="flex flex-col text-left">
+                      <span className="text-xs font-bold font-mono tracking-wide leading-none">
+                        {badge.label}
+                      </span>
+                      <span className="text-[10px] text-white/85 font-medium leading-tight">
+                        {badge.sub}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Stakeholder Portrait Cards (captions always visible on touch) */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {peopleNodes.map((person) => (
+                <div
+                  key={`mob-${person.id}`}
+                  className="bg-white rounded-2xl p-2 border border-guardian-border-soft shadow-xs flex flex-col items-center text-center gap-1.5"
+                >
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-guardian-bg-soft border border-guardian-border-soft">
+                    <img
+                      src={person.image}
+                      alt={person.title}
+                      className="w-full h-full object-cover object-top"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span className="text-xs font-semibold text-guardian-dark leading-tight">
+                    {person.title}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.7, ease: 'easeOut', delay: 0.15 }}
-            className="lg:col-span-7 relative w-full h-[520px] sm:h-[560px] lg:h-[600px] rounded-3xl flex items-center justify-center select-none"
+            className="hidden lg:flex lg:col-span-7 relative w-full h-[600px] rounded-3xl items-center justify-center select-none"
           >
             {/* Editorial Handwritten Annotation with Ink Arrow */}
             <div className="absolute top-0 right-2 sm:right-6 flex flex-col items-end z-30 pointer-events-none">

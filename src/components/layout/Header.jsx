@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, Search, Sparkles } from 'lucide-react';
-import { navigationConfig } from '../../config/navigation';
+import { navigationConfig, isParentActive } from '../../config/navigation';
 import NavDropdown from './NavDropdown';
 import MobileNavDrawer from './MobileNavDrawer';
 import QuickSearchModal from './QuickSearchModal';
@@ -14,6 +14,13 @@ export default function Header() {
   const searchButtonRef = useRef(null);
   const searchTriggerRef = useRef(null);
   const location = useLocation();
+  const activeNavItem = navigationConfig.find((item) =>
+    isParentActive(location.pathname + location.hash, item)
+  );
+  const mobilePageLabel =
+    isScrolled && activeNavItem && activeNavItem.path !== '/'
+      ? activeNavItem.label
+      : null;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -133,8 +140,13 @@ export default function Header() {
               </a>
             </div>
 
-            {/* Mobile & Tablet Minimal Controls (<1024px): Search + Menu */}
-            <div className="lg:hidden flex items-center gap-1">
+            {/* Mobile & Tablet Minimal Controls (<1024px): Scrolled Page Chip + Search + Menu */}
+            <div className="lg:hidden flex items-center gap-1 min-w-0">
+              {mobilePageLabel && (
+                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-guardian-purple-soft/90 border border-guardian-purple/15 text-[11px] font-semibold text-guardian-purple truncate max-w-[128px] sm:max-w-[200px] mr-0.5">
+                  {mobilePageLabel}
+                </span>
+              )}
               <button
                 ref={searchButtonRef}
                 type="button"

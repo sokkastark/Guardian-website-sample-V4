@@ -163,14 +163,18 @@ export default function PeopleTechnology() {
                 <motion.div
                   key={item.id}
                   whileHover={{ x: 4, transition: { duration: 0.2 } }}
-                  onClick={() => setSelectedRole(idx)}
-                  className={`relative rounded-xl p-3 sm:p-3.5 transition-all duration-300 backdrop-blur-xl border cursor-pointer ${
+                  className={`relative rounded-xl p-3 sm:p-3.5 transition-all duration-300 backdrop-blur-xl border ${
                     isSelected
                       ? 'bg-white/[0.15] border-[#8b5cf6]/60 shadow-[0_10px_32px_rgba(139,92,246,0.25)]'
                       : 'bg-[#130f24]/70 hover:bg-white/[0.10] border-white/12 hover:border-white/25 shadow-[0_6px_24px_rgba(0,0,0,0.3)]'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedRole(idx)}
+                    aria-expanded={isSelected}
+                    className="w-full flex items-center justify-between gap-3 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-guardian-coral rounded-lg"
+                  >
                     <div className="flex items-center gap-3">
                       {/* Compact Frosted Badge */}
                       <div className={`p-2 sm:p-2.5 rounded-xl transition-transform duration-300 shrink-0 ${
@@ -202,7 +206,7 @@ export default function PeopleTechnology() {
                         isSelected ? 'text-white translate-x-0.5' : 'text-purple-200/40'
                       }`} />
                     </div>
-                  </div>
+                  </button>
 
                   {/* Expanded Operational Details Drawer on Selected Card */}
                   <AnimatePresence>

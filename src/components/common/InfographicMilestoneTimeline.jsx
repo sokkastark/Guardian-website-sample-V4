@@ -7,8 +7,50 @@ export default function InfographicMilestoneTimeline() {
 
   return (
     <div className="w-full">
-      {/* Scrollable container for mobile/tablet, wide full-bleed view on desktop */}
-      <div className="w-full overflow-x-auto pb-8 pt-4 scrollbar-thin scrollbar-thumb-purple-200">
+      {/* Vertical Stacked Milestone Timeline for Mobile & Tablet (<lg) */}
+      <div className="lg:hidden relative pl-6 space-y-5 my-2">
+        <div
+          aria-hidden="true"
+          className="absolute left-[11px] top-3 bottom-3 w-[2px] bg-gradient-to-b from-guardian-purple via-guardian-indigo to-guardian-coral opacity-35"
+        />
+        {milestonesData.map((item) => {
+          const IconComponent = item.icon;
+          return (
+            <div key={`mob-${item.year}`} className="relative">
+              <div
+                aria-hidden="true"
+                className="absolute -left-6 top-5 w-4 h-4 rounded-full bg-white border-[2.5px] z-10"
+                style={{ borderColor: item.color }}
+              />
+              <div className="bg-white rounded-2xl p-4 border border-[#ebe7f2] shadow-xs">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="text-lg font-black tracking-tight font-sans"
+                      style={{ color: item.color }}
+                    >
+                      {item.year}
+                    </span>
+                    <span className="text-[11px] font-mono font-bold tracking-wider text-guardian-purple uppercase">
+                      {item.tag}
+                    </span>
+                  </div>
+                  <IconComponent className="w-4 h-4 shrink-0" style={{ color: item.color }} />
+                </div>
+                <h3 className="text-sm font-bold text-guardian-dark leading-snug mb-1">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-guardian-plum leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Horizontal 6-Column Arrow Timeline (Desktop lg+) */}
+      <div className="hidden lg:block w-full overflow-x-auto pb-8 pt-4 scrollbar-thin scrollbar-thumb-purple-200">
         <div className="min-w-[960px] xl:min-w-full px-2 sm:px-4">
           
           {/* Main 6-Column Grid Layout */}

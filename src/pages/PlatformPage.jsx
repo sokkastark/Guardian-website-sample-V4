@@ -234,7 +234,7 @@ export default function PlatformPage() {
     <div className="bg-white text-guardian-body min-h-screen">
 
       {/* SECTION 1: HERO (PANORAMIC COMMAND CENTER HERO) */}
-      <section className="relative w-full pt-32 sm:pt-40 pb-16 sm:pb-24 bg-guardian-navy text-white overflow-hidden border-b border-guardian-dark">
+      <section className="relative w-full pt-24 sm:pt-32 lg:pt-40 pb-14 sm:pb-20 lg:pb-24 bg-guardian-navy text-white overflow-hidden border-b border-guardian-dark">
 
         {/* Full-Bleed Background Image */}
         <div className="absolute inset-0 pointer-events-none z-0">
@@ -601,13 +601,14 @@ export default function PlatformPage() {
                       </div>
 
                       {/* Interactive PMC Domain Tabs */}
-                      <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-1.5 text-[9.5px] font-mono text-center">
+                      <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-1.5 text-[11px] sm:text-[9.5px] font-mono text-center">
                         {pmcDomains.map((dom) => (
                           <button
                             type="button"
                             key={dom.name}
                             onClick={() => setActivePmcDomain(dom.name)}
-                            className={`p-1.5 rounded transition-all cursor-pointer ${activePmcDomain === dom.name
+                            aria-pressed={activePmcDomain === dom.name}
+                            className={`min-h-9 sm:min-h-0 p-2 sm:p-1.5 rounded transition-all cursor-pointer ${activePmcDomain === dom.name
                               ? 'bg-guardian-purple text-white font-bold border border-guardian-purple-light'
                               : 'bg-white/5 border border-white/10 text-purple-200 hover:bg-white/10'
                               }`}
@@ -616,6 +617,15 @@ export default function PlatformPage() {
                           </button>
                         ))}
                       </div>
+                      {(() => {
+                        const selectedDom = pmcDomains.find((d) => d.name === activePmcDomain);
+                        return selectedDom?.detail ? (
+                          <p className="mt-2.5 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-xs text-purple-100/90 leading-relaxed">
+                            <span className="font-mono font-bold text-guardian-coral mr-1.5">{selectedDom.name}:</span>
+                            {selectedDom.detail}
+                          </p>
+                        ) : null;
+                      })()}
                     </div>
 
                     <p className="text-xs text-purple-300/70 leading-relaxed italic text-right mt-2">

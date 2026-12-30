@@ -173,7 +173,7 @@ export default function SolutionsPage() {
     <div className="bg-white text-guardian-body min-h-screen">
       
       {/* SECTION 1: HERO (PANORAMIC CORPORATE HERO BANNER) */}
-      <section className="relative w-full pt-32 sm:pt-40 pb-20 sm:pb-28 bg-guardian-navy text-white overflow-hidden border-b border-guardian-dark">
+      <section className="relative w-full pt-24 sm:pt-32 lg:pt-40 pb-14 sm:pb-20 lg:pb-28 bg-guardian-navy text-white overflow-hidden border-b border-guardian-dark">
         
         {/* Full-Bleed Background Overlay */}
         <div className="absolute inset-0 pointer-events-none z-0">

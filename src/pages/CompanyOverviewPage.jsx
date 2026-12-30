@@ -169,7 +169,7 @@ export default function CompanyOverviewPage() {
     <div className="bg-white text-guardian-body min-h-screen">
       
       {/* SECTION 1: ABOUT GUARDIAN (#about) */}
-      <section id="about" className="scroll-mt-24 relative w-full pt-32 sm:pt-40 pb-20 sm:pb-28 bg-guardian-navy text-white overflow-hidden border-b border-guardian-dark">
+      <section id="about" className="scroll-mt-24 relative w-full pt-24 sm:pt-32 lg:pt-40 pb-14 sm:pb-20 lg:pb-28 bg-guardian-navy text-white overflow-hidden border-b border-guardian-dark">
         
         {/* Full-Bleed Background Overlay */}
         <div className="absolute inset-0 pointer-events-none z-0">
@@ -556,6 +556,7 @@ export default function CompanyOverviewPage() {
                       <input
                         id="contact-first-name"
                         type="text"
+                        autoComplete="given-name"
                         required
                         aria-required="true"
                         value={formData.firstName}
@@ -569,6 +570,7 @@ export default function CompanyOverviewPage() {
                       <input
                         id="contact-last-name"
                         type="text"
+                        autoComplete="family-name"
                         required
                         aria-required="true"
                         value={formData.lastName}
@@ -585,6 +587,7 @@ export default function CompanyOverviewPage() {
                       <input
                         id="contact-email"
                         type="email"
+                        autoComplete="email"
                         required
                         aria-required="true"
                         value={formData.email}
@@ -598,6 +601,7 @@ export default function CompanyOverviewPage() {
                       <input
                         id="contact-org"
                         type="text"
+                        autoComplete="organization"
                         required
                         aria-required="true"
                         value={formData.organization}
@@ -614,6 +618,7 @@ export default function CompanyOverviewPage() {
                       <input
                         id="contact-job-title"
                         type="text"
+                        autoComplete="organization-title"
                         required
                         aria-required="true"
                         value={formData.jobTitle}

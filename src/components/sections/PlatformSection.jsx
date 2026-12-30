@@ -135,7 +135,7 @@ export default function PlatformSection() {
             <div className="relative rounded-3xl bg-white border border-guardian-border-muted shadow-[0_25px_70px_rgba(28,22,54,0.12)] overflow-hidden w-full">
               
               {/* Cockpit Window Header Bar */}
-              <div className="flex items-center justify-between px-5 py-3.5 bg-guardian-surface border-b border-[#ede7f6]">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 sm:py-3.5 bg-guardian-surface border-b border-[#ede7f6]">
                 <div className="flex items-center gap-3">
                   <div className="flex gap-1.5">
                     <span className="w-3 h-3 rounded-full bg-[#ff5f56]" />
@@ -156,9 +156,9 @@ export default function PlatformSection() {
               {/* Main Cockpit Workspace Body (Dark Sidebar with Platform Buttons + Light Dashboard) */}
               <div className="flex flex-col md:flex-row min-h-[440px] w-full">
                 
-                {/* Dark Left Sidebar (Platform Capability Buttons replace old menu items) */}
-                <div className="w-full md:w-56 bg-[#171426] text-white p-4 shrink-0 flex flex-col justify-start border-b md:border-b-0 md:border-r border-[#26213d]">
-                  <nav className="space-y-1.5">
+                {/* Dark Left Sidebar (horizontal scrollable pills on mobile, vertical sidebar on md+) */}
+                <div className="w-full md:w-56 bg-[#171426] text-white p-3 md:p-4 shrink-0 flex flex-col justify-start border-b md:border-b-0 md:border-r border-[#26213d]">
+                  <nav className="flex md:flex-col gap-1.5 overflow-x-auto md:overflow-visible scrollbar-none pb-0.5 md:pb-0">
                     {capabilities.map((cap) => {
                       const Icon = cap.icon;
                       const isActive = activeCapability === cap.id;
@@ -167,7 +167,7 @@ export default function PlatformSection() {
                           type="button"
                           key={cap.id}
                           onClick={() => handleCapabilityClick(cap)}
-                          className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 text-left cursor-pointer ${
+                          className={`shrink-0 md:w-full flex items-center gap-2 md:gap-2.5 px-3 py-2 md:py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 text-left cursor-pointer whitespace-nowrap ${
                             isActive
                               ? 'bg-gradient-to-r from-guardian-purple to-[#8b5cf6] text-white shadow-md shadow-guardian-purple/40 ring-1 ring-white/20'
                               : 'text-purple-200/70 hover:text-white hover:bg-white/10'
@@ -215,13 +215,19 @@ export default function PlatformSection() {
                   </div>
 
                   {/* Sub-tab Navigation (Syncs with Sidebar Capability Buttons) */}
-                  <div className="flex items-center gap-3 sm:gap-4 border-b border-guardian-border-muted pb-2 text-[11px] font-semibold overflow-x-auto scrollbar-none">
+                  <div
+                    role="tablist"
+                    aria-label="Patient cockpit views"
+                    className="flex items-center gap-3 sm:gap-4 border-b border-guardian-border-muted pb-2 text-xs sm:text-[11px] font-semibold overflow-x-auto scrollbar-none"
+                  >
                     {subTabs.map((tab) => (
                       <button
                         type="button"
+                        role="tab"
+                        aria-selected={activeTab === tab}
                         key={tab}
                         onClick={() => handleTabClick(tab)}
-                        className={`pb-1.5 whitespace-nowrap transition-colors relative cursor-pointer ${
+                        className={`min-h-8 sm:min-h-0 pb-1.5 whitespace-nowrap transition-colors relative cursor-pointer shrink-0 ${
                           activeTab === tab
                             ? 'text-guardian-purple font-bold'
                             : 'text-[#8a849b] hover:text-guardian-dark'
@@ -331,9 +337,12 @@ export default function PlatformSection() {
                               </div>
 
                               <div className="mt-1.5 pt-1.5 border-t border-guardian-purple-soft text-right">
-                                <span className="text-[10px] font-bold text-guardian-purple hover:underline inline-flex items-center gap-1 cursor-pointer">
+                                <Link
+                                  to="/platform#quality-care-gaps"
+                                  className="text-xs sm:text-[10px] font-bold text-guardian-purple hover:underline inline-flex items-center gap-1"
+                                >
                                   View Details <ArrowRight className="w-2.5 h-2.5" />
-                                </span>
+                                </Link>
                               </div>
                             </div>
                           </div>
@@ -449,15 +458,15 @@ export default function PlatformSection() {
                               </span>
                             </div>
 
-                            <div className="p-3 rounded-xl bg-guardian-surface border border-guardian-border-muted flex items-center justify-between">
-                              <div>
+                            <div className="p-3 rounded-xl bg-guardian-surface border border-guardian-border-muted flex flex-wrap items-center justify-between gap-2">
+                              <div className="min-w-0">
                                 <span className="font-bold text-guardian-dark block text-xs">HCC 19: Diabetes w/ Chronic Complications</span>
                                 <span className="text-[10px] text-guardian-muted">Lab A1C 8.7 &amp; Neuropathy prescription evidence</span>
                               </div>
                               <button
                                 type="button"
                                 onClick={() => setEhrQueried((prev) => !prev)}
-                                className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-colors cursor-pointer ${
+                                className={`min-h-8 sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-lg text-[11px] sm:text-[10px] font-bold transition-colors cursor-pointer shrink-0 ${
                                   ehrQueried
                                     ? 'text-emerald-700 bg-emerald-50 border border-emerald-200'
                                     : 'text-white bg-guardian-purple hover:bg-guardian-purple-light'
@@ -492,7 +501,7 @@ export default function PlatformSection() {
                                 Protocol Live
                               </span>
                             </div>
-                            <div className="grid grid-cols-2 gap-2 text-[11px]">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
                               <div className="p-2.5 rounded-xl bg-guardian-surface border border-guardian-border-muted">
                                 <span className="text-[10px] text-[#8a849b] block font-mono">PRIMARY CARE PROVIDER</span>
                                 <span className="font-bold text-guardian-dark">Dr. Robert Chen</span>

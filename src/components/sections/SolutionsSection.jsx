@@ -414,8 +414,7 @@ export default function SolutionsSection() {
                         d={pathData}
                         fill={item.color}
                         opacity={isActive ? 1 : 0.75}
-                        className="transition-all duration-300 cursor-pointer pointer-events-auto"
-                        onClick={() => setActiveNode(item.idx)}
+                        className="transition-all duration-300"
                       />
                     );
                   })}
