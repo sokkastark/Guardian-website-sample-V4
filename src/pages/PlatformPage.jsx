@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useAutoRotate } from '../hooks/useAutoRotate';
 import { useHashScroll } from '../hooks/useHashNavigation';
@@ -28,10 +28,11 @@ import {
   Clock,
   MapPin,
   DollarSign,
-  ChevronLeft,
-  ChevronRight
+  Maximize2
 } from 'lucide-react';
 import PlatformFeatureInventory from '../components/platform/PlatformFeatureInventory';
+import CarouselStage from '../components/common/CarouselStage';
+import MediaLightbox from '../components/common/MediaLightbox';
 
 const PLATFORM_HASH_MAP = {
   'population-health': { stage: 'stage-1', stageIdx: 1, tab: 0 },
@@ -79,6 +80,12 @@ export default function PlatformPage() {
   useAutoRotate(stage4Paused, 2, setStage4Tab, 15000, stage4Tab);
 
   const hash = useHashScroll({ stageMap: PLATFORM_STAGE_MAP });
+  const [lightboxMedia, setLightboxMedia] = useState(null);
+  const lightboxTriggerRef = useRef(null);
+  const openLightbox = (triggerEl, media) => {
+    lightboxTriggerRef.current = triggerEl;
+    setLightboxMedia(media);
+  };
   const [prevHash, setPrevHash] = useState('');
   if (hash !== prevHash) {
     setPrevHash(hash);
@@ -418,94 +425,22 @@ export default function PlatformPage() {
       </section>
 
       {/* CAROUSEL STAGE 1: DATA & PATIENT INTELLIGENCE — Contains Modules: — - 01 / Population Health & Cohorts (#population-health) — - 02 / Patient 360 & Patient Master Chart (#patient-360) — - 03 / Risk Stratification (#risk-stratification) */}
-      <section
+      <CarouselStage
         id="stage-1"
-        onMouseEnter={() => setStage1Paused(true)}
-        onMouseLeave={() => setStage1Paused(false)}
-        className="py-16 sm:py-24 bg-white border-b border-guardian-border-soft scroll-mt-24 relative"
+        anchors={['population-health', 'patient-360', 'risk-stratification']}
+        eyebrow="STAGE 01 • DATA & PATIENT INTELLIGENCE"
+        eyebrowIcon={Sparkles}
+        tabs={stage1Tabs}
+        activeTab={stage1Tab}
+        onTabChange={setStage1Tab}
+        isPaused={stage1Paused}
+        onPauseChange={setStage1Paused}
+        accent="purple"
+        surface="white"
+        timerKeyPrefix="p1"
+        prevLabel="Previous capability"
+        nextLabel="Next capability"
       >
-        {/* Invisible anchor target points for header dropdown links */}
-        <div id="population-health" className="absolute top-0 left-0 pointer-events-none" />
-        <div id="patient-360" className="absolute top-0 left-0 pointer-events-none" />
-        <div id="risk-stratification" className="absolute top-0 left-0 pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          {/* Carousel Stage Header & Controller */}
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5 mb-10 pb-6 border-b border-guardian-border-soft">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-guardian-purple/10 text-guardian-purple font-mono text-xs font-bold uppercase tracking-wider mb-2">
-                <Sparkles className="w-3.5 h-3.5 text-guardian-purple" />
-                <span>STAGE 01 • DATA &amp; PATIENT INTELLIGENCE</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-guardian-dark">
-                {stage1Tabs[stage1Tab].title}
-              </h2>
-            </div>
-
-            {/* Stage Tabs & Slide Navigation */}
-            <div className="flex items-center gap-2 sm:gap-3 flex-nowrap shrink-0 overflow-x-auto scrollbar-none max-w-full py-1">
-              {/* 15-second Auto-Change Visual Indicator */}
-              <div
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-guardian-surface border border-guardian-border-tint text-[11px] font-mono text-guardian-plum-muted shrink-0 whitespace-nowrap"
-                title={stage1Paused ? "Auto-play paused on hover" : "Auto-advancing every 15s"}
-              >
-                <Clock className="w-3.5 h-3.5 text-guardian-purple" />
-                <div className="w-12 h-1 bg-guardian-border-tint rounded-full overflow-hidden">
-                  <motion.div
-                    key={`p1-${stage1Tab}-${stage1Paused}`}
-                    initial={{ width: '0%' }}
-                    animate={{ width: stage1Paused ? '0%' : '100%' }}
-                    transition={{ duration: stage1Paused ? 0 : 15, ease: 'linear' }}
-                    className="h-full bg-guardian-purple rounded-full"
-                  />
-                </div>
-                <span>15s</span>
-              </div>
-
-              <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-guardian-surface border border-guardian-border-tint gap-1 shadow-2xs shrink-0 whitespace-nowrap">
-                {stage1Tabs.map((tab, idx) => (
-                  <button
-                    type="button"
-                    key={tab.id}
-                    onClick={() => setStage1Tab(idx)}
-                    className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${stage1Tab === idx
-                      ? 'bg-guardian-purple text-white shadow-xs'
-                      : 'text-guardian-plum hover:text-guardian-dark hover:bg-white'
-                      }`}
-                  >
-                    {tab.badge}
-                  </button>
-                ))}
-              </div>
-
-              {/* Prev / Next Chevrons */}
-              <div className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-                <button
-                  type="button"
-                  onClick={() => setStage1Tab((prev) => (prev > 0 ? prev - 1 : stage1Tabs.length - 1))}
-                  aria-label="Previous capability"
-                  className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <span className="text-xs font-mono font-bold text-guardian-plum-muted px-1 shrink-0">
-                  {stage1Tab + 1}/{stage1Tabs.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setStage1Tab((prev) => (prev < stage1Tabs.length - 1 ? prev + 1 : 0))}
-                  aria-label="Next capability"
-                  className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Carousel Slide Content */}
-          <AnimatePresence mode="wait">
             {stage1Tab === 0 && (
               <motion.div
                 key="stage1-0"
@@ -647,6 +582,22 @@ export default function PlatformPage() {
                           alt="Guardian Patient Master Chart 360° View"
                           className="w-full h-auto object-contain max-h-[440px] block"
                         />
+                        <button
+                          type="button"
+                          onClick={(e) =>
+                            openLightbox(e.currentTarget, {
+                              src: '/images/appliction images/ui-patient-360.png',
+                              alt: 'Guardian Patient Master Chart 360° View',
+                              title: 'Patient Master Chart (Patient 360)',
+                              caption: '*Illustrative sample demonstration data. Module records and metrics are for demonstration purposes only.',
+                            })
+                          }
+                          aria-label="Expand Patient Master Chart screenshot"
+                          className="absolute bottom-2.5 right-2.5 min-h-10 sm:min-h-9 px-3 rounded-xl bg-guardian-dark/85 hover:bg-guardian-purple text-white text-xs font-semibold inline-flex items-center gap-1.5 backdrop-blur-md shadow-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-guardian-coral"
+                        >
+                          <Maximize2 className="w-3.5 h-3.5" />
+                          <span>Expand</span>
+                        </button>
                       </div>
 
                       {/* Interactive PMC Domain Tabs */}
@@ -752,100 +703,25 @@ export default function PlatformPage() {
                 </div>
               </motion.div>
             )}
-          </AnimatePresence>
-
-        </div>
-      </section>
+      </CarouselStage>
 
       {/* CAROUSEL STAGE 2: VALUE-BASED PERFORMANCE & CARE DELIVERY — Contains Modules: — - 04 / Risk Adjustment & MRA (#risk-adjustment) — - 05 / Quality & Care Gaps (#quality-care-gaps) — - 06 / Care Management (#care-management) */}
-      <section
+      <CarouselStage
         id="stage-2"
-        onMouseEnter={() => setStage2Paused(true)}
-        onMouseLeave={() => setStage2Paused(false)}
-        className="py-16 sm:py-24 bg-guardian-surface border-b border-guardian-border-soft scroll-mt-24 relative"
+        anchors={['risk-adjustment', 'quality-care-gaps', 'care-management']}
+        eyebrow="STAGE 02 • PERFORMANCE & CARE DELIVERY"
+        eyebrowIcon={Award}
+        tabs={stage2Tabs}
+        activeTab={stage2Tab}
+        onTabChange={setStage2Tab}
+        isPaused={stage2Paused}
+        onPauseChange={setStage2Paused}
+        accent="violet"
+        surface="soft"
+        timerKeyPrefix="p2"
+        prevLabel="Previous capability"
+        nextLabel="Next capability"
       >
-        {/* Invisible anchor target points for header dropdown links */}
-        <div id="risk-adjustment" className="absolute top-0 left-0 pointer-events-none" />
-        <div id="quality-care-gaps" className="absolute top-0 left-0 pointer-events-none" />
-        <div id="care-management" className="absolute top-0 left-0 pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          {/* Carousel Stage Header & Controller */}
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5 mb-10 pb-6 border-b border-guardian-border-soft">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-guardian-violet/10 text-guardian-violet font-mono text-xs font-bold uppercase tracking-wider mb-2">
-                <Award className="w-3.5 h-3.5 text-guardian-violet" />
-                <span>STAGE 02 • PERFORMANCE &amp; CARE DELIVERY</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-guardian-dark">
-                {stage2Tabs[stage2Tab].title}
-              </h2>
-            </div>
-
-            {/* Stage Tabs & Slide Navigation */}
-            <div className="flex items-center gap-2 sm:gap-3 flex-nowrap shrink-0 overflow-x-auto scrollbar-none max-w-full py-1">
-              {/* 15-second Auto-Change Visual Indicator */}
-              <div
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-guardian-border-tint text-[11px] font-mono text-guardian-plum-muted shrink-0 whitespace-nowrap"
-                title={stage2Paused ? "Auto-play paused on hover" : "Auto-advancing every 15s"}
-              >
-                <Clock className="w-3.5 h-3.5 text-guardian-violet" />
-                <div className="w-12 h-1 bg-guardian-border-tint rounded-full overflow-hidden">
-                  <motion.div
-                    key={`p2-${stage2Tab}-${stage2Paused}`}
-                    initial={{ width: '0%' }}
-                    animate={{ width: stage2Paused ? '0%' : '100%' }}
-                    transition={{ duration: stage2Paused ? 0 : 15, ease: 'linear' }}
-                    className="h-full bg-guardian-violet rounded-full"
-                  />
-                </div>
-                <span>15s</span>
-              </div>
-
-              <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-white border border-guardian-border-tint gap-1 shadow-2xs shrink-0 whitespace-nowrap">
-                {stage2Tabs.map((tab, idx) => (
-                  <button
-                    type="button"
-                    key={tab.id}
-                    onClick={() => setStage2Tab(idx)}
-                    className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${stage2Tab === idx
-                      ? 'bg-guardian-violet text-white shadow-xs'
-                      : 'text-guardian-plum hover:text-guardian-dark hover:bg-guardian-surface'
-                      }`}
-                  >
-                    {tab.badge}
-                  </button>
-                ))}
-              </div>
-
-              {/* Prev / Next Chevrons */}
-              <div className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-                <button
-                  type="button"
-                  onClick={() => setStage2Tab((prev) => (prev > 0 ? prev - 1 : stage2Tabs.length - 1))}
-                  aria-label="Previous capability"
-                  className="w-8 h-8 rounded-xl bg-white border border-guardian-border-tint hover:border-guardian-violet text-guardian-plum hover:text-guardian-violet flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <span className="text-xs font-mono font-bold text-guardian-plum-muted px-1 shrink-0">
-                  {stage2Tab + 1}/{stage2Tabs.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setStage2Tab((prev) => (prev < stage2Tabs.length - 1 ? prev + 1 : 0))}
-                  aria-label="Next capability"
-                  className="w-8 h-8 rounded-xl bg-white border border-guardian-border-tint hover:border-guardian-violet text-guardian-plum hover:text-guardian-violet flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Carousel Slide Content */}
-          <AnimatePresence mode="wait">
             {stage2Tab === 0 && (
               <motion.div
                 key="stage2-0"
@@ -1079,100 +955,25 @@ export default function PlatformPage() {
                 </div>
               </motion.div>
             )}
-          </AnimatePresence>
-
-        </div>
-      </section>
+      </CarouselStage>
 
       {/* CAROUSEL STAGE 3: CARE CONTINUUM & NETWORK COORDINATION — Contains Modules: — - 07 / Transitions of Care & ADT (#transitions-of-care) — - 08 / Referral Management & Directory (#referral-management) — - 09 / Patient Engagement (#patient-engagement) */}
-      <section
+      <CarouselStage
         id="stage-3"
-        onMouseEnter={() => setStage3Paused(true)}
-        onMouseLeave={() => setStage3Paused(false)}
-        className="py-16 sm:py-24 bg-white border-b border-guardian-border-soft scroll-mt-24 relative"
+        anchors={['transitions-of-care', 'referral-management', 'patient-engagement']}
+        eyebrow="STAGE 03 • CONTINUUM & COORDINATION"
+        eyebrowIcon={Network}
+        tabs={stage3Tabs}
+        activeTab={stage3Tab}
+        onTabChange={setStage3Tab}
+        isPaused={stage3Paused}
+        onPauseChange={setStage3Paused}
+        accent="purple"
+        surface="white"
+        timerKeyPrefix="p3"
+        prevLabel="Previous capability"
+        nextLabel="Next capability"
       >
-        {/* Invisible anchor target points for header dropdown links */}
-        <div id="transitions-of-care" className="absolute top-0 left-0 pointer-events-none" />
-        <div id="referral-management" className="absolute top-0 left-0 pointer-events-none" />
-        <div id="patient-engagement" className="absolute top-0 left-0 pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          {/* Carousel Stage Header & Controller */}
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5 mb-10 pb-6 border-b border-guardian-border-soft">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-guardian-purple/10 text-guardian-purple font-mono text-xs font-bold uppercase tracking-wider mb-2">
-                <Network className="w-3.5 h-3.5 text-guardian-purple" />
-                <span>STAGE 03 • CONTINUUM &amp; COORDINATION</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-guardian-dark">
-                {stage3Tabs[stage3Tab].title}
-              </h2>
-            </div>
-
-            {/* Stage Tabs & Slide Navigation */}
-            <div className="flex items-center gap-2 sm:gap-3 flex-nowrap shrink-0 overflow-x-auto scrollbar-none max-w-full py-1">
-              {/* 15-second Auto-Change Visual Indicator */}
-              <div
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-guardian-surface border border-guardian-border-tint text-[11px] font-mono text-guardian-plum-muted shrink-0 whitespace-nowrap"
-                title={stage3Paused ? "Auto-play paused on hover" : "Auto-advancing every 15s"}
-              >
-                <Clock className="w-3.5 h-3.5 text-guardian-purple" />
-                <div className="w-12 h-1 bg-guardian-border-tint rounded-full overflow-hidden">
-                  <motion.div
-                    key={`p3-${stage3Tab}-${stage3Paused}`}
-                    initial={{ width: '0%' }}
-                    animate={{ width: stage3Paused ? '0%' : '100%' }}
-                    transition={{ duration: stage3Paused ? 0 : 15, ease: 'linear' }}
-                    className="h-full bg-guardian-purple rounded-full"
-                  />
-                </div>
-                <span>15s</span>
-              </div>
-
-              <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-guardian-surface border border-guardian-border-tint gap-1 shadow-2xs shrink-0 whitespace-nowrap">
-                {stage3Tabs.map((tab, idx) => (
-                  <button
-                    type="button"
-                    key={tab.id}
-                    onClick={() => setStage3Tab(idx)}
-                    className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${stage3Tab === idx
-                      ? 'bg-guardian-purple text-white shadow-xs'
-                      : 'text-guardian-plum hover:text-guardian-dark hover:bg-white'
-                      }`}
-                  >
-                    {tab.badge}
-                  </button>
-                ))}
-              </div>
-
-              {/* Prev / Next Chevrons */}
-              <div className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-                <button
-                  type="button"
-                  onClick={() => setStage3Tab((prev) => (prev > 0 ? prev - 1 : stage3Tabs.length - 1))}
-                  aria-label="Previous capability"
-                  className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <span className="text-xs font-mono font-bold text-guardian-plum-muted px-1 shrink-0">
-                  {stage3Tab + 1}/{stage3Tabs.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setStage3Tab((prev) => (prev < stage3Tabs.length - 1 ? prev + 1 : 0))}
-                  aria-label="Next capability"
-                  className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Carousel Slide Content */}
-          <AnimatePresence mode="wait">
             {stage3Tab === 0 && (
               <motion.div
                 key="stage3-0"
@@ -1426,99 +1227,25 @@ export default function PlatformPage() {
                 </div>
               </motion.div>
             )}
-          </AnimatePresence>
-
-        </div>
-      </section>
+      </CarouselStage>
 
       {/* CAROUSEL STAGE 4: VIRTUAL CARE & EXECUTIVE INTELLIGENCE — Contains Modules: — - 10 / Telemedicine & Virtual Care (#telemedicine) — - 11 / Analytics & Reporting (#analytics) */}
-      <section
+      <CarouselStage
         id="stage-4"
-        onMouseEnter={() => setStage4Paused(true)}
-        onMouseLeave={() => setStage4Paused(false)}
-        className="py-16 sm:py-24 bg-guardian-surface border-b border-guardian-border-soft scroll-mt-24 relative"
+        anchors={['telemedicine', 'analytics']}
+        eyebrow="STAGE 04 • VIRTUAL DELIVERY & EXECUTIVE ANALYTICS"
+        eyebrowIcon={Video}
+        tabs={stage4Tabs}
+        activeTab={stage4Tab}
+        onTabChange={setStage4Tab}
+        isPaused={stage4Paused}
+        onPauseChange={setStage4Paused}
+        accent="amber"
+        surface="soft"
+        timerKeyPrefix="p4"
+        prevLabel="Previous capability"
+        nextLabel="Next capability"
       >
-        {/* Invisible anchor target points for header dropdown links */}
-        <div id="telemedicine" className="absolute top-0 left-0 pointer-events-none" />
-        <div id="analytics" className="absolute top-0 left-0 pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          {/* Carousel Stage Header & Controller */}
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5 mb-10 pb-6 border-b border-guardian-border-soft">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-guardian-coral/10 text-guardian-amber font-mono text-xs font-bold uppercase tracking-wider mb-2">
-                <Video className="w-3.5 h-3.5 text-guardian-coral" />
-                <span>STAGE 04 • VIRTUAL DELIVERY &amp; EXECUTIVE ANALYTICS</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-guardian-dark">
-                {stage4Tabs[stage4Tab].title}
-              </h2>
-            </div>
-
-            {/* Stage Tabs & Slide Navigation */}
-            <div className="flex items-center gap-2 sm:gap-3 flex-nowrap shrink-0 overflow-x-auto scrollbar-none max-w-full py-1">
-              {/* 15-second Auto-Change Visual Indicator */}
-              <div
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-guardian-border-tint text-[11px] font-mono text-guardian-plum-muted shrink-0 whitespace-nowrap"
-                title={stage4Paused ? "Auto-play paused on hover" : "Auto-advancing every 15s"}
-              >
-                <Clock className="w-3.5 h-3.5 text-guardian-amber" />
-                <div className="w-12 h-1 bg-guardian-border-tint rounded-full overflow-hidden">
-                  <motion.div
-                    key={`p4-${stage4Tab}-${stage4Paused}`}
-                    initial={{ width: '0%' }}
-                    animate={{ width: stage4Paused ? '0%' : '100%' }}
-                    transition={{ duration: stage4Paused ? 0 : 15, ease: 'linear' }}
-                    className="h-full bg-guardian-amber rounded-full"
-                  />
-                </div>
-                <span>15s</span>
-              </div>
-
-              <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-white border border-guardian-border-tint gap-1 shadow-2xs shrink-0 whitespace-nowrap">
-                {stage4Tabs.map((tab, idx) => (
-                  <button
-                    type="button"
-                    key={tab.id}
-                    onClick={() => setStage4Tab(idx)}
-                    className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${stage4Tab === idx
-                      ? 'bg-guardian-amber text-white shadow-xs'
-                      : 'text-guardian-plum hover:text-guardian-dark hover:bg-guardian-surface'
-                      }`}
-                  >
-                    {tab.badge}
-                  </button>
-                ))}
-              </div>
-
-              {/* Prev / Next Chevrons */}
-              <div className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-                <button
-                  type="button"
-                  onClick={() => setStage4Tab((prev) => (prev > 0 ? prev - 1 : stage4Tabs.length - 1))}
-                  aria-label="Previous capability"
-                  className="w-8 h-8 rounded-xl bg-white border border-guardian-border-tint hover:border-guardian-amber text-guardian-plum hover:text-guardian-amber flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <span className="text-xs font-mono font-bold text-guardian-plum-muted px-1 shrink-0">
-                  {stage4Tab + 1}/{stage4Tabs.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setStage4Tab((prev) => (prev < stage4Tabs.length - 1 ? prev + 1 : 0))}
-                  aria-label="Next capability"
-                  className="w-8 h-8 rounded-xl bg-white border border-guardian-border-tint hover:border-guardian-amber text-guardian-plum hover:text-guardian-amber flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Carousel Slide Content */}
-          <AnimatePresence mode="wait">
             {stage4Tab === 0 && (
               <motion.div
                 key="stage4-0"
@@ -1611,6 +1338,22 @@ export default function PlatformPage() {
                         alt="Guardian Telemedicine and Virtual Care Consultation Interface"
                         className="w-full h-auto object-cover max-h-[380px]"
                       />
+                      <button
+                        type="button"
+                        onClick={(e) =>
+                          openLightbox(e.currentTarget, {
+                            src: '/images/product-ui/ui-telemedicine.png',
+                            alt: 'Guardian Telemedicine and Virtual Care Consultation Interface',
+                            title: 'Telemedicine & Virtual Consultation',
+                            caption: '*Illustrative sample demonstration data. Module records and metrics are for demonstration purposes only.',
+                          })
+                        }
+                        aria-label="Expand Telemedicine screenshot"
+                        className="absolute bottom-2.5 right-2.5 min-h-10 sm:min-h-9 px-3 rounded-xl bg-guardian-dark/85 hover:bg-guardian-purple text-white text-xs font-semibold inline-flex items-center gap-1.5 backdrop-blur-md shadow-lg transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-guardian-coral"
+                      >
+                        <Maximize2 className="w-3.5 h-3.5" />
+                        <span>Expand</span>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -1694,10 +1437,17 @@ export default function PlatformPage() {
                 </div>
               </motion.div>
             )}
-          </AnimatePresence>
+      </CarouselStage>
 
-        </div>
-      </section>
+      <MediaLightbox
+        isOpen={Boolean(lightboxMedia)}
+        onClose={() => setLightboxMedia(null)}
+        src={lightboxMedia?.src}
+        alt={lightboxMedia?.alt}
+        title={lightboxMedia?.title}
+        caption={lightboxMedia?.caption}
+        triggerRef={lightboxTriggerRef}
+      />
 
       {/* SECTION 5: COMPLETE FEATURE INVENTORY DIRECTORY — Searchable Directory across 17 categories / 252 features */}
       <section className="py-16 sm:py-24 bg-white border-b border-guardian-border-soft scroll-mt-24">

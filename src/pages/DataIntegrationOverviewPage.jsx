@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useAutoRotate } from '../hooks/useAutoRotate';
 import { useHashScroll } from '../hooks/useHashNavigation';
@@ -9,8 +9,6 @@ import {
   FileText, 
   ShieldCheck, 
   ArrowRight, 
-  ChevronLeft,
-  ChevronRight,
   Sparkles, 
   CheckCircle2, 
   Cpu, 
@@ -33,6 +31,8 @@ import {
   Clock,
   Calendar
 } from 'lucide-react';
+import CarouselStage from '../components/common/CarouselStage';
+import ProofShowcase from '../components/common/ProofShowcase';
 import { RibbonStepGrid } from '../components/common/RibbonStepCard';
 
 const DATA_ALIAS_MAP = {
@@ -313,95 +313,23 @@ export default function DataIntegrationOverviewPage() {
       </section>
 
       {/* CAROUSEL STAGE 1: INGESTION & REAL-TIME FEEDS (SECTIONS 1, 2, 3) — Contains Modules: — - 01 / Clinical Integration (#clinical) — - 02 / Claims Integration (#claims) — - 03 / HIE & ADT Event Monitoring (#hie-adt) */}
-      <section 
-        id="data-stage-1" 
-        onMouseEnter={() => setDataStage1Paused(true)}
-        onMouseLeave={() => setDataStage1Paused(false)}
-        className="py-20 sm:py-28 bg-white border-b border-guardian-border-soft scroll-mt-24 relative"
+      <CarouselStage
+        id="data-stage-1"
+        anchors={['clinical', 'claims', 'hie-adt']}
+        eyebrow="DATA & INTEGRATION STAGE 01 • INGESTION & REAL-TIME FEEDS"
+        eyebrowIcon={Sparkles}
+        tabs={dataStage1Tabs}
+        activeTab={dataStage1Tab}
+        onTabChange={setDataStage1Tab}
+        isPaused={dataStage1Paused}
+        onPauseChange={setDataStage1Paused}
+        accent="purple"
+        surface="white"
+        spacingClass="py-20 sm:py-28"
+        timerKeyPrefix="data1"
+        prevLabel="Previous integration feed"
+        nextLabel="Next integration feed"
       >
-        {/* Invisible anchor target points for header dropdown links */}
-        <div id="clinical" className="absolute top-0 left-0 pointer-events-none" />
-        <div id="claims" className="absolute top-0 left-0 pointer-events-none" />
-        <div id="hie-adt" className="absolute top-0 left-0 pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          {/* Carousel Stage Header & Controller */}
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5 mb-10 pb-6 border-b border-guardian-border-soft">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-guardian-purple/10 text-guardian-purple font-mono text-xs font-bold uppercase tracking-wider mb-2">
-                <Sparkles className="w-3.5 h-3.5 text-guardian-purple" />
-                <span>DATA &amp; INTEGRATION STAGE 01 • INGESTION &amp; REAL-TIME FEEDS</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-guardian-dark">
-                {dataStage1Tabs[dataStage1Tab].title}
-              </h2>
-            </div>
-
-            {/* Stage Tabs & Slide Navigation */}
-            <div className="flex items-center gap-2 sm:gap-3 flex-nowrap shrink-0 overflow-x-auto scrollbar-none max-w-full py-1">
-              {/* 15-second Auto-Change Visual Indicator */}
-              <div 
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-guardian-surface border border-guardian-border-tint text-[11px] font-mono text-guardian-plum-muted shrink-0 whitespace-nowrap"
-                title={dataStage1Paused ? "Auto-play paused on hover" : "Auto-advancing every 15s"}
-              >
-                <Clock className="w-3.5 h-3.5 text-guardian-purple" />
-                <div className="w-12 h-1 bg-guardian-border-tint rounded-full overflow-hidden">
-                  <motion.div
-                    key={`data1-${dataStage1Tab}-${dataStage1Paused}`}
-                    initial={{ width: '0%' }}
-                    animate={{ width: dataStage1Paused ? '0%' : '100%' }}
-                    transition={{ duration: dataStage1Paused ? 0 : 15, ease: 'linear' }}
-                    className="h-full bg-guardian-purple rounded-full"
-                  />
-                </div>
-                <span>15s</span>
-              </div>
-
-              <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-guardian-surface border border-guardian-border-tint gap-1 shadow-2xs shrink-0 whitespace-nowrap">
-                {dataStage1Tabs.map((tab, idx) => (
-                  <button
-                    type="button"
-                    key={tab.id}
-                    onClick={() => setDataStage1Tab(idx)}
-                    className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
-                      dataStage1Tab === idx
-                        ? 'bg-guardian-purple text-white shadow-xs'
-                        : 'text-guardian-plum hover:text-guardian-dark hover:bg-white'
-                    }`}
-                  >
-                    {tab.badge}
-                  </button>
-                ))}
-              </div>
-
-              {/* Prev / Next Chevrons */}
-              <div className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-                <button
-                  type="button"
-                  onClick={() => setDataStage1Tab((prev) => (prev > 0 ? prev - 1 : dataStage1Tabs.length - 1))}
-                  aria-label="Previous integration feed"
-                  className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <span className="text-xs font-mono font-bold text-guardian-plum-muted px-1 shrink-0">
-                  {dataStage1Tab + 1}/{dataStage1Tabs.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setDataStage1Tab((prev) => (prev < dataStage1Tabs.length - 1 ? prev + 1 : 0))}
-                  aria-label="Next integration feed"
-                  className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Carousel Slide Content */}
-          <AnimatePresence mode="wait">
             {dataStage1Tab === 0 && (
               <motion.div
                 key="dataStage1-0"
@@ -647,101 +575,26 @@ export default function DataIntegrationOverviewPage() {
                 </div>
               </motion.div>
             )}
-          </AnimatePresence>
-
-        </div>
-      </section>
+      </CarouselStage>
 
       {/* CAROUSEL STAGE 2: DATA FOUNDATION & CONNECTIVITY (SECTIONS 4, 5, 6) — Contains Modules: — - 04 / Labs, Pharmacy & Supplemental (#labs-pharmacy) — - 05 / Data Foundation & Longitudinal Mesh (#data-foundation) — - 06 / APIs & Mobile Integration (#apis-mobile) */}
-      <section 
-        id="data-stage-2" 
-        onMouseEnter={() => setDataStage2Paused(true)}
-        onMouseLeave={() => setDataStage2Paused(false)}
-        className="py-20 sm:py-28 bg-guardian-surface border-b border-guardian-border-soft scroll-mt-24 relative"
+      <CarouselStage
+        id="data-stage-2"
+        anchors={['labs-pharmacy', 'data-foundation', 'apis-mobile']}
+        eyebrow="DATA & INTEGRATION STAGE 02 • DATA FOUNDATION & CONNECTIVITY"
+        eyebrowIcon={Sparkles}
+        tabs={dataStage2Tabs}
+        activeTab={dataStage2Tab}
+        onTabChange={setDataStage2Tab}
+        isPaused={dataStage2Paused}
+        onPauseChange={setDataStage2Paused}
+        accent="indigo"
+        surface="soft"
+        spacingClass="py-20 sm:py-28"
+        timerKeyPrefix="data2"
+        prevLabel="Previous data capability"
+        nextLabel="Next data capability"
       >
-        {/* Invisible anchor target points for header dropdown links */}
-        <div id="labs-pharmacy" className="absolute top-0 left-0 pointer-events-none" />
-        <div id="data-foundation" className="absolute top-0 left-0 pointer-events-none" />
-        <div id="apis-mobile" className="absolute top-0 left-0 pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          {/* Carousel Stage Header & Controller */}
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5 mb-10 pb-6 border-b border-guardian-border-soft">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-guardian-indigo/10 text-guardian-indigo font-mono text-xs font-bold uppercase tracking-wider mb-2">
-                <Sparkles className="w-3.5 h-3.5 text-guardian-indigo" />
-                <span>DATA &amp; INTEGRATION STAGE 02 • DATA FOUNDATION &amp; CONNECTIVITY</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-guardian-dark">
-                {dataStage2Tabs[dataStage2Tab].title}
-              </h2>
-            </div>
-
-            {/* Stage Tabs & Slide Navigation */}
-            <div className="flex items-center gap-2 sm:gap-3 flex-nowrap shrink-0 overflow-x-auto scrollbar-none max-w-full py-1">
-              {/* 15-second Auto-Change Visual Indicator */}
-              <div 
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-guardian-border-tint text-[11px] font-mono text-guardian-plum-muted shrink-0 whitespace-nowrap"
-                title={dataStage2Paused ? "Auto-play paused on hover" : "Auto-advancing every 15s"}
-              >
-                <Clock className="w-3.5 h-3.5 text-guardian-indigo" />
-                <div className="w-12 h-1 bg-guardian-border-tint rounded-full overflow-hidden">
-                  <motion.div
-                    key={`data2-${dataStage2Tab}-${dataStage2Paused}`}
-                    initial={{ width: '0%' }}
-                    animate={{ width: dataStage2Paused ? '0%' : '100%' }}
-                    transition={{ duration: dataStage2Paused ? 0 : 15, ease: 'linear' }}
-                    className="h-full bg-guardian-indigo rounded-full"
-                  />
-                </div>
-                <span>15s</span>
-              </div>
-
-              <div className="inline-flex items-center p-1 sm:p-1.5 rounded-2xl bg-white border border-guardian-border-tint gap-1 shadow-2xs shrink-0 whitespace-nowrap">
-                {dataStage2Tabs.map((tab, idx) => (
-                  <button
-                    type="button"
-                    key={tab.id}
-                    onClick={() => setDataStage2Tab(idx)}
-                    className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
-                      dataStage2Tab === idx
-                        ? 'bg-guardian-indigo text-white shadow-xs'
-                        : 'text-guardian-plum hover:text-guardian-dark hover:bg-guardian-surface'
-                    }`}
-                  >
-                    {tab.badge}
-                  </button>
-                ))}
-              </div>
-
-              {/* Prev / Next Chevrons */}
-              <div className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-                <button
-                  type="button"
-                  onClick={() => setDataStage2Tab((prev) => (prev > 0 ? prev - 1 : dataStage2Tabs.length - 1))}
-                  aria-label="Previous data capability"
-                  className="w-8 h-8 rounded-xl bg-white border border-guardian-border-tint hover:border-guardian-indigo text-guardian-plum hover:text-guardian-indigo flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <span className="text-xs font-mono font-bold text-guardian-plum-muted px-1 shrink-0">
-                  {dataStage2Tab + 1}/{dataStage2Tabs.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setDataStage2Tab((prev) => (prev < dataStage2Tabs.length - 1 ? prev + 1 : 0))}
-                  aria-label="Next data capability"
-                  className="w-8 h-8 rounded-xl bg-white border border-guardian-border-tint hover:border-guardian-indigo text-guardian-plum hover:text-guardian-indigo flex items-center justify-center transition-all shadow-2xs cursor-pointer shrink-0"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Carousel Slide Content */}
-          <AnimatePresence mode="wait">
             {dataStage2Tab === 0 && (
               <motion.div
                 key="dataStage2-0"
@@ -987,210 +840,24 @@ export default function DataIntegrationOverviewPage() {
                 </div>
               </motion.div>
             )}
-          </AnimatePresence>
-
-        </div>
-      </section>
+      </CarouselStage>
 
       {/* SECTION 9: #proof (INTEROPERABILITY UI PROOF CAROUSEL) */}
-      <section 
-        id="proof" 
-        onMouseEnter={() => setProofPaused(true)}
-        onMouseLeave={() => setProofPaused(false)}
-        className="py-16 sm:py-24 bg-white border-b border-guardian-border-soft scroll-mt-24 relative"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          {/* Section Header & Carousel Controller */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-10 pb-6 border-b border-guardian-border-soft">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-guardian-purple/10 text-guardian-purple text-xs font-semibold tracking-wider uppercase mb-3 border border-guardian-purple/20 shadow-2xs">
-                <Zap className="w-3.5 h-3.5 text-guardian-coral" />
-                <span>INTEROPERABILITY PROOF</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-guardian-dark tracking-tight mb-2 leading-tight">
-                Enterprise connectors processing <span className="text-transparent bg-clip-text bg-gradient-to-r from-guardian-purple via-guardian-indigo to-guardian-coral">millions of records daily.</span>
-              </h2>
-              <p className="text-sm text-guardian-plum leading-relaxed">
-                Discover how Guardian’s Data &amp; Integration connectors surface real-time events and longitudinal patient records in live clinical interfaces:
-              </p>
-            </div>
-
-            {/* Carousel Tabs & Slide Controls */}
-            <div className="flex items-center gap-3 flex-wrap">
-              {/* 15-second Auto-Change Visual Indicator */}
-              <div 
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-guardian-surface border border-guardian-border-tint text-[11px] font-mono text-guardian-plum-muted"
-                title={proofPaused ? "Auto-play paused on hover" : "Auto-advancing every 15s"}
-              >
-                <Clock className="w-3 h-3 text-guardian-purple" />
-                <div className="w-12 h-1 bg-guardian-border-tint rounded-full overflow-hidden">
-                  <motion.div
-                    key={`data-proof-timer-${activeProofIdx}-${proofPaused}`}
-                    initial={{ width: '0%' }}
-                    animate={{ width: proofPaused ? '0%' : '100%' }}
-                    transition={{ duration: proofPaused ? 0 : 15, ease: 'linear' }}
-                    className="h-full bg-guardian-purple rounded-full"
-                  />
-                </div>
-                <span>15s</span>
-              </div>
-
-              {/* Prev / Next Chevrons & Counter */}
-              <div className="inline-flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setActiveProofIdx((prev) => (prev > 0 ? prev - 1 : uiShowcase.length - 1))}
-                  aria-label="Previous interface"
-                  className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <span className="text-xs font-mono font-bold text-guardian-plum-muted px-1">
-                  {activeProofIdx + 1}/{uiShowcase.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setActiveProofIdx((prev) => (prev < uiShowcase.length - 1 ? prev + 1 : 0))}
-                  aria-label="Next interface"
-                  className="w-8 h-8 rounded-xl bg-guardian-surface border border-guardian-border-tint hover:border-guardian-purple text-guardian-plum hover:text-guardian-purple flex items-center justify-center transition-all shadow-2xs cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Top Segmented Tab Switcher Pills */}
-          <div className="mb-8 overflow-x-auto pb-2 scrollbar-none">
-            <div className="inline-flex items-center p-1.5 rounded-2xl bg-guardian-surface border border-guardian-border-tint gap-1.5 shadow-2xs min-w-full sm:min-w-0">
-              {uiShowcase.map((item, idx) => (
-                <button
-                  type="button"
-                  key={item.id}
-                  onClick={() => setActiveProofIdx(idx)}
-                  className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer whitespace-nowrap flex items-center gap-2 ${
-                    activeProofIdx === idx
-                      ? 'bg-guardian-purple text-white shadow-xs'
-                      : 'text-guardian-plum hover:text-guardian-dark hover:bg-white'
-                  }`}
-                >
-                  <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
-                    activeProofIdx === idx ? 'bg-white/20 text-white' : 'bg-gray-100 text-guardian-plum-muted'
-                  }`}>
-                    0{idx + 1}
-                  </span>
-                  <span>{item.title}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Active Carousel Slide Content */}
-          <AnimatePresence mode="wait">
-            {(() => {
-              const current = uiShowcase[activeProofIdx] || uiShowcase[0];
-              return (
-                <motion.div
-                  key={current.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.25 }}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
-                >
-                  {/* Left Narrative Detail Card */}
-                  <div className="lg:col-span-5">
-                    <div className="p-6 sm:p-8 rounded-3xl bg-guardian-surface border border-guardian-border-soft shadow-sm">
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="text-xs font-mono font-bold text-guardian-purple uppercase tracking-wider px-2.5 py-1 rounded-lg bg-guardian-purple/10 border border-guardian-purple/20">
-                          {current.badge}
-                        </span>
-                        <span className="text-[11px] font-mono text-guardian-plum-muted">
-                          Interface 0{activeProofIdx + 1} of 0{uiShowcase.length}
-                        </span>
-                      </div>
-
-                      <h3 className="text-2xl sm:text-3xl font-extrabold text-guardian-dark tracking-tight mb-2 leading-tight">
-                        {current.title}
-                      </h3>
-
-                      <p className="text-xs sm:text-sm font-semibold text-guardian-purple mb-4">
-                        {current.subtitle}
-                      </p>
-
-                      <p className="text-xs sm:text-sm text-guardian-plum leading-relaxed mb-6 font-normal">
-                        {current.desc}
-                      </p>
-
-                      <div className="pt-4 border-t border-guardian-border-soft">
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-guardian-plum-muted block mb-2.5">
-                          Key Functional Highlights:
-                        </span>
-                        <div className="flex flex-wrap gap-2">
-                          {current.highlights.map((h, i) => (
-                            <span 
-                              key={i}
-                              className="text-xs font-semibold px-3 py-1 rounded-full bg-white text-guardian-dark border border-guardian-border-tint shadow-2xs flex items-center gap-1.5"
-                            >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-guardian-coral" />
-                              <span>{h}</span>
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="mt-6 pt-4 border-t border-guardian-border-soft flex items-center justify-between">
-                        <Link
-                          to={current.path || '/company?intent=demo#contact'}
-                          className="inline-flex items-center gap-2 text-xs font-bold text-guardian-purple hover:text-guardian-violet transition-colors"
-                        >
-                          <span>Explore capability details</span>
-                          <ArrowRight className="w-3.5 h-3.5 text-guardian-coral" />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Right Application Window Mockup */}
-                  <div className="lg:col-span-7">
-                    <div className="relative rounded-2xl bg-guardian-dark p-3.5 border border-[#2e1065] shadow-2xl overflow-hidden">
-                      {/* Application Window Top Bar */}
-                      <div className="flex items-center justify-between px-3 py-2 bg-[#120b24] rounded-xl border-b border-white/10 mb-3">
-                        <div className="flex items-center gap-2">
-                          <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80 inline-block" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-purple-400 inline-block" />
-                          <span className="text-[11px] text-purple-200 font-mono ml-2 font-semibold truncate max-w-[200px] sm:max-w-none">
-                            {current.subtitle}
-                          </span>
-                        </div>
-                        <span className="text-[10px] font-mono px-2.5 py-0.5 rounded bg-guardian-purple text-white font-medium">
-                          Verified Application UI
-                        </span>
-                      </div>
-
-                      {/* Genuine Product Image Viewport */}
-                      <div className="relative rounded-lg overflow-hidden bg-white border border-guardian-border-soft shadow-inner">
-                        <img 
-                          src={current.image}
-                          alt={`${current.title} Platform Interface Demonstration`}
-                          className="w-full h-auto object-contain max-h-[480px] block"
-                        />
-                      </div>
-                    </div>
-
-                    <p className="text-[11px] text-guardian-plum-muted text-center mt-3 italic">
-                      *Illustrative sample demonstration data. Module records and metrics are for demonstration purposes only.
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })()}
-          </AnimatePresence>
-
-        </div>
-      </section>
+      <ProofShowcase
+        id="proof"
+        eyebrow="INTEROPERABILITY PROOF"
+        headingPrefix="Enterprise connectors processing"
+        headingAccent="millions of records daily."
+        intro="Discover how Guardian’s Data & Integration connectors surface real-time events and longitudinal patient records in live clinical interfaces:"
+        items={uiShowcase}
+        activeIndex={activeProofIdx}
+        onIndexChange={setActiveProofIdx}
+        isPaused={proofPaused}
+        onPauseChange={setProofPaused}
+        timerKeyPrefix="data-proof-timer"
+        ctaLabel="Explore capability details"
+        disclaimerAlign="center"
+      />
 
 
       {/* SECTION 11: #contact (FINAL EXECUTIVE CTA) */}

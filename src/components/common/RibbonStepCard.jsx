@@ -48,10 +48,11 @@ export default function RibbonStepCard({
       transition={{ duration: 0.5, ease: 'easeOut', delay: animationDelay }}
       className={`relative group transition-all duration-300 hover:-translate-y-1 h-full flex flex-col ${className}`}
     >
-      {/* LAYER 3: RIBBON SHADOW TRIANGLE SHAPE (BACK LAYER - z-0) — Tucked behind both the card and the ribbon overhang. */}
+      {/* LAYER 3: RIBBON SHADOW TRIANGLE SHAPE (BACK LAYER - z-0) — Tucked behind both the card and the ribbon overhang on sm+ */}
       <svg 
-        className="absolute -right-[16px] top-[48px] w-[18px] h-[18px] z-0 pointer-events-none filter drop-shadow-[1px_2px_3px_rgba(0,0,0,0.3)]" 
+        className="hidden sm:block absolute -right-[16px] top-[48px] w-[18px] h-[18px] z-0 pointer-events-none filter drop-shadow-[1px_2px_3px_rgba(0,0,0,0.3)]" 
         viewBox="0 0 18 18"
+        aria-hidden="true"
       >
         <polygon points="0,0 18,0 0,18" fill={foldColor} />
       </svg>
@@ -69,8 +70,8 @@ export default function RibbonStepCard({
               </div>
             </div>
 
-            {/* Main Horizontal Ribbon Bar with Square Right Edge Overhang */}
-            <div className={`flex-1 h-[34px] ${ribbonBg} -ml-5 pl-5 pr-2 flex items-center justify-center text-white z-30 -mr-[16px] rounded-none shadow-[0_4px_8px_rgba(0,0,0,0.16)]`}>
+            {/* Main Horizontal Ribbon Bar (flush on mobile, overhanging right edge on sm+) */}
+            <div className={`flex-1 h-[34px] ${ribbonBg} -ml-5 pl-5 pr-3 sm:pr-2 flex items-center justify-center text-white z-30 mr-0 sm:-mr-[16px] rounded-r-lg sm:rounded-none shadow-[0_4px_8px_rgba(0,0,0,0.16)]`}>
               <span className="text-[9px] sm:text-[10px] font-semibold tracking-[0.08em] sm:tracking-[0.12em] uppercase text-white font-sans text-center truncate">
                 {label}
               </span>
