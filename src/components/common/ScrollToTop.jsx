@@ -65,7 +65,6 @@ export default function ScrollToTop() {
         'expertise': 'Demonstrated Platform Capabilities | Guardian Health Service',
         default: 'Knowledge & Resource Hub | Guardian Health Service',
       },
-      '/why-guardian': 'Why Guardian | Healthcare Intelligence Platform',
     };
 
     const cleanPath = pathname.replace(/\/$/, '') || '/';
@@ -89,7 +88,11 @@ export default function ScrollToTop() {
 
   // 1. Handle route and hash changes with sticky-header offset
   useEffect(() => {
+    const cleanPath = pathname.replace(/\/$/, '') || '/';
+    const pageHandlesHash = ['/platform', '/solutions', '/intelligence', '/data-integration', '/resources'].includes(cleanPath);
+
     if (hash) {
+      if (pageHandlesHash) return;
       const targetId = hash.replace('#', '');
       if (!scrollToSection(targetId)) {
         const timer = setTimeout(() => scrollToSection(targetId), 100);

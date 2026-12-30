@@ -1,7 +1,7 @@
 /**
  * GUARDIAN PRODUCT PROFILE 6.0 — COMPLETE FEATURE INVENTORY
  * Source of Truth: Product Profile 5AUG2026 colored.pdf (Pages 1–9)
- * 17 Categories, 241 Granular Capabilities
+ * 17 Categories, 252 Granular Capabilities
  */
 
 export const productFeatureCategories = [

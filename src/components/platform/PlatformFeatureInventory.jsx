@@ -1,4 +1,5 @@
 import React, { useState, useId } from 'react';
+import { useSearchParams, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Layers, 
@@ -7,25 +8,55 @@ import {
   FileText, 
   SlidersHorizontal
 } from 'lucide-react';
-import { productFeatureCategories, totalCategoriesCount } from '../../data/productFeatures';
+import {
+  productFeatureCategories,
+  totalCategoriesCount,
+  totalFeaturesCount,
+} from '../../data/productFeatures';
 
 export default function PlatformFeatureInventory() {
+  const [searchParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
   const [activeCategoryId, setActiveCategoryId] = useState(productFeatureCategories[0].id);
-  const [searchQuery, setSearchQuery] = useState('');
+  const searchQuery = searchParams.get('q') || '';
   const tabsListId = useId();
+
+  const updateSearchQuery = (value) => {
+    const next = new URLSearchParams(searchParams);
+    if (value) {
+      next.set('q', value);
+    } else {
+      next.delete('q');
+    }
+    const nextSearch = next.toString();
+    navigate(
+      {
+        pathname: location.pathname,
+        search: nextSearch ? `?${nextSearch}` : '',
+        hash: location.hash,
+      },
+      { replace: true }
+    );
+  };
 
   const activeCategory = productFeatureCategories.find(c => c.id === activeCategoryId) || productFeatureCategories[0];
 
-  // Optional live search filter across all 241 features
-  const isSearching = searchQuery.trim().length > 0;
+  // Live search filter across all platform features
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const isSearching = normalizedQuery.length > 0;
   
   const searchResults = isSearching
     ? productFeatureCategories.flatMap(category =>
         category.features
-          .filter(feature => feature.toLowerCase().includes(searchQuery.toLowerCase()))
+          .filter(feature => feature.toLowerCase().includes(normalizedQuery))
           .map(feature => ({ feature, categoryName: category.name, categoryId: category.id, page: category.page }))
       )
     : [];
+
+  const handleClearSearch = () => {
+    updateSearchQuery('');
+  };
 
   return (
     <section 
@@ -56,7 +87,7 @@ export default function PlatformFeatureInventory() {
           <p className="text-base sm:text-lg text-guardian-plum leading-relaxed">
             A comprehensive, granular directory of Guardian’s enterprise capabilities—spanning 
             {' '}<span className="font-semibold text-guardian-purple">{totalCategoriesCount} core modules</span> and{' '}
-            <span className="font-semibold text-guardian-dark">approved platform capabilities</span> engineered for Value-Based Care excellence.
+            <span className="font-semibold text-guardian-dark">{totalFeaturesCount} approved platform capabilities</span> engineered for Value-Based Care excellence.
           </p>
         </div>
 
@@ -67,7 +98,7 @@ export default function PlatformFeatureInventory() {
             <input 
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => updateSearchQuery(e.target.value)}
               placeholder="Search platform capabilities (e.g., CCLF, HCC, Telemedicine, MIPS, ADT)..."
               className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm text-guardian-dark placeholder-[#8d889e] bg-transparent focus:outline-none"
               aria-label="Filter features"
@@ -75,8 +106,8 @@ export default function PlatformFeatureInventory() {
             {isSearching && (
               <button 
                 type="button"
-                onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-guardian-muted hover:text-guardian-dark px-1.5 py-0.5 rounded bg-guardian-purple-soft"
+                onClick={handleClearSearch}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-guardian-muted hover:text-guardian-dark px-2.5 py-1.5 rounded-lg bg-guardian-purple-soft cursor-pointer"
                 aria-label="Clear search query"
               >
                 Clear
@@ -85,7 +116,7 @@ export default function PlatformFeatureInventory() {
           </div>
           <div className="flex items-center gap-2 px-3 py-1 bg-guardian-surface rounded-xl text-xs font-mono text-guardian-purple shrink-0 border border-[#ede7f6]">
             <SlidersHorizontal className="w-3.5 h-3.5" />
-            <span>{isSearching ? `${searchResults.length} matches found` : `Platform Capability Directory`}</span>
+            <span>{isSearching ? `${searchResults.length} matches found` : `${totalFeaturesCount} Platform Capabilities`}</span>
           </div>
         </div>
 

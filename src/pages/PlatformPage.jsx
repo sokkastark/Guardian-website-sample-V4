@@ -425,9 +425,9 @@ export default function PlatformPage() {
         className="py-16 sm:py-24 bg-white border-b border-guardian-border-soft scroll-mt-24 relative"
       >
         {/* Invisible anchor target points for header dropdown links */}
-        <div id="population-health" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
-        <div id="patient-360" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
-        <div id="risk-stratification" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
+        <div id="population-health" className="absolute top-0 left-0 pointer-events-none" />
+        <div id="patient-360" className="absolute top-0 left-0 pointer-events-none" />
+        <div id="risk-stratification" className="absolute top-0 left-0 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -765,9 +765,9 @@ export default function PlatformPage() {
         className="py-16 sm:py-24 bg-guardian-surface border-b border-guardian-border-soft scroll-mt-24 relative"
       >
         {/* Invisible anchor target points for header dropdown links */}
-        <div id="risk-adjustment" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
-        <div id="quality-care-gaps" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
-        <div id="care-management" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
+        <div id="risk-adjustment" className="absolute top-0 left-0 pointer-events-none" />
+        <div id="quality-care-gaps" className="absolute top-0 left-0 pointer-events-none" />
+        <div id="care-management" className="absolute top-0 left-0 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -1092,9 +1092,9 @@ export default function PlatformPage() {
         className="py-16 sm:py-24 bg-white border-b border-guardian-border-soft scroll-mt-24 relative"
       >
         {/* Invisible anchor target points for header dropdown links */}
-        <div id="transitions-of-care" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
-        <div id="referral-management" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
-        <div id="patient-engagement" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
+        <div id="transitions-of-care" className="absolute top-0 left-0 pointer-events-none" />
+        <div id="referral-management" className="absolute top-0 left-0 pointer-events-none" />
+        <div id="patient-engagement" className="absolute top-0 left-0 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -1439,8 +1439,8 @@ export default function PlatformPage() {
         className="py-16 sm:py-24 bg-guardian-surface border-b border-guardian-border-soft scroll-mt-24 relative"
       >
         {/* Invisible anchor target points for header dropdown links */}
-        <div id="telemedicine" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
-        <div id="analytics" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
+        <div id="telemedicine" className="absolute top-0 left-0 pointer-events-none" />
+        <div id="analytics" className="absolute top-0 left-0 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -1699,7 +1699,7 @@ export default function PlatformPage() {
         </div>
       </section>
 
-      {/* SECTION 5: COMPLETE FEATURE INVENTORY DIRECTORY — Searchable Directory across 17 categories / 241 features */}
+      {/* SECTION 5: COMPLETE FEATURE INVENTORY DIRECTORY — Searchable Directory across 17 categories / 252 features */}
       <section className="py-16 sm:py-24 bg-white border-b border-guardian-border-soft scroll-mt-24">
         <PlatformFeatureInventory />
       </section>

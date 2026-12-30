@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ShieldCheck, 
@@ -172,6 +172,7 @@ export default function SecurityTrustCarousel() {
   const [direction, setDirection] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const carouselRef = useRef(null);
 
   const currentSlide = securitySlides[currentIndex];
   const Icon = currentSlide.icon;
@@ -203,17 +204,20 @@ export default function SecurityTrustCarousel() {
     return () => clearInterval(timer);
   }, [isPaused, isHovered, currentIndex]);
 
-  // Keyboard navigation support
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'ArrowRight') {
-        nextSlide();
-      } else if (e.key === 'ArrowLeft') {
-        prevSlide();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+  // Scoped keyboard navigation (only when focus is within carousel, never in inputs/modals)
+  const handleContainerKeyDown = useCallback((e) => {
+    const tag = e.target?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) {
+      return;
+    }
+    if (e.target?.closest?.('[role="dialog"]')) {
+      return;
+    }
+    if (e.key === 'ArrowRight') {
+      nextSlide();
+    } else if (e.key === 'ArrowLeft') {
+      prevSlide();
+    }
   }, [nextSlide, prevSlide]);
 
   const slideVariants = {
@@ -240,7 +244,12 @@ export default function SecurityTrustCarousel() {
   };
 
   return (
-    <div className="w-full">
+    <div
+      ref={carouselRef}
+      onKeyDown={handleContainerKeyDown}
+      tabIndex={-1}
+      className="w-full focus:outline-none"
+    >
       {/* Top Slide Tabs Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-guardian-border-soft">
         <div className="flex flex-wrap items-center gap-2">

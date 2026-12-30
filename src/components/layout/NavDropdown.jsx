@@ -9,6 +9,7 @@ export default function NavDropdown({ item, isScrolled, currentPath }) {
   const [isOpen, setIsOpen] = useState(false);
   const timeoutRef = useRef(null);
   const dropdownRef = useRef(null);
+  const lastPointerTypeRef = useRef('mouse');
 
   const parentActive = isParentActive(currentPath, item);
 
@@ -23,11 +24,33 @@ export default function NavDropdown({ item, isScrolled, currentPath }) {
     }, 150);
   };
 
+  const handleFocus = () => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    setIsOpen(true);
+  };
+
+  const handleBlur = (e) => {
+    if (!dropdownRef.current?.contains(e.relatedTarget)) {
+      setIsOpen(false);
+    }
+  };
+
   const handleKeyDown = (e) => {
     if (e.key === 'Escape') {
       setIsOpen(false);
     }
   };
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleOutsidePointer = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', handleOutsidePointer);
+    return () => document.removeEventListener('pointerdown', handleOutsidePointer);
+  }, [isOpen]);
 
   useEffect(() => {
     return () => {
@@ -41,17 +64,28 @@ export default function NavDropdown({ item, isScrolled, currentPath }) {
       className="relative"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
       onKeyDown={handleKeyDown}
     >
       {/* Top-Level Link */}
       <Link
         to={item.path}
+        onPointerDown={(e) => {
+          lastPointerTypeRef.current = e.pointerType || 'mouse';
+        }}
         onClick={(e) => {
+          // On touch-capable laptops, first tap opens the dropdown instead of navigating away
+          if (item.children && lastPointerTypeRef.current === 'touch' && !isOpen) {
+            e.preventDefault();
+            setIsOpen(true);
+            return;
+          }
           setIsOpen(false);
           handleInPageLinkClick(e, window.location.pathname, window.location.hash, item.path, { delay: 50 });
         }}
         aria-haspopup={item.children ? 'true' : 'false'}
-        aria-expanded={isOpen}
+        aria-expanded={item.children ? isOpen : undefined}
         className={`group inline-flex items-center gap-1 px-3 py-1.5 text-xs xl:text-sm font-medium rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-guardian-purple ${
           parentActive
             ? isScrolled
@@ -84,7 +118,7 @@ export default function NavDropdown({ item, isScrolled, currentPath }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
-            className="absolute top-full left-0 mt-2 w-72 max-h-[80vh] overflow-y-auto rounded-2xl bg-white/95 backdrop-blur-xl border border-guardian-border shadow-xl shadow-guardian-dark/10 p-2 z-50"
+            className="absolute top-full left-0 mt-2 w-72 max-h-[80vh] overflow-y-auto scrollbar-thin rounded-2xl bg-white/95 backdrop-blur-xl border border-guardian-border shadow-xl shadow-guardian-dark/10 p-2 z-50"
           >
             <div className="flex flex-col gap-0.5">
               {item.children.map((child) => {
@@ -92,53 +126,28 @@ export default function NavDropdown({ item, isScrolled, currentPath }) {
                 const isOverview = child.path === item.path;
 
                 return (
-                  <React.Fragment key={child.path + child.label}>
-                    <Link
-                      to={child.path}
-                      onClick={(e) => {
-                        setIsOpen(false);
-                        handleInPageLinkClick(e, window.location.pathname, window.location.hash, child.path, { delay: 50 });
-                      }}
-                      className={`flex items-center justify-between px-3 py-1.5 rounded-xl text-xs xl:text-sm font-medium transition-all ${
-                        childActive
-                          ? 'bg-guardian-purple-soft text-guardian-purple font-semibold'
-                          : isOverview
-                          ? 'text-guardian-dark hover:bg-guardian-bg-soft hover:text-guardian-purple font-medium border-b border-guardian-border/60 mb-1 pb-2'
-                          : 'text-guardian-body hover:bg-guardian-bg-soft hover:text-guardian-purple'
-                      }`}
-                    >
-                      <span>{child.label}</span>
-                      {isOverview && (
-                        <span className="text-[10px] uppercase font-mono tracking-wider text-guardian-gray bg-white px-1.5 py-0.5 rounded border border-guardian-border">
-                          Landing
-                        </span>
-                      )}
-                    </Link>
-
-                    {/* Subchildren (e.g. Patient 360 / PMC) */}
-                    {child.subchildren && (
-                      <div className="pl-4 pr-1 py-0.5 flex flex-col gap-0.5">
-                        {child.subchildren.map((sub) => {
-                          const subActive = isChildActive(currentPath, sub.path);
-                          return (
-                            <Link
-                              key={sub.path + sub.label}
-                              to={sub.path}
-                              onClick={() => setIsOpen(false)}
-                              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
-                                subActive
-                                  ? 'bg-guardian-purple-soft text-guardian-purple font-semibold'
-                                  : 'text-guardian-muted hover:text-guardian-purple hover:bg-guardian-bg-soft'
-                              }`}
-                            >
-                              <span className="text-guardian-gray">↳</span>
-                              <span>{sub.label}</span>
-                            </Link>
-                          );
-                        })}
-                      </div>
+                  <Link
+                    key={child.path + child.label}
+                    to={child.path}
+                    onClick={(e) => {
+                      setIsOpen(false);
+                      handleInPageLinkClick(e, window.location.pathname, window.location.hash, child.path, { delay: 50 });
+                    }}
+                    className={`flex items-center justify-between px-3 py-1.5 rounded-xl text-xs xl:text-sm font-medium transition-all ${
+                      childActive
+                        ? 'bg-guardian-purple-soft text-guardian-purple font-semibold'
+                        : isOverview
+                        ? 'text-guardian-dark hover:bg-guardian-bg-soft hover:text-guardian-purple font-medium border-b border-guardian-border/60 mb-1 pb-2'
+                        : 'text-guardian-body hover:bg-guardian-bg-soft hover:text-guardian-purple'
+                    }`}
+                  >
+                    <span>{child.label}</span>
+                    {isOverview && (
+                      <span className="text-[10px] uppercase font-mono tracking-wider text-guardian-gray bg-white px-1.5 py-0.5 rounded border border-guardian-border">
+                        Landing
+                      </span>
                     )}
-                  </React.Fragment>
+                  </Link>
                 );
               })}
             </div>

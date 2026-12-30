@@ -316,8 +316,8 @@ export default function SolutionsPage() {
         className="py-16 sm:py-24 bg-white border-b border-guardian-border-soft scroll-mt-24 relative"
       >
         {/* Invisible anchor target points for header dropdown links */}
-        <div id="aco-vbc" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
-        <div id="health-plans" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
+        <div id="aco-vbc" className="absolute top-0 left-0 pointer-events-none" />
+        <div id="health-plans" className="absolute top-0 left-0 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
@@ -589,8 +589,8 @@ export default function SolutionsPage() {
         className="py-16 sm:py-24 bg-guardian-surface border-b border-guardian-border-soft scroll-mt-24 relative"
       >
         {/* Invisible anchor target points for header dropdown links */}
-        <div id="cin-providers" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
-        <div id="care-teams" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
+        <div id="cin-providers" className="absolute top-0 left-0 pointer-events-none" />
+        <div id="care-teams" className="absolute top-0 left-0 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           

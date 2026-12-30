@@ -320,9 +320,9 @@ export default function DataIntegrationOverviewPage() {
         className="py-20 sm:py-28 bg-white border-b border-guardian-border-soft scroll-mt-24 relative"
       >
         {/* Invisible anchor target points for header dropdown links */}
-        <div id="clinical" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
-        <div id="claims" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
-        <div id="hie-adt" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
+        <div id="clinical" className="absolute top-0 left-0 pointer-events-none" />
+        <div id="claims" className="absolute top-0 left-0 pointer-events-none" />
+        <div id="hie-adt" className="absolute top-0 left-0 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
@@ -660,9 +660,9 @@ export default function DataIntegrationOverviewPage() {
         className="py-20 sm:py-28 bg-guardian-surface border-b border-guardian-border-soft scroll-mt-24 relative"
       >
         {/* Invisible anchor target points for header dropdown links */}
-        <div id="labs-pharmacy" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
-        <div id="data-foundation" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
-        <div id="apis-mobile" className="absolute top-0 left-0 -mt-24 pointer-events-none" />
+        <div id="labs-pharmacy" className="absolute top-0 left-0 pointer-events-none" />
+        <div id="data-foundation" className="absolute top-0 left-0 pointer-events-none" />
+        <div id="apis-mobile" className="absolute top-0 left-0 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
@@ -1078,7 +1078,7 @@ export default function DataIntegrationOverviewPage() {
                   <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
                     activeProofIdx === idx ? 'bg-white/20 text-white' : 'bg-gray-100 text-guardian-plum-muted'
                   }`}>
-                    0${idx + 1}
+                    0{idx + 1}
                   </span>
                   <span>{item.title}</span>
                 </button>
@@ -1107,7 +1107,7 @@ export default function DataIntegrationOverviewPage() {
                           {current.badge}
                         </span>
                         <span className="text-[11px] font-mono text-guardian-plum-muted">
-                          Interface 0${activeProofIdx + 1} of 0${uiShowcase.length}
+                          Interface 0{activeProofIdx + 1} of 0{uiShowcase.length}
                         </span>
                       </div>
 

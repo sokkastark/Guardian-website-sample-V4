@@ -345,7 +345,7 @@ export default function CompanyOverviewPage() {
               <span>CAREERS &amp; CULTURE</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-guardian-dark tracking-tight mb-3 leading-tight">
-              Building the future of <span className="text-transparent bg-clip-text bg-gradient-to-r from-guardian-purple via-guardian-amber to-guardian-coral inline-block whitespace-nowrap">technology-enabled care.</span>
+              Building the future of <span className="text-transparent bg-clip-text bg-gradient-to-r from-guardian-purple via-guardian-amber to-guardian-coral inline-block sm:whitespace-nowrap">technology-enabled care.</span>
             </h2>
             <p className="text-base text-guardian-plum leading-relaxed">
               Guardian brings together software engineers, risk coders, and healthcare leaders working together to turn complex health data into actionable patient care.
@@ -437,7 +437,7 @@ export default function CompanyOverviewPage() {
               <span>START A CONVERSATION</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-guardian-dark tracking-tight mb-3 leading-tight">
-              Connect with Guardian or <span className="text-transparent bg-clip-text bg-gradient-to-r from-guardian-purple via-guardian-indigo to-guardian-coral inline-block whitespace-nowrap">schedule a platform demo.</span>
+              Connect with Guardian or <span className="text-transparent bg-clip-text bg-gradient-to-r from-guardian-purple via-guardian-indigo to-guardian-coral inline-block sm:whitespace-nowrap">schedule a platform demo.</span>
             </h2>
             <p className="text-base text-guardian-plum leading-relaxed">
               Whether you are looking to connect clinical data, evaluate population health workflows, or request a tailored platform walkthrough, our team is ready to assist.

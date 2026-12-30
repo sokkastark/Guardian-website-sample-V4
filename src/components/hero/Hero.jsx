@@ -75,8 +75,8 @@ export default function Hero() {
 
             {/* Headline formatted into exactly two lines */}
             <h1 className="text-2xl sm:text-4xl lg:text-[40px] xl:text-[48px] font-bold text-white tracking-tight leading-[1.14] mb-3 sm:mb-4">
-              <span className="block text-white whitespace-nowrap">Healthcare data,</span>
-              <span className="block mt-0.5 sm:mt-1 whitespace-nowrap">
+              <span className="block text-white sm:whitespace-nowrap">Healthcare data,</span>
+              <span className="block mt-0.5 sm:mt-1 sm:whitespace-nowrap">
                 turned into <span className="text-[#a855f7]">action.</span>
               </span>
             </h1>
