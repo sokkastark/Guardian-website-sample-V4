@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useAutoRotate } from '../hooks/useAutoRotate';
-import { useHashScroll } from '../hooks/useHashNavigation';
+import { useHashScroll, useHashTab } from '../hooks/useHashNavigation';
 import { 
   Sparkles, 
   FileText, 
@@ -43,30 +43,28 @@ const SOLUTIONS_ALIAS_MAP = {
 };
 
 export default function SolutionsPage() {
-  const [solStage1Tab, setSolStage1Tab] = useState(0);
   const [solStage1Paused, setSolStage1Paused] = useState(false);
-  const [solStage2Tab, setSolStage2Tab] = useState(0);
   const [solStage2Paused, setSolStage2Paused] = useState(false);
   const [activeProofIdx, setActiveProofIdx] = useState(0);
   const [proofPaused, setProofPaused] = useState(false);
 
+  const hash = useHashScroll({ aliasMap: SOLUTIONS_ALIAS_MAP });
+  const [solStage1Tab, setSolStage1Tab] = useHashTab(hash, (raw) => {
+    const id = SOLUTIONS_ALIAS_MAP[raw] || raw;
+    if (id === 'aco-vbc') return 0;
+    if (id === 'health-plans') return 1;
+    return null;
+  });
+  const [solStage2Tab, setSolStage2Tab] = useHashTab(hash, (raw) => {
+    const id = SOLUTIONS_ALIAS_MAP[raw] || raw;
+    if (id === 'cin-providers') return 0;
+    if (id === 'care-teams') return 1;
+    return null;
+  });
+
   useAutoRotate(solStage1Paused, 2, setSolStage1Tab, 15000, solStage1Tab);
   useAutoRotate(solStage2Paused, 2, setSolStage2Tab, 15000, solStage2Tab);
   useAutoRotate(proofPaused, 4, setActiveProofIdx, 15000, activeProofIdx);
-
-  const hash = useHashScroll({ aliasMap: SOLUTIONS_ALIAS_MAP });
-  const [prevHash, setPrevHash] = useState('');
-  if (hash !== prevHash) {
-    setPrevHash(hash);
-    if (hash) {
-      const rawHash = hash.slice(1);
-      const targetId = SOLUTIONS_ALIAS_MAP[rawHash] || rawHash;
-      if (targetId === 'aco-vbc') setSolStage1Tab(0);
-      else if (targetId === 'health-plans') setSolStage1Tab(1);
-      else if (targetId === 'cin-providers') setSolStage2Tab(0);
-      else if (targetId === 'care-teams') setSolStage2Tab(1);
-    }
-  }
 
   // 5-Step Value Continuum Pathway
   const progressionSteps = [

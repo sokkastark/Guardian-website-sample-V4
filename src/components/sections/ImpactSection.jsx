@@ -50,7 +50,7 @@ export default function ImpactSection() {
   return (
     <section 
       id="experience" 
-      className="relative py-24 sm:py-28 lg:py-32 bg-[#090614] text-white overflow-hidden select-none"
+      className="relative py-24 sm:py-28 lg:py-32 bg-[#090614] text-white overflow-hidden"
     >
       {/* CINEMATIC CLINICIAN BACKGROUND PHOTOGRAPHY — Doctor looking up-right towards the future of healthcare */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">

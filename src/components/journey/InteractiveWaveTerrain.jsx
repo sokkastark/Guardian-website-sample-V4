@@ -203,6 +203,8 @@ export default function InteractiveWaveTerrain() {
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
+      role="presentation"
       className="absolute inset-0 w-full h-full pointer-events-none opacity-85"
     />
   );

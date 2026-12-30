@@ -120,7 +120,7 @@ export default function FallingDataPills() {
   ];
 
   return (
-    <div ref={containerRef} className="w-full select-none">
+    <div ref={containerRef} className="w-full">
       {/* Mobile clean wrapping chip strip (<md) — no overlap or scroll-blocking drag */}
       <div className="md:hidden flex flex-wrap justify-center gap-2 py-2 px-1">
         {pills.slice(0, 6).map((pill) => {
@@ -147,7 +147,7 @@ export default function FallingDataPills() {
       </div>
 
       {/* Tablet & Desktop falling interactive pill stage (md+) */}
-      <div className="hidden md:block relative w-full h-24 pointer-events-none">
+      <div className="hidden md:block relative w-full h-24 pointer-events-none select-none">
       {pills.map((pill, idx) => {
         const Icon = pill.icon;
         return (

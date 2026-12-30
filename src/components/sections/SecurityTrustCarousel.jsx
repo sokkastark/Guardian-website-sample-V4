@@ -252,19 +252,48 @@ export default function SecurityTrustCarousel() {
     >
       {/* Top Slide Tabs Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-guardian-border-soft">
-        <div className="flex flex-wrap items-center gap-2">
+        <div
+          role="tablist"
+          aria-label="Security and compliance topics"
+          className="flex flex-wrap items-center gap-2"
+          onKeyDown={(e) => {
+            if (e.key === 'Home') {
+              e.preventDefault();
+              goToSlide(0);
+              document.getElementById(`sec-tab-${securitySlides[0].id}`)?.focus();
+            } else if (e.key === 'End') {
+              e.preventDefault();
+              const lastIdx = securitySlides.length - 1;
+              goToSlide(lastIdx);
+              document.getElementById(`sec-tab-${securitySlides[lastIdx].id}`)?.focus();
+            } else if (e.key === 'ArrowRight') {
+              e.stopPropagation();
+              const nextIdx = (currentIndex + 1) % securitySlides.length;
+              goToSlide(nextIdx);
+              document.getElementById(`sec-tab-${securitySlides[nextIdx].id}`)?.focus();
+            } else if (e.key === 'ArrowLeft') {
+              e.stopPropagation();
+              const prevIdx = (currentIndex - 1 + securitySlides.length) % securitySlides.length;
+              goToSlide(prevIdx);
+              document.getElementById(`sec-tab-${securitySlides[prevIdx].id}`)?.focus();
+            }
+          }}
+        >
           {securitySlides.map((slide, idx) => (
             <button
               type="button"
               key={slide.id}
+              id={`sec-tab-${slide.id}`}
               onClick={() => goToSlide(idx)}
-              className={`relative overflow-hidden px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer flex items-center gap-1.5 ${
+              tabIndex={idx === currentIndex ? 0 : -1}
+              className={`relative overflow-hidden px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-guardian-purple ${
                 idx === currentIndex
                   ? 'bg-guardian-dark text-white shadow-sm'
                   : 'bg-guardian-surface text-guardian-plum hover:text-guardian-dark hover:bg-[#ede8f5] border border-[#e5deef]'
               }`}
               aria-label={`Go to slide ${idx + 1}: ${slide.tabTitle}`}
               aria-selected={idx === currentIndex}
+              aria-controls={`sec-panel-${slide.id}`}
               role="tab"
             >
               <span className="font-mono text-[10px] opacity-75">{slide.number}</span>
@@ -331,6 +360,10 @@ export default function SecurityTrustCarousel() {
         <AnimatePresence custom={direction} mode="wait">
           <motion.div
             key={currentIndex}
+            id={`sec-panel-${currentSlide.id}`}
+            role="tabpanel"
+            aria-labelledby={`sec-tab-${currentSlide.id}`}
+            tabIndex={0}
             custom={direction}
             variants={slideVariants}
             initial="enter"

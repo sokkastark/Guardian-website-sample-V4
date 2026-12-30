@@ -71,7 +71,7 @@ export default function GuardianJourney() {
   return (
     <section 
       id="journey" 
-      className="relative py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#120b24] via-[#1a1136] to-[#140b28] text-white overflow-hidden border-t border-purple-500/20 select-none"
+      className="relative py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#120b24] via-[#1a1136] to-[#140b28] text-white overflow-hidden border-t border-purple-500/20"
     >
       {/* LAYER 0: INTERACTIVE 3D DATA WAVE TERRAIN & GLOBAL SPOTLIGHT — Smooth, non-intrusive living backdrop responding everywhere */}
       <InteractiveWaveTerrain />

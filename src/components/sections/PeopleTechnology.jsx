@@ -72,7 +72,7 @@ export default function PeopleTechnology() {
   return (
     <section 
       id="people-tech" 
-      className="relative py-24 sm:py-28 lg:py-32 bg-[#0c0919] text-white overflow-hidden select-none"
+      className="relative py-24 sm:py-28 lg:py-32 bg-[#0c0919] text-white overflow-hidden"
     >
       {/* CINEMATIC CLINICIAN BACKGROUND PHOTOGRAPHY — Features high-resolution clinician with layered dark gradient overlay */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">

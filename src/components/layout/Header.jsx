@@ -143,7 +143,7 @@ export default function Header() {
             {/* Mobile & Tablet Minimal Controls (<1024px): Scrolled Page Chip + Search + Menu */}
             <div className="lg:hidden flex items-center gap-1 min-w-0">
               {mobilePageLabel && (
-                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-guardian-purple-soft/90 border border-guardian-purple/15 text-[11px] font-semibold text-guardian-purple truncate max-w-[128px] sm:max-w-[200px] mr-0.5">
+                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-guardian-purple-soft/90 border border-guardian-purple/15 text-xs font-semibold text-guardian-purple truncate max-w-[136px] sm:max-w-[200px] mr-0.5">
                   {mobilePageLabel}
                 </span>
               )}

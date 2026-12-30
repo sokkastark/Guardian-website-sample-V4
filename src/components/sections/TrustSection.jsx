@@ -32,7 +32,7 @@ export default function TrustSection() {
   ];
 
   return (
-    <div id="trust-root" className="select-none">
+    <div id="trust-root">
       {/* PART 1: TRUST & SECURITY FRAMEWORKS SECTION */}
       <section id="trust" className="relative py-24 sm:py-28 bg-guardian-surface text-guardian-dark overflow-hidden border-t border-[#ede7f6]">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">

@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useAutoRotate } from '../hooks/useAutoRotate';
-import { useHashScroll } from '../hooks/useHashNavigation';
+import { useHashScroll, useHashTab } from '../hooks/useHashNavigation';
 import {
   Layers,
   Database,
@@ -64,39 +64,41 @@ const PLATFORM_STAGE_MAP = Object.fromEntries(
 );
 
 export default function PlatformPage() {
-  const [stage1Tab, setStage1Tab] = useState(0);
-  const [stage2Tab, setStage2Tab] = useState(0);
-  const [stage3Tab, setStage3Tab] = useState(0);
-  const [stage4Tab, setStage4Tab] = useState(0);
   const [stage1Paused, setStage1Paused] = useState(false);
   const [stage2Paused, setStage2Paused] = useState(false);
   const [stage3Paused, setStage3Paused] = useState(false);
   const [stage4Paused, setStage4Paused] = useState(false);
   const [activePmcDomain, setActivePmcDomain] = useState('Care Gaps');
 
+  const hash = useHashScroll({ stageMap: PLATFORM_STAGE_MAP });
+  const [stage1Tab, setStage1Tab] = useHashTab(hash, (raw) => {
+    const info = PLATFORM_HASH_MAP[raw];
+    return info?.stageIdx === 1 ? info.tab : null;
+  });
+  const [stage2Tab, setStage2Tab] = useHashTab(hash, (raw) => {
+    const info = PLATFORM_HASH_MAP[raw];
+    return info?.stageIdx === 2 ? info.tab : null;
+  });
+  const [stage3Tab, setStage3Tab] = useHashTab(hash, (raw) => {
+    const info = PLATFORM_HASH_MAP[raw];
+    return info?.stageIdx === 3 ? info.tab : null;
+  });
+  const [stage4Tab, setStage4Tab] = useHashTab(hash, (raw) => {
+    const info = PLATFORM_HASH_MAP[raw];
+    return info?.stageIdx === 4 ? info.tab : null;
+  });
+
   useAutoRotate(stage1Paused, 3, setStage1Tab, 15000, stage1Tab);
   useAutoRotate(stage2Paused, 3, setStage2Tab, 15000, stage2Tab);
   useAutoRotate(stage3Paused, 3, setStage3Tab, 15000, stage3Tab);
   useAutoRotate(stage4Paused, 2, setStage4Tab, 15000, stage4Tab);
 
-  const hash = useHashScroll({ stageMap: PLATFORM_STAGE_MAP });
   const [lightboxMedia, setLightboxMedia] = useState(null);
   const lightboxTriggerRef = useRef(null);
   const openLightbox = (triggerEl, media) => {
     lightboxTriggerRef.current = triggerEl;
     setLightboxMedia(media);
   };
-  const [prevHash, setPrevHash] = useState('');
-  if (hash !== prevHash) {
-    setPrevHash(hash);
-    if (hash) {
-      const targetInfo = PLATFORM_HASH_MAP[hash.slice(1)];
-      if (targetInfo?.stageIdx === 1) setStage1Tab(targetInfo.tab);
-      else if (targetInfo?.stageIdx === 2) setStage2Tab(targetInfo.tab);
-      else if (targetInfo?.stageIdx === 3) setStage3Tab(targetInfo.tab);
-      else if (targetInfo?.stageIdx === 4) setStage4Tab(targetInfo.tab);
-    }
-  }
 
   // Six Value Pillars
   const sixPillars = [

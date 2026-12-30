@@ -54,7 +54,7 @@ export default function AudienceSwitcher() {
   return (
     <section 
       id="audiences" 
-      className="relative py-24 sm:py-28 lg:py-32 bg-[#080511] text-white overflow-hidden select-none"
+      className="relative py-24 sm:py-28 lg:py-32 bg-[#080511] text-white overflow-hidden"
     >
       {/* CINEMATIC CLINICIAN BACKGROUND PHOTOGRAPHY — Features Dr. with glasses examining digital tablet */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
@@ -110,11 +110,16 @@ export default function AudienceSwitcher() {
           </p>
 
           {/* Audience Switcher Toggle Pill */}
-          <div className="inline-flex items-center p-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xl shadow-lg">
+          <div
+            role="group"
+            aria-label="Audience perspective"
+            className="inline-flex items-center p-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xl shadow-lg"
+          >
             <button
               type="button"
               onClick={() => setActiveTab('providers')}
-              className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 ${
+              aria-pressed={activeTab === 'providers'}
+              className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                 activeTab === 'providers'
                   ? 'bg-gradient-to-r from-guardian-purple to-[#8b5cf6] text-white shadow-md'
                   : 'text-purple-200 hover:text-white'
@@ -127,7 +132,8 @@ export default function AudienceSwitcher() {
             <button
               type="button"
               onClick={() => setActiveTab('payers')}
-              className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 ${
+              aria-pressed={activeTab === 'payers'}
+              className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                 activeTab === 'payers'
                   ? 'bg-gradient-to-r from-guardian-purple to-[#8b5cf6] text-white shadow-md'
                   : 'text-purple-200 hover:text-white'

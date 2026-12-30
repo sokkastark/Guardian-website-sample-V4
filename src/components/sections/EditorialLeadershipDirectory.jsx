@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Users,
@@ -12,7 +12,7 @@ function TeamMemberCard({ member, onSelect, compactTitle = false }) {
   return (
     <button
       type="button"
-      onClick={() => onSelect(member)}
+      onClick={(e) => onSelect(member, e.currentTarget)}
       className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-guardian-teal/50 focus:outline-none focus:ring-2 focus:ring-guardian-teal transition-all cursor-pointer flex flex-col items-center text-center group w-full"
     >
       <div className="w-36 h-44 rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-2xs mb-4">
@@ -42,16 +42,29 @@ function TeamMemberCard({ member, onSelect, compactTitle = false }) {
       <p className="text-xs text-slate-500 mt-2 line-clamp-2 leading-relaxed">
         {member.tagline || member.domain}
       </p>
-      <span className="text-[11px] font-bold text-guardian-teal mt-3 group-hover:underline">
+      <span className="text-xs sm:text-[11px] font-bold text-guardian-teal mt-3 group-hover:underline">
         View Profile →
       </span>
     </button>
   );
 }
 
+const MODAL_FOCUSABLE_SELECTOR =
+  'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
+
 export default function EditorialLeadershipDirectory() {
   const [selectedMember, setSelectedMember] = useState(null);
   const [activeGroup, setActiveGroup] = useState('executive');
+  const modalRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const triggerRef = useRef(null);
+  const wasOpenRef = useRef(false);
+
+  const openMemberModal = (group, member, triggerEl) => {
+    triggerRef.current = triggerEl || null;
+    setActiveGroup(group);
+    setSelectedMember(member);
+  };
 
   const getMemberList = (group) => {
     if (group === 'executive') return executiveMembers;
@@ -64,17 +77,46 @@ export default function EditorialLeadershipDirectory() {
     ? currentList.findIndex(m => m.id === selectedMember.id) 
     : -1;
 
+  // Focus management & restoration
+  useEffect(() => {
+    if (selectedMember && !wasOpenRef.current) {
+      wasOpenRef.current = true;
+      const timer = setTimeout(() => closeBtnRef.current?.focus(), 30);
+      return () => clearTimeout(timer);
+    }
+
+    if (!selectedMember && wasOpenRef.current) {
+      wasOpenRef.current = false;
+      triggerRef.current?.focus();
+    }
+  }, [selectedMember]);
+
   useEffect(() => {
     if (!selectedMember) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
+        e.preventDefault();
         setSelectedMember(null);
       } else if (e.key === 'ArrowLeft') {
         setSelectedMember(currentList[(currentIndex - 1 + currentList.length) % currentList.length]);
       } else if (e.key === 'ArrowRight') {
         setSelectedMember(currentList[(currentIndex + 1) % currentList.length]);
+      } else if (e.key === 'Tab' && modalRef.current) {
+        const focusables = Array.from(
+          modalRef.current.querySelectorAll(MODAL_FOCUSABLE_SELECTOR)
+        ).filter((el) => el.offsetParent !== null);
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -182,10 +224,7 @@ export default function EditorialLeadershipDirectory() {
               <TeamMemberCard
                 key={member.id}
                 member={member}
-                onSelect={(selected) => {
-                  setActiveGroup('onsite');
-                  setSelectedMember(selected);
-                }}
+                onSelect={(selected, el) => openMemberModal('onsite', selected, el)}
               />
             ))}
           </div>
@@ -206,10 +245,7 @@ export default function EditorialLeadershipDirectory() {
                 key={member.id}
                 member={member}
                 compactTitle
-                onSelect={(selected) => {
-                  setActiveGroup('offshore');
-                  setSelectedMember(selected);
-                }}
+                onSelect={(selected, el) => openMemberModal('offshore', selected, el)}
               />
             ))}
           </div>
@@ -225,6 +261,7 @@ export default function EditorialLeadershipDirectory() {
             onClick={() => setSelectedMember(null)}
           >
             <motion.div
+              ref={modalRef}
               role="dialog"
               aria-modal="true"
               aria-label={selectedMember.name}
@@ -260,6 +297,7 @@ export default function EditorialLeadershipDirectory() {
                 </div>
 
                 <button
+                  ref={closeBtnRef}
                   type="button"
                   onClick={() => setSelectedMember(null)}
                   aria-label="Close profile dialog"

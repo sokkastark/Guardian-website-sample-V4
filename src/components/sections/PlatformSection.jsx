@@ -74,7 +74,7 @@ export default function PlatformSection() {
   return (
     <section 
       id="platform" 
-      className="relative py-20 sm:py-24 lg:py-28 bg-guardian-surface overflow-hidden border-t border-[#e8e4ef] select-none"
+      className="relative py-20 sm:py-24 lg:py-28 bg-guardian-surface overflow-hidden border-t border-[#e8e4ef]"
     >
       {/* Ambient Lighting Accents & Background Waves */}
       <div className="absolute inset-0 pointer-events-none">
@@ -322,7 +322,7 @@ export default function PlatformSection() {
                                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
                                     <div className="flex-1 min-w-0">
                                       <span className="font-bold text-guardian-dark block truncate">Diabetes Eye Exam</span>
-                                      <span className="text-rose-600 text-[9.5px] font-semibold">Overdue</span>
+                                      <span className="text-rose-600 text-xs sm:text-[9.5px] font-semibold">Overdue</span>
                                     </div>
                                   </div>
 
@@ -330,7 +330,7 @@ export default function PlatformSection() {
                                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
                                     <div className="flex-1 min-w-0">
                                       <span className="font-bold text-guardian-dark block truncate">Statin Therapy</span>
-                                      <span className="text-amber-700 text-[9.5px] font-semibold">Recommended</span>
+                                      <span className="text-amber-700 text-xs sm:text-[9.5px] font-semibold">Recommended</span>
                                     </div>
                                   </div>
                                 </div>
@@ -382,7 +382,7 @@ export default function PlatformSection() {
                                 360° View Active
                               </span>
                             </div>
-                            <p className="text-[11px] text-[#5e5873]">
+                            <p className="text-xs sm:text-[11px] text-[#5e5873]">
                               Synthesized 14 clinical encounters across Epic EHR, Cerner EHR, and Quest Lab feeds into unified longitudinal timeline.
                             </p>
                           </div>
@@ -424,7 +424,7 @@ export default function PlatformSection() {
                                   <AlertCircle className="w-4 h-4 text-rose-500" />
                                   <div>
                                     <span className="font-bold text-guardian-dark block text-xs">Diabetic Retinal Eye Exam</span>
-                                    <span className="text-[10px] text-rose-600">Overdue by 42 days • Patient SMS sent</span>
+                                    <span className="text-xs sm:text-[10px] text-rose-600">Overdue by 42 days • Patient SMS sent</span>
                                   </div>
                                 </div>
                                 <span className="text-[10px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded">Action Required</span>
@@ -435,7 +435,7 @@ export default function PlatformSection() {
                                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                                   <div>
                                     <span className="font-bold text-guardian-dark block text-xs">Kidney Health Evaluation</span>
-                                    <span className="text-[10px] text-emerald-700">Completed (Sep 28) • eGFR & uACR verified</span>
+                                    <span className="text-xs sm:text-[10px] text-emerald-700">Completed (Sep 28) • eGFR & uACR verified</span>
                                   </div>
                                 </div>
                                 <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">Closed</span>
@@ -461,7 +461,7 @@ export default function PlatformSection() {
                             <div className="p-3 rounded-xl bg-guardian-surface border border-guardian-border-muted flex flex-wrap items-center justify-between gap-2">
                               <div className="min-w-0">
                                 <span className="font-bold text-guardian-dark block text-xs">HCC 19: Diabetes w/ Chronic Complications</span>
-                                <span className="text-[10px] text-guardian-muted">Lab A1C 8.7 &amp; Neuropathy prescription evidence</span>
+                                <span className="text-xs sm:text-[10px] text-guardian-muted">Lab A1C 8.7 &amp; Neuropathy prescription evidence</span>
                               </div>
                               <button
                                 type="button"
@@ -479,7 +479,7 @@ export default function PlatformSection() {
                             <div className="p-3 rounded-xl bg-white border border-guardian-border-muted flex items-center justify-between">
                               <div>
                                 <span className="font-bold text-guardian-dark block text-xs">HCC 85: Congestive Heart Failure</span>
-                                <span className="text-[10px] text-emerald-700 font-semibold">Documented &amp; Confirmed (Oct 14)</span>
+                                <span className="text-xs sm:text-[10px] text-emerald-700 font-semibold">Documented &amp; Confirmed (Oct 14)</span>
                               </div>
                               <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
                                 Synchronized
@@ -501,7 +501,7 @@ export default function PlatformSection() {
                                 Protocol Live
                               </span>
                             </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-[11px]">
                               <div className="p-2.5 rounded-xl bg-guardian-surface border border-guardian-border-muted">
                                 <span className="text-[10px] text-[#8a849b] block font-mono">PRIMARY CARE PROVIDER</span>
                                 <span className="font-bold text-guardian-dark">Dr. Robert Chen</span>
@@ -522,14 +522,14 @@ export default function PlatformSection() {
                             <Clock className="w-4 h-4 text-guardian-purple shrink-0 mt-0.5" />
                             <div>
                               <span className="font-bold text-guardian-dark block">Oct 28: ED Discharge ADT Alert</span>
-                              <span className="text-[11px] text-guardian-muted">Winter Park Hospital • ADT feed ingested &amp; assigned to Care Manager</span>
+                              <span className="text-xs sm:text-[11px] text-guardian-muted">Winter Park Hospital • ADT feed ingested &amp; assigned to Care Manager</span>
                             </div>
                           </div>
                           <div className="flex items-start gap-3 p-3 rounded-xl bg-white border border-guardian-border-muted">
                             <Clock className="w-4 h-4 text-guardian-purple shrink-0 mt-0.5" />
                             <div>
                               <span className="font-bold text-guardian-dark block">Oct 14: Annual Wellness Visit Claim</span>
-                              <span className="text-[11px] text-guardian-muted">Dr. Robert Chen • EDI 837 claim processed &amp; merged</span>
+                              <span className="text-xs sm:text-[11px] text-guardian-muted">Dr. Robert Chen • EDI 837 claim processed &amp; merged</span>
                             </div>
                           </div>
                         </div>

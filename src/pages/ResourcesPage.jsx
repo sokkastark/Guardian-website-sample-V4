@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useAutoRotate } from '../hooks/useAutoRotate';
-import { useHashScroll } from '../hooks/useHashNavigation';
+import { useHashScroll, useHashTab } from '../hooks/useHashNavigation';
 import { 
   BookOpen, 
   ArrowRight, 
@@ -22,21 +22,16 @@ import {
 } from 'lucide-react';
 
 export default function ResourcesPage() {
-  const [activeCategory, setActiveCategory] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
   const hash = useHashScroll({ fallbackId: 'expertise', delay: 120 });
-  const [prevHash, setPrevHash] = useState('');
-  if (hash !== prevHash) {
-    setPrevHash(hash);
-    if (hash) {
-      const targetId = hash.slice(1);
-      if (targetId === 'applications') setActiveCategory(0);
-      else if (targetId === 'technical-insights') setActiveCategory(1);
-      else if (targetId === 'capabilities') setActiveCategory(2);
-    }
-  }
+  const [activeCategory, setActiveCategory] = useHashTab(hash, (raw) => {
+    if (raw === 'applications') return 0;
+    if (raw === 'technical-insights') return 1;
+    if (raw === 'capabilities') return 2;
+    return null;
+  });
 
   const categories = [
     {
@@ -169,7 +164,7 @@ export default function ResourcesPage() {
                     </p>
                     <a 
                       href="#guides" 
-                      className="flex items-center justify-between text-[11px] font-bold text-guardian-purple pt-2 border-t border-[#f0ebf8] hover:text-guardian-purple-light transition-colors"
+                      className="flex items-center justify-between text-xs sm:text-[11px] font-bold text-guardian-purple pt-2 border-t border-[#f0ebf8] hover:text-guardian-purple-light transition-colors"
                     >
                       <span>Jump to Operational Guides</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -241,7 +236,7 @@ export default function ResourcesPage() {
                   <span>Explore Data Integration</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-                <span className="text-[10px] font-mono text-guardian-plum-subtle">Perspective Brief</span>
+                <span className="text-xs sm:text-[10px] font-mono text-guardian-plum-subtle">Perspective Brief</span>
               </div>
             </div>
 
@@ -278,7 +273,7 @@ export default function ResourcesPage() {
                   <span>Explore Intelligence Engine</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-                <span className="text-[10px] font-mono text-guardian-plum-subtle">Perspective Brief</span>
+                <span className="text-xs sm:text-[10px] font-mono text-guardian-plum-subtle">Perspective Brief</span>
               </div>
             </div>
 
@@ -315,7 +310,7 @@ export default function ResourcesPage() {
                   <span>Explore TOC Workflows</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-                <span className="text-[10px] font-mono text-guardian-plum-subtle">Perspective Brief</span>
+                <span className="text-xs sm:text-[10px] font-mono text-guardian-plum-subtle">Perspective Brief</span>
               </div>
             </div>
 
@@ -352,7 +347,7 @@ export default function ResourcesPage() {
                   <span>Explore Risk Adjustment</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-                <span className="text-[10px] font-mono text-guardian-plum-subtle">Perspective Brief</span>
+                <span className="text-xs sm:text-[10px] font-mono text-guardian-plum-subtle">Perspective Brief</span>
               </div>
             </div>
           </div>
@@ -391,7 +386,7 @@ export default function ResourcesPage() {
                   Step-by-step methodology for evaluating organization-wide EMR instances, 837/835 EDI claims data, CMS CCLF files, and real-time ADT event streams.
                 </p>
                 <div className="p-4 rounded-xl bg-guardian-surface border border-guardian-border-soft mb-5 space-y-2 text-xs">
-                  <div className="font-bold text-guardian-dark text-[11px] uppercase tracking-wide">Key Focus Areas:</div>
+                  <div className="font-bold text-guardian-dark text-xs sm:text-[11px] uppercase tracking-wide">Key Focus Areas:</div>
                   <div className="text-guardian-plum">• Establishing Master Patient Indexing (MPI) deduplication rules</div>
                   <div className="text-guardian-plum">• Standardizing multi-EHR clinical feeds to canonical schemas</div>
                   <div className="text-guardian-plum">• Validating claims and encounter data completeness</div>
@@ -402,7 +397,7 @@ export default function ResourcesPage() {
                   <span>View Data Foundation Details</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-                <span className="text-[10px] font-mono text-guardian-plum-subtle">Implementation Manual</span>
+                <span className="text-xs sm:text-[10px] font-mono text-guardian-plum-subtle">Implementation Manual</span>
               </div>
             </div>
 
@@ -419,7 +414,7 @@ export default function ResourcesPage() {
                   Practical guide for coding teams and clinical managers configuring prospective and retrospective chart audits, suspecting rules, and documentation workflows.
                 </p>
                 <div className="p-4 rounded-xl bg-guardian-surface border border-guardian-border-soft mb-5 space-y-2 text-xs">
-                  <div className="font-bold text-guardian-dark text-[11px] uppercase tracking-wide">Key Focus Areas:</div>
+                  <div className="font-bold text-guardian-dark text-xs sm:text-[11px] uppercase tracking-wide">Key Focus Areas:</div>
                   <div className="text-guardian-plum">• Aligning dual CMS-HCC V24 and V28 risk model suspecting rules</div>
                   <div className="text-guardian-plum">• Setting up risk coder chart audit protocols and queues</div>
                   <div className="text-guardian-plum">• Maintaining audit trails for clinical documentation integrity</div>
@@ -430,7 +425,7 @@ export default function ResourcesPage() {
                   <span>View Risk Workflows</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-                <span className="text-[10px] font-mono text-guardian-plum-subtle">Implementation Manual</span>
+                <span className="text-xs sm:text-[10px] font-mono text-guardian-plum-subtle">Implementation Manual</span>
               </div>
             </div>
 
@@ -447,7 +442,7 @@ export default function ResourcesPage() {
                   Framework for deploying standardized care plans, assessment scale libraries, and multidisciplinary task routing across CCM, TCM, RPM, and PCM programs.
                 </p>
                 <div className="p-4 rounded-xl bg-guardian-surface border border-guardian-border-soft mb-5 space-y-2 text-xs">
-                  <div className="font-bold text-guardian-dark text-[11px] uppercase tracking-wide">Key Focus Areas:</div>
+                  <div className="font-bold text-guardian-dark text-xs sm:text-[11px] uppercase tracking-wide">Key Focus Areas:</div>
                   <div className="text-guardian-plum">• Deploying 150+ validated clinical assessment scales</div>
                   <div className="text-guardian-plum">• Individualized care plan templates with goal tracking</div>
                   <div className="text-guardian-plum">• Interdisciplinary task queues and care coordinator alerts</div>
@@ -458,7 +453,7 @@ export default function ResourcesPage() {
                   <span>View Care Management</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-                <span className="text-[10px] font-mono text-guardian-plum-subtle">Implementation Manual</span>
+                <span className="text-xs sm:text-[10px] font-mono text-guardian-plum-subtle">Implementation Manual</span>
               </div>
             </div>
 
@@ -475,7 +470,7 @@ export default function ResourcesPage() {
                   Standardized operational protocol for receiving real-time hospital event notifications and initiating 48-hour clinical outreach to prevent avoidable readmissions.
                 </p>
                 <div className="p-4 rounded-xl bg-guardian-surface border border-guardian-border-soft mb-5 space-y-2 text-xs">
-                  <div className="font-bold text-guardian-dark text-[11px] uppercase tracking-wide">Key Focus Areas:</div>
+                  <div className="font-bold text-guardian-dark text-xs sm:text-[11px] uppercase tracking-wide">Key Focus Areas:</div>
                   <div className="text-guardian-plum">• Ingesting HL7 v2 ADT event streams (A01, A03, A08)</div>
                   <div className="text-guardian-plum">• Triggering 48-hour post-discharge medication reconciliation</div>
                   <div className="text-guardian-plum">• Closed-loop PCP follow-up visit scheduling</div>
@@ -486,7 +481,7 @@ export default function ResourcesPage() {
                   <span>View TOC Protocol</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-                <span className="text-[10px] font-mono text-guardian-plum-subtle">Implementation Manual</span>
+                <span className="text-xs sm:text-[10px] font-mono text-guardian-plum-subtle">Implementation Manual</span>
               </div>
             </div>
           </div>
@@ -536,7 +531,7 @@ export default function ResourcesPage() {
                         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-guardian-amber px-2.5 py-1 rounded bg-guardian-coral/10">
                           Data Ingestion &amp; Identity
                         </span>
-                        <span className="text-[11px] font-mono text-guardian-plum-subtle">Application 01</span>
+                        <span className="text-xs sm:text-[11px] font-mono text-guardian-plum-subtle">Application 01</span>
                       </div>
                       <h4 className="text-xl font-extrabold text-guardian-dark mb-2 leading-snug">
                         Multi-Source Clinical &amp; Claims Integration
@@ -560,7 +555,7 @@ export default function ResourcesPage() {
                         <span>Explore Data Foundation</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
-                      <span className="text-[10px] font-mono text-guardian-plum-subtle">Integration Workflow</span>
+                      <span className="text-xs sm:text-[10px] font-mono text-guardian-plum-subtle">Integration Workflow</span>
                     </div>
                   </div>
 
@@ -571,7 +566,7 @@ export default function ResourcesPage() {
                         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-guardian-amber px-2.5 py-1 rounded bg-guardian-coral/10">
                           Care Transitions
                         </span>
-                        <span className="text-[11px] font-mono text-guardian-plum-subtle">Application 02</span>
+                        <span className="text-xs sm:text-[11px] font-mono text-guardian-plum-subtle">Application 02</span>
                       </div>
                       <h4 className="text-xl font-extrabold text-guardian-dark mb-2 leading-snug">
                         Acute Event Detection &amp; 30-Day Transition-of-Care (TOC)
@@ -595,7 +590,7 @@ export default function ResourcesPage() {
                         <span>Explore TOC Protocol</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
-                      <span className="text-[10px] font-mono text-guardian-plum-subtle">Clinical Protocol</span>
+                      <span className="text-xs sm:text-[10px] font-mono text-guardian-plum-subtle">Clinical Protocol</span>
                     </div>
                   </div>
                 </motion.div>
@@ -618,7 +613,7 @@ export default function ResourcesPage() {
                         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-guardian-indigo px-2.5 py-1 rounded bg-guardian-indigo/10">
                           System Schema
                         </span>
-                        <span className="text-[11px] font-mono text-guardian-plum-subtle">Briefing 01</span>
+                        <span className="text-xs sm:text-[11px] font-mono text-guardian-plum-subtle">Briefing 01</span>
                       </div>
                       <h4 className="text-xl font-extrabold text-guardian-dark mb-2 leading-snug">
                         Patient Master Chart (PMC) Longitudinal Architecture
@@ -637,7 +632,7 @@ export default function ResourcesPage() {
                         <span>View API Architecture</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
-                      <span className="text-[10px] font-mono text-guardian-plum-subtle">Architectural Brief</span>
+                      <span className="text-xs sm:text-[10px] font-mono text-guardian-plum-subtle">Architectural Brief</span>
                     </div>
                   </div>
 
@@ -648,7 +643,7 @@ export default function ResourcesPage() {
                         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-guardian-indigo px-2.5 py-1 rounded bg-guardian-indigo/10">
                           Risk Intelligence
                         </span>
-                        <span className="text-[11px] font-mono text-guardian-plum-subtle">Briefing 02</span>
+                        <span className="text-xs sm:text-[11px] font-mono text-guardian-plum-subtle">Briefing 02</span>
                       </div>
                       <h4 className="text-xl font-extrabold text-guardian-dark mb-2 leading-snug">
                         Dual CMS-HCC Risk Suspecting &amp; Model Evolution
@@ -667,7 +662,7 @@ export default function ResourcesPage() {
                         <span>View Risk Engine Overview</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
-                      <span className="text-[10px] font-mono text-guardian-plum-subtle">Algorithm Review</span>
+                      <span className="text-xs sm:text-[10px] font-mono text-guardian-plum-subtle">Algorithm Review</span>
                     </div>
                   </div>
                 </motion.div>

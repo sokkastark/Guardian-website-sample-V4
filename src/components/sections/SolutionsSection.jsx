@@ -154,7 +154,7 @@ export default function SolutionsSection() {
   return (
     <section 
       id="solutions" 
-      className="relative py-8 sm:py-10 lg:py-12 bg-[#f8f7fc] text-guardian-dark overflow-hidden select-none border-t border-[#f0edf7]"
+      className="relative py-8 sm:py-10 lg:py-12 bg-[#f8f7fc] text-guardian-dark overflow-hidden border-t border-[#f0edf7]"
     >
       {/* Background ambient accents */}
       <div className="absolute inset-0 pointer-events-none">

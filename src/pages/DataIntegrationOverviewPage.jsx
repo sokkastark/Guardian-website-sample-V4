@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useAutoRotate } from '../hooks/useAutoRotate';
-import { useHashScroll } from '../hooks/useHashNavigation';
+import { useHashScroll, useHashTab } from '../hooks/useHashNavigation';
 import { 
   Database, 
   Network, 
@@ -42,32 +42,30 @@ const DATA_ALIAS_MAP = {
 };
 
 export default function DataIntegrationOverviewPage() {
-  const [dataStage1Tab, setDataStage1Tab] = useState(0);
   const [dataStage1Paused, setDataStage1Paused] = useState(false);
-  const [dataStage2Tab, setDataStage2Tab] = useState(0);
   const [dataStage2Paused, setDataStage2Paused] = useState(false);
   const [activeProofIdx, setActiveProofIdx] = useState(0);
   const [proofPaused, setProofPaused] = useState(false);
 
+  const hash = useHashScroll({ aliasMap: DATA_ALIAS_MAP, delay: 80 });
+  const [dataStage1Tab, setDataStage1Tab] = useHashTab(hash, (raw) => {
+    const id = DATA_ALIAS_MAP[raw] || raw;
+    if (id === 'clinical') return 0;
+    if (id === 'claims') return 1;
+    if (id === 'hie-adt') return 2;
+    return null;
+  });
+  const [dataStage2Tab, setDataStage2Tab] = useHashTab(hash, (raw) => {
+    const id = DATA_ALIAS_MAP[raw] || raw;
+    if (id === 'labs-pharmacy') return 0;
+    if (id === 'data-foundation') return 1;
+    if (id === 'apis-mobile') return 2;
+    return null;
+  });
+
   useAutoRotate(dataStage1Paused, 3, setDataStage1Tab, 15000, dataStage1Tab);
   useAutoRotate(dataStage2Paused, 3, setDataStage2Tab, 15000, dataStage2Tab);
   useAutoRotate(proofPaused, 4, setActiveProofIdx, 15000, activeProofIdx);
-
-  const hash = useHashScroll({ aliasMap: DATA_ALIAS_MAP, delay: 80 });
-  const [prevHash, setPrevHash] = useState('');
-  if (hash !== prevHash) {
-    setPrevHash(hash);
-    if (hash) {
-      const rawHash = hash.slice(1);
-      const targetId = DATA_ALIAS_MAP[rawHash] || rawHash;
-      if (targetId === 'clinical') setDataStage1Tab(0);
-      else if (targetId === 'claims') setDataStage1Tab(1);
-      else if (targetId === 'hie-adt') setDataStage1Tab(2);
-      else if (targetId === 'labs-pharmacy') setDataStage2Tab(0);
-      else if (targetId === 'data-foundation') setDataStage2Tab(1);
-      else if (targetId === 'apis-mobile') setDataStage2Tab(2);
-    }
-  }
 
   // 5-STAGE INTEROPERABILITY PIPELINE (BRAND PALETTE)
   const pipelineSteps = [

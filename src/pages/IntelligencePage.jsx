@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useAutoRotate } from '../hooks/useAutoRotate';
-import { useHashScroll } from '../hooks/useHashNavigation';
+import { useHashScroll, useHashTab } from '../hooks/useHashNavigation';
 import { 
   BrainCircuit, 
   Network, 
@@ -46,31 +46,29 @@ const INTELLIGENCE_ALIAS_MAP = {
 };
 
 export default function IntelligencePage() {
-  const [intelStage1Tab, setIntelStage1Tab] = useState(0);
   const [intelStage1Paused, setIntelStage1Paused] = useState(false);
-  const [intelStage2Tab, setIntelStage2Tab] = useState(0);
   const [intelStage2Paused, setIntelStage2Paused] = useState(false);
   const [activeProofIdx, setActiveProofIdx] = useState(0);
   const [proofPaused, setProofPaused] = useState(false);
 
+  const hash = useHashScroll({ aliasMap: INTELLIGENCE_ALIAS_MAP });
+  const [intelStage1Tab, setIntelStage1Tab] = useHashTab(hash, (raw) => {
+    const id = INTELLIGENCE_ALIAS_MAP[raw] || raw;
+    if (id === 'knowledge-graph') return 0;
+    if (id === 'ai-nlp') return 1;
+    if (id === 'predictive-intelligence') return 2;
+    return null;
+  });
+  const [intelStage2Tab, setIntelStage2Tab] = useHashTab(hash, (raw) => {
+    const id = INTELLIGENCE_ALIAS_MAP[raw] || raw;
+    if (id === 'intelligent-workflows') return 0;
+    if (id === 'human-in-the-loop') return 1;
+    return null;
+  });
+
   useAutoRotate(proofPaused, 4, setActiveProofIdx, 15000, activeProofIdx);
   useAutoRotate(intelStage1Paused, 3, setIntelStage1Tab, 15000, intelStage1Tab);
   useAutoRotate(intelStage2Paused, 2, setIntelStage2Tab, 15000, intelStage2Tab);
-
-  const hash = useHashScroll({ aliasMap: INTELLIGENCE_ALIAS_MAP });
-  const [prevHash, setPrevHash] = useState('');
-  if (hash !== prevHash) {
-    setPrevHash(hash);
-    if (hash) {
-      const rawHash = hash.slice(1);
-      const targetId = INTELLIGENCE_ALIAS_MAP[rawHash] || rawHash;
-      if (targetId === 'knowledge-graph') setIntelStage1Tab(0);
-      else if (targetId === 'ai-nlp') setIntelStage1Tab(1);
-      else if (targetId === 'predictive-intelligence') setIntelStage1Tab(2);
-      else if (targetId === 'intelligent-workflows') setIntelStage2Tab(0);
-      else if (targetId === 'human-in-the-loop') setIntelStage2Tab(1);
-    }
-  }
 
   // 5-stage Intelligence Continuum steps
   const continuumSteps = [

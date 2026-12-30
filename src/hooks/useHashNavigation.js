@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useLocation } from 'react-router-dom';
 import { scrollToSection } from '../utils/scroll';
 
@@ -31,4 +31,29 @@ export function useHashScroll({ aliasMap = null, stageMap = null, fallbackId = n
   }, [hash, pathname, aliasMap, stageMap, fallbackId, offset, delay]);
 
   return hash;
+}
+
+/**
+ * Derives the active tab index from the current URL hash while still allowing
+ * manual tab clicks and auto-rotation overrides without calling setState during render.
+ */
+export function useHashTab(hash, resolveTab, defaultTab = 0) {
+  const [override, setOverride] = useState(null);
+  const hashTab = hash ? resolveTab(hash.slice(1)) : null;
+  const derivedTab = hashTab !== null && hashTab !== undefined ? hashTab : defaultTab;
+  const activeTab = override && override.hash === hash ? override.tab : derivedTab;
+
+  const setActiveTab = useCallback(
+    (nextOrUpdater) => {
+      setOverride((prev) => {
+        const current = prev && prev.hash === hash ? prev.tab : derivedTab;
+        const next =
+          typeof nextOrUpdater === 'function' ? nextOrUpdater(current) : nextOrUpdater;
+        return { hash, tab: next };
+      });
+    },
+    [hash, derivedTab]
+  );
+
+  return [activeTab, setActiveTab];
 }
