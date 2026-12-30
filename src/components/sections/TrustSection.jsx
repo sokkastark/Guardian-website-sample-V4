@@ -85,8 +85,8 @@ export default function TrustSection() {
             </motion.div>
           </div>
 
-          {/* 4 White Certification Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* 4 White Certification Cards Grid (2 per row on mobile, 4 on desktop) */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {certifications.map((cert, idx) => (
               <motion.div
                 key={cert.name}
@@ -94,32 +94,32 @@ export default function TrustSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.55, delay: idx * 0.1, ease: 'easeOut' }}
-                className="bg-white p-6 rounded-3xl border border-[#ede7f6] shadow-[0_8px_30px_rgba(28,22,54,0.05)] hover:border-guardian-purple/40 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                className="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-[#ede7f6] shadow-[0_8px_30px_rgba(28,22,54,0.05)] hover:border-guardian-purple/40 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   {/* Logo Container */}
-                  <div className="h-16 flex items-center justify-start mb-4">
+                  <div className="h-12 sm:h-16 flex items-center justify-start mb-3 sm:mb-4">
                     <img
                       src={cert.image}
                       alt={cert.name}
                       loading="lazy"
                       decoding="async"
-                      className="h-11 w-auto object-contain max-w-[130px] group-hover:scale-105 transition-transform"
+                      className="max-h-9 sm:max-h-11 h-auto w-auto object-contain max-w-full sm:max-w-[130px] group-hover:scale-105 transition-transform"
                     />
                   </div>
 
                   {/* Name */}
-                  <h3 className="text-sm font-bold text-guardian-dark mb-2 tracking-tight">
+                  <h3 className="text-xs sm:text-sm font-bold text-guardian-dark mb-1.5 sm:mb-2 tracking-tight leading-snug">
                     {cert.name}
                   </h3>
 
                   {/* Description */}
-                  <p className="text-xs text-guardian-plum leading-relaxed">
+                  <p className="text-[11px] sm:text-xs text-guardian-plum leading-snug sm:leading-relaxed">
                     {cert.desc}
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-[#f0edf7] text-[10px] font-mono text-guardian-purple font-semibold">
+                <div className="mt-3 pt-2.5 sm:mt-4 sm:pt-3 border-t border-[#f0edf7] text-[10px] font-mono text-guardian-purple font-semibold leading-tight">
                   {cert.badge}
                 </div>
               </motion.div>

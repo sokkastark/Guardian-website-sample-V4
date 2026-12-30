@@ -409,8 +409,8 @@ export default function CompanyOverviewPage() {
 
             <RibbonStepGrid 
               steps={candidateSteps} 
-              columns="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" 
-              gap="gap-5 xl:gap-6"
+              columns="grid-cols-2 lg:grid-cols-4" 
+              gap="gap-3 sm:gap-5 xl:gap-6"
             />
 
             <div className="mt-8 pt-6 border-t border-guardian-border-soft flex flex-wrap items-center justify-between gap-4">

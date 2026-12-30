@@ -7,7 +7,7 @@ import {
   Compass, 
   Briefcase, 
   ArrowRight,
-  ChevronRight,
+  ChevronDown,
   CheckCircle2
 } from 'lucide-react';
 import PictureImage from '../common/PictureImage';
@@ -84,7 +84,7 @@ export default function PeopleTechnology() {
           height={768}
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover object-[48%_center] lg:object-[44%_center] opacity-80 lg:opacity-90 brightness-110 contrast-105"
+          className="block w-full h-[1120px] min-h-full lg:h-full object-cover object-[48%_center] lg:object-[44%_center] opacity-80 lg:opacity-90 brightness-110 contrast-105"
         />
 
         {/* Soft edge blend for top and bottom to seamlessly integrate with adjacent sections */}
@@ -176,7 +176,7 @@ export default function PeopleTechnology() {
                 >
                   <button
                     type="button"
-                    onClick={() => setSelectedRole(idx)}
+                    onClick={() => setSelectedRole(isSelected ? null : idx)}
                     aria-expanded={isSelected}
                     className="w-full flex items-center justify-between gap-3 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-guardian-coral rounded-lg"
                   >
@@ -207,8 +207,8 @@ export default function PeopleTechnology() {
                           Active
                         </span>
                       )}
-                      <ChevronRight className={`w-3.5 h-3.5 transition-transform ${
-                        isSelected ? 'text-white translate-x-0.5' : 'text-purple-200/40'
+                      <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${
+                        isSelected ? 'text-white rotate-180' : 'text-purple-200/60'
                       }`} />
                     </div>
                   </button>
@@ -220,7 +220,7 @@ export default function PeopleTechnology() {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.25 }}
+                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden pt-3 mt-3 border-t border-white/10"
                       >
                         <div className="flex items-center justify-between mb-2">

@@ -51,9 +51,9 @@ export default function ImpactSection() {
   return (
     <section 
       id="experience" 
-      className="relative py-24 sm:py-28 lg:py-32 bg-[#090614] text-white overflow-hidden"
+      className="relative py-20 sm:py-24 lg:py-32 bg-[#090614] text-white overflow-hidden"
     >
-      {/* CINEMATIC CLINICIAN BACKGROUND PHOTOGRAPHY — Doctor looking up-right towards the future of healthcare */}
+      {/* CINEMATIC CLINICIAN BACKGROUND PHOTOGRAPHY (mobile: lighter overlay & face framed near top; lg+ unchanged) */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <PictureImage
           src="/images/experience-doctor.jpg"
@@ -62,14 +62,14 @@ export default function ImpactSection() {
           height={768}
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover object-[55%_center] lg:object-[50%_center] opacity-80 lg:opacity-90 brightness-105 contrast-105"
+          className="w-full h-full object-cover object-[45%_top] lg:object-[50%_center] opacity-85 lg:opacity-90 brightness-110 contrast-105"
         />
 
         {/* Soft edge blend for top & bottom to connect cleanly with adjacent sections */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#090614] via-transparent via-50% to-[#090614]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#090614]/70 via-transparent via-45% to-[#090614] lg:from-[#090614] lg:via-50%" />
 
-        {/* Left side text protection backdrop for 100% crisp typography */}
-        <div className="absolute inset-y-0 left-0 w-full lg:w-1/2 bg-gradient-to-r from-[#090614] via-[#090614]/85 to-transparent" />
+        {/* Left side text protection backdrop (softer on mobile so clinician face stays visible; exact lg+ scrim preserved) */}
+        <div className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#090614]/75 via-[#090614]/40 to-transparent lg:w-1/2 lg:from-[#090614] lg:via-[#090614]/85 lg:to-transparent" />
 
         {/* Right side subtle shade behind cards */}
         <div className="absolute inset-y-0 right-0 w-full lg:w-1/3 bg-gradient-to-l from-[#090614]/40 via-transparent to-transparent hidden lg:block" />

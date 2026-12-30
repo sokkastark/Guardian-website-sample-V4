@@ -13,6 +13,7 @@ import {
   totalCategoriesCount,
   totalFeaturesCount,
 } from '../../data/productFeatures';
+import SelectField from '../common/SelectField';
 
 export default function PlatformFeatureInventory() {
   const [searchParams] = useSearchParams();
@@ -135,7 +136,7 @@ export default function PlatformFeatureInventory() {
                 No matching features found. Try another keyword or browse categories below.
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5">
                 {searchResults.map((item, idx) => (
                   <button
                     type="button"
@@ -163,7 +164,26 @@ export default function PlatformFeatureInventory() {
         ) : (
           /* Normal Interactive Category Tabs & Feature Grid */
           <div>
-            {/* Category Navigation Pills */}
+            {/* Mobile Category Dropdown (<sm): all 17 categories accessible with zero horizontal scroll */}
+            <div className="sm:hidden mb-6">
+              <label id="feature-category-select-label" htmlFor="feature-category-select" className="block text-xs font-semibold text-guardian-plum-muted mb-1.5">
+                Browse Category ({productFeatureCategories.length} total)
+              </label>
+              <SelectField
+                id="feature-category-select"
+                labelId="feature-category-select-label"
+                value={`${activeCategory.name} (${activeCategory.features.length})`}
+                options={productFeatureCategories.map((c) => `${c.name} (${c.features.length})`)}
+                onChange={(selected) => {
+                  const found = productFeatureCategories.find(
+                    (c) => `${c.name} (${c.features.length})` === selected
+                  );
+                  if (found) setActiveCategoryId(found.id);
+                }}
+              />
+            </div>
+
+            {/* Category Navigation Pills (sm+ unchanged) */}
             <div 
               id={tabsListId}
               role="tablist"
@@ -182,7 +202,7 @@ export default function PlatformFeatureInventory() {
                   document.getElementById(`tab-${nextCat.id}`)?.focus();
                 }
               }}
-              className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-thin focus:outline-none"
+              className="hidden sm:flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-thin focus:outline-none"
             >
               {productFeatureCategories.map((category) => {
                 const isActive = category.id === activeCategoryId;
@@ -254,7 +274,7 @@ export default function PlatformFeatureInventory() {
                 </div>
 
                 {/* Granular Individual Features: Responsive 1 / 2 / 3 / 4 Column Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+                <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3.5">
                   {activeCategory.features.map((feature, idx) => (
                     <div
                       key={idx}

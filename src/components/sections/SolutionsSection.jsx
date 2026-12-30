@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Search, 
   Lightbulb, 
@@ -7,6 +8,7 @@ import {
   Settings, 
   Target, 
   ArrowRight,
+  ChevronDown,
   User
 } from 'lucide-react';
 
@@ -440,45 +442,81 @@ export default function SolutionsSection() {
               </div>
             </div>
 
-            {/* List of Mobile Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {/* List of Mobile Accordion Cards (details expand directly below selected card) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-start">
               {solutions.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeNode === item.idx;
                 return (
-                  <button
+                  <div
                     key={`mob-card-${item.id}`}
-                    type="button"
-                    onClick={() => setActiveNode(item.idx)}
-                    className={`p-3 bg-white rounded-2xl border flex items-center gap-3 cursor-pointer shadow-md transition-all text-left w-full ${
-                      isActive ? 'border-2 shadow-lg' : 'border-[#cbd5e1]'
+                    className={`bg-white rounded-2xl border overflow-hidden transition-all w-full ${
+                      isActive ? 'border-2 shadow-lg' : 'border-[#cbd5e1] shadow-md'
                     }`}
                     style={{ borderColor: isActive ? item.color : undefined }}
                   >
-                    <div 
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 shadow-xs bg-gradient-to-r ${item.gradientCss}`}
+                    <button
+                      type="button"
+                      onClick={() => setActiveNode(isActive ? null : item.idx)}
+                      aria-expanded={isActive}
+                      className="p-3 flex items-center justify-between gap-3 cursor-pointer text-left w-full"
                     >
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h4 
-                        className="text-xs font-extrabold uppercase tracking-wide"
-                        style={{ color: item.color }}
-                      >
-                        {item.title}
-                      </h4>
-                      <p className="text-[11px] text-[#475569] line-clamp-1 mt-0.5 font-medium">
-                        {item.pillTagline}
-                      </p>
-                    </div>
-                  </button>
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div
+                          className={`w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 shadow-xs bg-gradient-to-r ${item.gradientCss}`}
+                        >
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <h4
+                            className="text-xs font-extrabold uppercase tracking-wide"
+                            style={{ color: item.color }}
+                          >
+                            {item.title}
+                          </h4>
+                          <p className="text-[11px] text-[#475569] line-clamp-1 mt-0.5 font-medium">
+                            {item.pillTagline}
+                          </p>
+                        </div>
+                      </div>
+                      <ChevronDown
+                        className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                          isActive ? 'rotate-180 text-guardian-dark' : 'text-[#94a3b8]'
+                        }`}
+                      />
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isActive && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="px-3.5 pb-3.5 pt-2.5 border-t border-slate-100 space-y-1">
+                            <span
+                              className="text-xs font-bold block"
+                              style={{ color: item.color }}
+                            >
+                              {item.subtitle}
+                            </span>
+                            <p className="text-xs text-[#475569] leading-relaxed font-normal">
+                              {item.desc}
+                            </p>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
                 );
               })}
             </div>
           </div>
 
-          {/* ACTIVE DRAWER / MODULE SPECIFICATION */}
-          <div className="mt-3 p-4 rounded-xl bg-white border border-[#cbd5e1] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
+          {/* ACTIVE DRAWER / MODULE SPECIFICATION (Desktop lg+ only; inline accordion on mobile/tablet) */}
+          <div className="hidden lg:flex mt-3 p-4 rounded-xl bg-white border border-[#cbd5e1] flex-row items-center justify-between gap-3 shadow-md">
             <div className="flex items-center gap-3">
               <div 
                 className={`w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 shadow-sm bg-gradient-to-r ${activeSolution.gradientCss}`}

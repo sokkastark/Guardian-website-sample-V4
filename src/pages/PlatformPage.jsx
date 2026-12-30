@@ -249,10 +249,10 @@ export default function PlatformPage() {
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            className="w-full h-full object-cover object-center filter brightness-90 contrast-105"
+            className="w-full h-full object-cover object-[56%_center] lg:object-center scale-105 lg:scale-100 filter brightness-95 lg:brightness-90 contrast-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-guardian-navy/98 via-guardian-navy/85 to-guardian-navy/55" />
-          <div className="absolute inset-0 bg-gradient-to-b from-guardian-navy/90 via-transparent to-guardian-navy" />
+          <div className="absolute inset-0 bg-gradient-to-r from-guardian-navy/82 via-guardian-navy/60 to-guardian-navy/40 lg:from-guardian-navy/98 lg:via-guardian-navy/85 lg:to-guardian-navy/55" />
+          <div className="absolute inset-0 bg-gradient-to-b from-guardian-navy/75 via-transparent to-guardian-navy/90 lg:from-guardian-navy/90 lg:to-guardian-navy" />
 
           {/* Ambient Lighting Accents */}
           <div className="absolute top-1/4 right-1/4 w-[600px] h-[450px] bg-guardian-purple/25 blur-[160px] rounded-full" />
@@ -369,29 +369,29 @@ export default function PlatformPage() {
             </p>
           </div>
 
-          {/* 6 Pillars Horizontal Grid on Desktop */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 lg:gap-4 xl:gap-5">
+          {/* 6 Pillars Horizontal Grid on Desktop (2 per row on mobile) */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3.5 lg:gap-4 xl:gap-5">
             {sixPillars.map((pillar) => {
               const PillarIcon = pillar.icon;
               return (
                 <div
                   key={pillar.id}
-                  className={`p-2.5 sm:p-3 rounded-[1.8rem] ${pillar.frameColor} shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between relative group`}
+                  className={`p-1.5 sm:p-3 rounded-[1.4rem] sm:rounded-[1.8rem] ${pillar.frameColor} shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between relative group min-w-0`}
                 >
-                  <div className="w-14 h-2 bg-white rounded-b-lg mx-auto -mt-2.5 sm:-mt-3 mb-2 shadow-2xs" />
+                  <div className="w-10 sm:w-14 h-1.5 sm:h-2 bg-white rounded-b-lg mx-auto -mt-1.5 sm:-mt-3 mb-1.5 sm:mb-2 shadow-2xs" />
 
-                  <div className="bg-white rounded-[1.3rem] p-4 flex flex-col justify-between h-full border border-black/5 shadow-2xs">
+                  <div className="bg-white rounded-[1.1rem] sm:rounded-[1.3rem] p-3 sm:p-4 flex flex-col justify-between h-full border border-black/5 shadow-2xs min-w-0">
                     <div>
-                      <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-[#f0ebf8]">
-                        <div className="flex items-center gap-2">
-                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${pillar.color} shadow-2xs shrink-0`}>
-                            <PillarIcon className="w-4 h-4" />
+                      <div className="flex items-center justify-between mb-2.5 sm:mb-3 pb-2 sm:pb-2.5 border-b border-[#f0ebf8]">
+                        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                          <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center ${pillar.color} shadow-2xs shrink-0`}>
+                            <PillarIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <span className={`text-[9px] font-mono font-bold uppercase tracking-widest ${pillar.accentColor} block`}>
                               PILLAR {pillar.num}
                             </span>
-                            <h3 className="text-sm font-extrabold text-guardian-dark leading-tight">
+                            <h3 className="text-xs sm:text-sm font-extrabold text-guardian-dark leading-tight truncate">
                               {pillar.title}
                             </h3>
                           </div>
@@ -485,7 +485,7 @@ export default function PlatformPage() {
                 </div>
 
                 <div className="lg:col-span-7">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     <div className="p-5 rounded-2xl bg-guardian-surface border border-guardian-border-soft hover:border-guardian-purple/40 hover:shadow-md transition-all">
                       <div className="w-9 h-9 rounded-xl bg-white border border-guardian-border-soft text-guardian-purple flex items-center justify-center mb-3 shadow-2xs">
                         <Database className="w-4 h-4" />
@@ -684,7 +684,7 @@ export default function PlatformPage() {
                 </div>
 
                 <div className="lg:col-span-7">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     <div className="p-5 rounded-2xl bg-guardian-surface border border-guardian-border-soft hover:border-guardian-indigo/40 hover:shadow-md transition-all">
                       <div className="w-9 h-9 rounded-xl bg-white border border-guardian-border-soft text-guardian-indigo flex items-center justify-center mb-3 shadow-2xs">
                         <Target className="w-4 h-4" />
@@ -780,7 +780,7 @@ export default function PlatformPage() {
                 </div>
 
                 <div className="lg:col-span-7">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     <div className="p-5 rounded-2xl bg-white border border-guardian-border-soft hover:border-guardian-violet/40 hover:shadow-md transition-all">
                       <div className="w-9 h-9 rounded-xl bg-guardian-surface border border-guardian-border-soft text-guardian-violet flex items-center justify-center mb-3 shadow-2xs">
                         <Award className="w-4 h-4" />
@@ -858,7 +858,7 @@ export default function PlatformPage() {
                 </div>
 
                 <div className="lg:col-span-7">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     <div className="p-5 rounded-2xl bg-white border border-guardian-border-soft hover:border-guardian-amber/40 hover:shadow-md transition-all">
                       <div className="w-9 h-9 rounded-xl bg-guardian-surface border border-guardian-border-soft text-guardian-amber flex items-center justify-center mb-3 shadow-2xs">
                         <Award className="w-4 h-4" />
@@ -936,7 +936,7 @@ export default function PlatformPage() {
                 </div>
 
                 <div className="lg:col-span-7">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     <div className="p-5 rounded-2xl bg-white border border-guardian-border-soft hover:border-guardian-coral/40 hover:shadow-md transition-all">
                       <div className="w-9 h-9 rounded-xl bg-guardian-surface border border-guardian-border-soft text-guardian-amber flex items-center justify-center mb-3 shadow-2xs">
                         <Award className="w-4 h-4" />
@@ -1032,7 +1032,7 @@ export default function PlatformPage() {
                 </div>
 
                 <div className="lg:col-span-7">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     <div className="p-5 rounded-2xl bg-guardian-surface border border-guardian-border-soft hover:border-guardian-purple/40 hover:shadow-md transition-all">
                       <div className="w-9 h-9 rounded-xl bg-white border border-guardian-border-soft text-guardian-purple flex items-center justify-center mb-3 shadow-2xs">
                         <Bell className="w-4 h-4" />
@@ -1110,7 +1110,7 @@ export default function PlatformPage() {
                 </div>
 
                 <div className="lg:col-span-7">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     <div className="p-5 rounded-2xl bg-guardian-surface border border-guardian-border-soft hover:border-guardian-indigo/40 hover:shadow-md transition-all">
                       <div className="w-9 h-9 rounded-xl bg-white border border-guardian-border-soft text-guardian-indigo flex items-center justify-center mb-3 shadow-2xs">
                         <MapPin className="w-4 h-4" />
@@ -1188,7 +1188,7 @@ export default function PlatformPage() {
                 </div>
 
                 <div className="lg:col-span-7">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     <div className="p-5 rounded-2xl bg-guardian-surface border border-guardian-border-soft hover:border-guardian-amber/40 hover:shadow-md transition-all">
                       <div className="w-9 h-9 rounded-xl bg-white border border-guardian-border-soft text-guardian-amber flex items-center justify-center mb-3 shadow-2xs">
                         <Bell className="w-4 h-4" />
@@ -1308,7 +1308,7 @@ export default function PlatformPage() {
                 </div>
 
                 <div className="lg:col-span-7">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     <div className="p-5 rounded-2xl bg-white border border-guardian-border-soft hover:border-guardian-coral/40 hover:shadow-md transition-all">
                       <div className="w-9 h-9 rounded-xl bg-guardian-surface border border-guardian-border-soft text-guardian-amber flex items-center justify-center mb-3 shadow-2xs">
                         <Video className="w-4 h-4" />
@@ -1426,7 +1426,7 @@ export default function PlatformPage() {
                 </div>
 
                 <div className="lg:col-span-7">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     <div className="p-5 rounded-2xl bg-white border border-guardian-border-soft hover:border-guardian-purple/40 hover:shadow-md transition-all">
                       <div className="w-9 h-9 rounded-xl bg-guardian-surface border border-guardian-border-soft text-guardian-purple flex items-center justify-center mb-3 shadow-2xs">
                         <BarChart3 className="w-4 h-4" />

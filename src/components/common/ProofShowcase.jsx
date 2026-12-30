@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import MediaLightbox from './MediaLightbox';
 import PictureImage from './PictureImage';
+import SelectField from './SelectField';
 
 export default function ProofShowcase({
   id = 'proof',
@@ -142,9 +143,28 @@ export default function ProofShowcase({
           </div>
         </div>
 
-        {/* Top Segmented Tab Switcher Pills */}
-        <div className="mb-8 overflow-x-auto pb-2 scrollbar-none">
-          <div className="inline-flex items-center p-1.5 rounded-2xl bg-guardian-surface border border-guardian-border-tint gap-1.5 shadow-2xs min-w-full sm:min-w-0">
+        {/* Mobile Dropdown Switcher (<sm): single clean line, zero clipping */}
+        <div className="sm:hidden mb-6">
+          <label id={`${id}-select-label`} htmlFor={`${id}-select`} className="sr-only">
+            Select interface preview
+          </label>
+          <SelectField
+            id={`${id}-select`}
+            labelId={`${id}-select-label`}
+            value={`0${activeIndex + 1} · ${current.title}`}
+            options={items.map((item, idx) => `0${idx + 1} · ${item.title}`)}
+            onChange={(selected) => {
+              const nextIdx = items.findIndex(
+                (item, idx) => `0${idx + 1} · ${item.title}` === selected
+              );
+              if (nextIdx >= 0) onIndexChange(nextIdx);
+            }}
+          />
+        </div>
+
+        {/* Desktop Segmented Tab Switcher Pills (sm+ unchanged) */}
+        <div className="hidden sm:block mb-8 overflow-x-auto pb-2 scrollbar-none">
+          <div className="inline-flex items-center p-1.5 rounded-2xl bg-guardian-surface border border-guardian-border-tint gap-1.5 shadow-2xs">
             {items.map((item, idx) => (
               <button
                 type="button"

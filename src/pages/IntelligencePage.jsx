@@ -378,7 +378,7 @@ export default function IntelligencePage() {
 
                 {/* 4 Capability Cards Grid */}
                 <div className="lg:col-span-7">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     
                     <div className="p-5 rounded-2xl bg-guardian-surface border border-guardian-border-soft hover:border-guardian-purple/40 hover:shadow-md transition-all">
                       <div className="w-9 h-9 rounded-xl bg-white border border-guardian-border-soft text-guardian-purple flex items-center justify-center mb-3 shadow-2xs">
@@ -468,7 +468,7 @@ export default function IntelligencePage() {
 
                 {/* 4 Capability Cards Grid */}
                 <div className="lg:col-span-7">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     
                     <div className="p-5 rounded-2xl bg-white border border-guardian-border-soft hover:border-guardian-indigo/40 hover:shadow-md transition-all">
                       <div className="w-9 h-9 rounded-xl bg-guardian-surface border border-guardian-border-soft text-guardian-indigo flex items-center justify-center mb-3 shadow-2xs">
@@ -558,7 +558,7 @@ export default function IntelligencePage() {
 
                 {/* 4 Capability Cards Grid */}
                 <div className="lg:col-span-7">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     
                     <div className="p-5 rounded-2xl bg-guardian-surface border border-guardian-border-soft hover:border-guardian-violet/40 hover:shadow-md transition-all">
                       <div className="w-9 h-9 rounded-xl bg-white border border-guardian-border-soft text-guardian-violet flex items-center justify-center mb-3 shadow-2xs">
@@ -666,7 +666,7 @@ export default function IntelligencePage() {
 
                 {/* 4 Capability Cards Grid */}
                 <div className="lg:col-span-7">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     
                     <div className="p-5 rounded-2xl bg-white border border-guardian-border-soft hover:border-guardian-amber/40 hover:shadow-md transition-all">
                       <div className="w-9 h-9 rounded-xl bg-guardian-surface border border-guardian-border-soft text-guardian-amber flex items-center justify-center mb-3 shadow-2xs">
@@ -756,7 +756,7 @@ export default function IntelligencePage() {
 
                 {/* 4 Capability Cards Grid */}
                 <div className="lg:col-span-7">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     
                     <div className="p-5 rounded-2xl bg-guardian-surface border border-guardian-border-soft hover:border-guardian-coral/40 hover:shadow-md transition-all">
                       <div className="w-9 h-9 rounded-xl bg-white border border-guardian-border-soft text-guardian-amber flex items-center justify-center mb-3 shadow-2xs">

@@ -33,7 +33,7 @@ export default function RibbonStepCard({
   numberColor = 'text-guardian-purple',
   delay,
   index = 0,
-  minHeight = 'min-h-[210px] sm:min-h-[220px]',
+  minHeight = 'min-h-[168px] sm:min-h-[220px]',
   className = '',
   icon: Icon,
   children
@@ -58,21 +58,21 @@ export default function RibbonStepCard({
       </svg>
 
       {/* LAYER 2: WHITE CARD BODY (MIDDLE LAYER - z-10) */}
-      <div className={`relative z-10 bg-white rounded-[22px] border border-guardian-border-muted shadow-[0_10px_30px_rgba(28,22,54,0.06)] group-hover:shadow-[0_18px_40px_rgba(28,22,54,0.12)] transition-shadow duration-300 pt-3 pb-5 px-5 ${minHeight} flex flex-col justify-between overflow-visible h-full flex-1`}>
+      <div className={`relative z-10 bg-white rounded-[18px] sm:rounded-[22px] border border-guardian-border-muted shadow-[0_10px_30px_rgba(28,22,54,0.06)] group-hover:shadow-[0_18px_40px_rgba(28,22,54,0.12)] transition-shadow duration-300 pt-2.5 sm:pt-3 pb-4 sm:pb-5 px-3 sm:px-5 ${minHeight} flex flex-col justify-between overflow-visible h-full flex-1`}>
         
         {/* LAYER 1: RIBBON BAR HEADER (FRONT LAYER - z-30) — Sits on top of the card and overhanging the right edge. */}
-        <div className="relative -mx-5 mt-1 mb-4 z-30">
+        <div className="relative -mx-3 sm:-mx-5 mt-0.5 sm:mt-1 mb-3 sm:mb-4 z-30">
           <div className="relative flex items-center pl-1">
             {/* Left Circular Ring Collar Badge */}
-            <div className={`w-10 h-10 rounded-full ${ribbonBg} shadow-[0_3px_8px_rgba(0,0,0,0.22)] flex items-center justify-center shrink-0 z-40`}>
-              <div className={`w-7 h-7 rounded-full bg-white ${numberColor} font-mono font-extrabold text-[11px] flex items-center justify-center shadow-inner`}>
+            <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full ${ribbonBg} shadow-[0_3px_8px_rgba(0,0,0,0.22)] flex items-center justify-center shrink-0 z-40`}>
+              <div className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white ${numberColor} font-mono font-extrabold text-[10px] sm:text-[11px] flex items-center justify-center shadow-inner`}>
                 {num}
               </div>
             </div>
 
             {/* Main Horizontal Ribbon Bar (flush on mobile, overhanging right edge on sm+) */}
-            <div className={`flex-1 h-[34px] ${ribbonBg} -ml-5 pl-5 pr-3 sm:pr-2 flex items-center justify-center text-white z-30 mr-0 sm:-mr-[16px] rounded-r-lg sm:rounded-none shadow-[0_4px_8px_rgba(0,0,0,0.16)]`}>
-              <span className="text-[9px] sm:text-[10px] font-semibold tracking-[0.08em] sm:tracking-[0.12em] uppercase text-white font-sans text-center truncate">
+            <div className={`flex-1 min-w-0 h-[28px] sm:h-[34px] ${ribbonBg} -ml-4 sm:-ml-5 pl-5 pr-2 flex items-center justify-center text-white z-30 mr-0 sm:-mr-[16px] rounded-r-lg sm:rounded-none shadow-[0_4px_8px_rgba(0,0,0,0.16)]`}>
+              <span className="text-[9px] sm:text-[10px] font-semibold tracking-[0.06em] sm:tracking-[0.12em] uppercase text-white font-sans text-center truncate">
                 {label}
               </span>
             </div>
@@ -90,12 +90,12 @@ export default function RibbonStepCard({
               </div>
             )}
             {title && (
-              <h3 className="text-sm sm:text-base font-extrabold text-guardian-dark mb-1.5 leading-snug group-hover:text-guardian-purple transition-colors">
+              <h3 className="text-xs sm:text-base font-extrabold text-guardian-dark mb-1 sm:mb-1.5 leading-snug group-hover:text-guardian-purple transition-colors">
                 {title}
               </h3>
             )}
             {desc && (
-              <p className="text-[11.5px] text-guardian-plum leading-relaxed font-normal">
+              <p className="text-[11px] sm:text-[11.5px] text-guardian-plum leading-snug sm:leading-relaxed font-normal">
                 {desc}
               </p>
             )}
@@ -114,8 +114,8 @@ export default function RibbonStepCard({
  */
 export function RibbonStepGrid({ 
   steps = [], 
-  columns = 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-5',
-  gap = 'gap-5 xl:gap-6',
+  columns = 'grid-cols-2 lg:grid-cols-5',
+  gap = 'gap-3 sm:gap-5 xl:gap-6',
   className = '' 
 }) {
   return (
@@ -132,6 +132,7 @@ export function RibbonStepGrid({
           ribbonBg={step.ribbonBg}
           foldColor={step.foldColor}
           numberColor={step.numberColor}
+          className={steps.length === 5 && idx === 4 ? 'col-span-2 lg:col-span-1' : ''}
         />
       ))}
     </div>

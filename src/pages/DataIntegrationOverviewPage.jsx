@@ -383,7 +383,7 @@ export default function DataIntegrationOverviewPage() {
                 </div>
 
                 {/* Right Capability Cards (2x2 Grid) */}
-                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-5">
                   <div className="p-6 rounded-2xl bg-guardian-surface border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
                     <div className="w-10 h-10 rounded-xl bg-guardian-purple/10 text-guardian-purple flex items-center justify-center mb-3">
                       <Database className="w-5 h-5" />
@@ -465,7 +465,7 @@ export default function DataIntegrationOverviewPage() {
                 </div>
 
                 {/* Right Capability Cards (2x2 Grid) */}
-                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-5">
                   <div className="p-6 rounded-2xl bg-white border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
                     <div className="w-10 h-10 rounded-xl bg-guardian-coral/10 text-guardian-amber flex items-center justify-center mb-3">
                       <Database className="w-5 h-5" />
@@ -547,7 +547,7 @@ export default function DataIntegrationOverviewPage() {
                 </div>
 
                 {/* Right Capability Cards (2x2 Grid) */}
-                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-5">
                   <div className="p-6 rounded-2xl bg-guardian-surface border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
                     <div className="w-10 h-10 rounded-xl bg-guardian-indigo/10 text-guardian-indigo flex items-center justify-center mb-3">
                       <Radio className="w-5 h-5" />
@@ -648,7 +648,7 @@ export default function DataIntegrationOverviewPage() {
                 </div>
 
                 {/* Right Capability Cards (2x2 Grid) */}
-                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-5">
                   <div className="p-6 rounded-2xl bg-white border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
                     <div className="w-10 h-10 rounded-xl bg-guardian-purple/10 text-guardian-purple flex items-center justify-center mb-3">
                       <Database className="w-5 h-5" />
@@ -730,7 +730,7 @@ export default function DataIntegrationOverviewPage() {
                 </div>
 
                 {/* Right Capability Cards (2x2 Grid) */}
-                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-5">
                   <div className="p-6 rounded-2xl bg-guardian-surface border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
                     <div className="w-10 h-10 rounded-xl bg-guardian-purple/10 text-guardian-purple flex items-center justify-center mb-3">
                       <Search className="w-5 h-5" />
@@ -812,7 +812,7 @@ export default function DataIntegrationOverviewPage() {
                 </div>
 
                 {/* Right Capability Cards (2x2 Grid) */}
-                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-5">
                   <div className="p-6 rounded-2xl bg-white border border-guardian-border-soft shadow-xs hover:shadow-md transition-all">
                     <div className="w-10 h-10 rounded-xl bg-guardian-coral/10 text-guardian-amber flex items-center justify-center mb-3">
                       <Globe className="w-5 h-5" />

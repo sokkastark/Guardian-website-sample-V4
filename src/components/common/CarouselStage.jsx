@@ -124,26 +124,31 @@ export default function CarouselStage({
 
           {/* Stage Controls: tabs scroll cleanly while chevrons stay pinned on mobile */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 xl:shrink-0 max-w-full">
-            {/* Scrollable Tabs Row */}
-            <div className="overflow-x-auto scrollbar-none max-w-full -mx-1 px-1 py-0.5 sm:order-2">
+            {/* Tabs Row: symmetric full-width pills on mobile (zero clipping); single-line strip on sm+ */}
+            <div className="max-w-full sm:overflow-x-auto sm:scrollbar-none sm:-mx-1 sm:px-1 py-0.5 sm:order-2">
               <div
-                className={`inline-flex items-center p-1 sm:p-1.5 rounded-2xl ${controlBg} border border-guardian-border-tint gap-1 shadow-2xs shrink-0 whitespace-nowrap`}
+                className={`grid grid-cols-2 sm:inline-flex sm:items-center p-1 sm:p-1.5 rounded-2xl ${controlBg} border border-guardian-border-tint gap-1.5 sm:gap-1 shadow-2xs w-full sm:w-auto sm:shrink-0 sm:whitespace-nowrap`}
               >
-                {tabs.map((tab, idx) => (
-                  <button
-                    type="button"
-                    key={tab.id}
-                    onClick={() => onTabChange(idx)}
-                    aria-pressed={activeTab === idx}
-                    className={`min-h-10 sm:min-h-0 px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
-                      activeTab === idx
-                        ? styles.activeTab
-                        : `text-guardian-plum ${inactiveTabHover}`
-                    }`}
-                  >
-                    {tab.badge}
-                  </button>
-                ))}
+                {tabs.map((tab, idx) => {
+                  const spanFullOnMobile = tabs.length === 3 && idx === 2;
+                  return (
+                    <button
+                      type="button"
+                      key={tab.id}
+                      onClick={() => onTabChange(idx)}
+                      aria-pressed={activeTab === idx}
+                      className={`min-h-11 sm:min-h-0 px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-bold leading-tight text-center transition-all duration-200 cursor-pointer flex items-center justify-center sm:shrink-0 sm:whitespace-nowrap ${
+                        spanFullOnMobile ? 'col-span-2 sm:col-span-1' : ''
+                      } ${
+                        activeTab === idx
+                          ? styles.activeTab
+                          : `text-guardian-plum ${inactiveTabHover}`
+                      }`}
+                    >
+                      {tab.badge}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 

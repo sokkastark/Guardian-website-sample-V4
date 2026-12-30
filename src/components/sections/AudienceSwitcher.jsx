@@ -55,9 +55,9 @@ export default function AudienceSwitcher() {
   return (
     <section 
       id="audiences" 
-      className="relative py-24 sm:py-28 lg:py-32 bg-[#080511] text-white overflow-hidden"
+      className="relative py-20 sm:py-24 lg:py-32 bg-[#080511] text-white overflow-hidden"
     >
-      {/* CINEMATIC CLINICIAN BACKGROUND PHOTOGRAPHY — Features Dr. with glasses examining digital tablet */}
+      {/* CINEMATIC CLINICIAN BACKGROUND PHOTOGRAPHY (mobile: lighter overlay & face framed near top; lg+ unchanged) */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <PictureImage
           src="/images/who-we-serve-doctor.jpg"
@@ -66,14 +66,14 @@ export default function AudienceSwitcher() {
           height={768}
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover object-[55%_center] lg:object-[50%_center] opacity-75 lg:opacity-85 brightness-105 contrast-105"
+          className="w-full h-full object-cover object-[56%_top] sm:object-[54%_10%] lg:object-[50%_center] opacity-85 brightness-110 contrast-105"
         />
 
         {/* Soft edge blend for top & bottom */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#080511] via-transparent via-50% to-[#080511]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#080511]/70 via-transparent via-45% to-[#080511] lg:from-[#080511] lg:via-50%" />
 
-        {/* Left side text backdrop for 100% crystal clear readability */}
-        <div className="absolute inset-y-0 left-0 w-full lg:w-3/5 bg-gradient-to-r from-[#080511] via-[#080511]/90 to-transparent" />
+        {/* Left side text backdrop (softer on mobile so clinician face stays visible; exact lg+ scrim preserved) */}
+        <div className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#080511]/75 via-[#080511]/40 to-transparent lg:w-3/5 lg:from-[#080511] lg:via-[#080511]/90 lg:to-transparent" />
 
         {/* Right side subtle shade behind cards */}
         <div className="absolute inset-y-0 right-0 w-full lg:w-1/3 bg-gradient-to-l from-[#080511]/50 via-transparent to-transparent hidden lg:block" />

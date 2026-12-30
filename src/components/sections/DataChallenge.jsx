@@ -254,52 +254,71 @@ export default function DataChallenge() {
               </span>
             </div>
 
-            {/* Fragmented Data Source Badges (clean wrap, zero overlap) */}
-            <div className="flex flex-wrap justify-center gap-2">
-              {dataBadges.map((badge) => {
-                const Icon = badge.icon;
+            {/* Interleaved Portraits & Data Capsules (mobile/tablet only, 5 balanced rows of 3) */}
+            <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-4 sm:gap-x-4 sm:gap-y-6">
+              {[
+                { kind: 'badge', id: 'ehr', tilt: '-rotate-2' },
+                { kind: 'person', id: 'nurse-1', tilt: 'rotate-1' },
+                { kind: 'badge', id: 'labs', tilt: 'rotate-2' },
+                { kind: 'person', id: 'senior-patient', tilt: '-rotate-1' },
+                { kind: 'badge', id: 'claims', tilt: 'rotate-1' },
+                { kind: 'person', id: 'doctor-coat', tilt: '-rotate-2' },
+                { kind: 'badge', id: 'pharmacy', tilt: 'rotate-2' },
+                { kind: 'person', id: 'doctor-glasses', tilt: '-rotate-1' },
+                { kind: 'badge', id: 'adt', tilt: '-rotate-2' },
+                { kind: 'person', id: 'lab-scientist', tilt: 'rotate-2' },
+                { kind: 'badge', id: 'radiology', tilt: '-rotate-1' },
+                { kind: 'person', id: 'young-patient', tilt: 'rotate-1' },
+                { kind: 'person', id: 'care-team', tilt: '-rotate-1' },
+                { kind: 'badge', id: 'hie', tilt: 'rotate-2' },
+                { kind: 'person', id: 'clinical-check', tilt: 'rotate-1' },
+              ].map((slot) => {
+                if (slot.kind === 'badge') {
+                  const badge = dataBadges.find((b) => b.id === slot.id);
+                  if (!badge) return null;
+                  const Icon = badge.icon;
+                  return (
+                    <div
+                      key={`mob-badge-${badge.id}`}
+                      className={`inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-2xl ${badge.bg} text-white shadow-md ${badge.ring} ${slot.tilt} shrink-0`}
+                    >
+                      <div className="p-1 rounded-lg bg-white/20 shrink-0">
+                        <Icon className="w-3.5 h-3.5 text-white" />
+                      </div>
+                      <div className="flex flex-col text-left">
+                        <span className="text-xs font-bold font-mono tracking-wide leading-none">
+                          {badge.label}
+                        </span>
+                        <span className="text-[10px] text-white/85 font-medium leading-tight">
+                          {badge.sub}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                }
+
+                const person = peopleNodes.find((p) => p.id === slot.id);
+                if (!person) return null;
                 return (
                   <div
-                    key={`mob-${badge.id}`}
-                    className={`inline-flex items-center gap-2 px-3 py-2 rounded-2xl ${badge.bg} text-white shadow-md ${badge.ring}`}
+                    key={`mob-person-${person.id}`}
+                    className="w-[82px] sm:w-[96px] flex flex-col items-center text-center gap-1.5 shrink-0"
                   >
-                    <div className="p-1 rounded-lg bg-white/20 shrink-0">
-                      <Icon className="w-3.5 h-3.5 text-white" />
+                    <div className={`w-[78px] h-[78px] sm:w-[92px] sm:h-[92px] rounded-2xl overflow-hidden border-2 border-white/90 shadow-[0_10px_24px_rgba(28,22,54,0.18)] ${slot.tilt}`}>
+                      <PictureImage
+                        src={person.image}
+                        alt={person.title}
+                        className="w-full h-full object-cover object-top"
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
-                    <div className="flex flex-col text-left">
-                      <span className="text-xs font-bold font-mono tracking-wide leading-none">
-                        {badge.label}
-                      </span>
-                      <span className="text-[10px] text-white/85 font-medium leading-tight">
-                        {badge.sub}
-                      </span>
-                    </div>
+                    <span className="text-xs font-semibold text-guardian-dark leading-tight">
+                      {person.title}
+                    </span>
                   </div>
                 );
               })}
-            </div>
-
-            {/* Stakeholder Portrait Cards (captions always visible on touch) */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {peopleNodes.map((person) => (
-                <div
-                  key={`mob-${person.id}`}
-                  className="bg-white rounded-2xl p-2 border border-guardian-border-soft shadow-xs flex flex-col items-center text-center gap-1.5"
-                >
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-guardian-bg-soft border border-guardian-border-soft">
-                    <PictureImage
-                      src={person.image}
-                      alt={person.title}
-                      className="w-full h-full object-cover object-top"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <span className="text-xs font-semibold text-guardian-dark leading-tight">
-                    {person.title}
-                  </span>
-                </div>
-              ))}
             </div>
           </div>
 

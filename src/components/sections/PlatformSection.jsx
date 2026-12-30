@@ -74,7 +74,7 @@ export default function PlatformSection() {
   return (
     <section 
       id="platform" 
-      className="relative py-20 sm:py-24 lg:py-28 bg-guardian-surface overflow-hidden border-t border-[#e8e4ef]"
+      className="relative py-14 sm:py-24 lg:py-28 bg-guardian-surface overflow-hidden border-t border-[#e8e4ef]"
     >
       {/* Ambient Lighting Accents & Background Waves */}
       <div className="absolute inset-0 pointer-events-none">
@@ -86,7 +86,7 @@ export default function PlatformSection() {
       <div className="relative max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 z-10">
         
         {/* TOP ROW: Left Story Copy & Right Floating SaaS Dashboard */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center mb-16 lg:mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center mb-0 md:mb-16 lg:mb-20">
           
           {/* Left Column: Story, Headline & CTA */}
           <motion.div
@@ -153,12 +153,12 @@ export default function PlatformSection() {
                 </div>
               </div>
 
-              {/* Main Cockpit Workspace Body (Dark Sidebar with Platform Buttons + Light Dashboard) */}
-              <div className="flex flex-col md:flex-row min-h-[440px] w-full">
+              {/* Main Cockpit Workspace Body (Single focused preview on mobile; full interactive workspace on md+) */}
+              <div className="flex flex-col md:flex-row md:min-h-[440px] w-full">
                 
-                {/* Dark Left Sidebar (horizontal scrollable pills on mobile, vertical sidebar on md+) */}
-                <div className="w-full md:w-56 bg-[#171426] text-white p-3 md:p-4 shrink-0 flex flex-col justify-start border-b md:border-b-0 md:border-r border-[#26213d]">
-                  <nav className="flex md:flex-col gap-1.5 overflow-x-auto md:overflow-visible scrollbar-none pb-0.5 md:pb-0">
+                {/* Dark Left Sidebar (hidden on mobile; vertical sidebar on md+) */}
+                <div className="hidden md:flex w-56 bg-[#171426] text-white p-4 shrink-0 flex-col justify-start border-r border-[#26213d]">
+                  <nav className="flex flex-col gap-1.5">
                     {capabilities.map((cap) => {
                       const Icon = cap.icon;
                       const isActive = activeCapability === cap.id;
@@ -214,11 +214,11 @@ export default function PlatformSection() {
                     </div>
                   </div>
 
-                  {/* Sub-tab Navigation (Syncs with Sidebar Capability Buttons) */}
+                  {/* Sub-tab Navigation (hidden on mobile; syncs with sidebar on md+) */}
                   <div
                     role="tablist"
                     aria-label="Patient cockpit views"
-                    className="flex items-center gap-3 sm:gap-4 border-b border-guardian-border-muted pb-2 text-xs sm:text-[11px] font-semibold overflow-x-auto scrollbar-none"
+                    className="hidden md:flex items-center gap-4 border-b border-guardian-border-muted pb-2 text-[11px] font-semibold overflow-x-auto scrollbar-none"
                   >
                     {subTabs.map((tab) => (
                       <button
@@ -244,7 +244,48 @@ export default function PlatformSection() {
                     ))}
                   </div>
 
-                  {/* DYNAMIC REACTIVE PANEL CONTENT */}
+                  {/* MOBILE ONLY: Single focused HEDIS Care Gaps screen (no extra tabs/buttons) */}
+                  <div className="md:hidden p-3.5 rounded-2xl bg-white border border-guardian-border-muted shadow-xs space-y-2.5 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-guardian-dark flex items-center gap-2 min-w-0">
+                        <BrainCircuit className="w-4 h-4 text-guardian-purple shrink-0" />
+                        <span>Active HEDIS Quality Measures</span>
+                      </span>
+                      <span className="text-[11px] font-mono text-guardian-purple bg-guardian-purple-soft px-2.5 py-0.5 rounded-full font-bold whitespace-nowrap shrink-0">
+                        85% Closure
+                      </span>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="p-2.5 rounded-xl bg-[#fff5f5] border border-rose-100 flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
+                          <div className="min-w-0">
+                            <span className="font-bold text-guardian-dark block text-xs">Diabetic Retinal Eye Exam</span>
+                            <span className="text-xs text-rose-600">Overdue by 42 days • Patient SMS sent</span>
+                          </div>
+                        </div>
+                        <span className="text-[10px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded whitespace-nowrap shrink-0">
+                          Action Required
+                        </span>
+                      </div>
+
+                      <div className="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-100 flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <div className="min-w-0">
+                            <span className="font-bold text-guardian-dark block text-xs">Kidney Health Evaluation</span>
+                            <span className="text-xs text-emerald-700">Completed (Sep 28) • eGFR &amp; uACR verified</span>
+                          </div>
+                        </div>
+                        <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded whitespace-nowrap shrink-0">
+                          Closed
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* DESKTOP / TABLET (md+): Full dynamic reactive panel content */}
+                  <div className="hidden md:block">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeTab}
@@ -536,25 +577,26 @@ export default function PlatformSection() {
                       )}
                     </motion.div>
                   </AnimatePresence>
+                  </div>
 
                 </div>
 
               </div>
             </div>
-            <p className="text-xs text-guardian-plum-muted text-center mt-3 mb-6 leading-relaxed italic">
+            <p className="text-xs text-guardian-plum-muted text-center mt-3 mb-0 md:mb-6 leading-relaxed italic">
               *Illustrative sample demonstration data. Patient records, metrics, and outcomes are for demonstration purposes only.
             </p>
           </motion.div>
 
         </div>
 
-        {/* BOTTOM STEP PROCESS FLOW (Connect -> Understand -> Act) */}
+        {/* BOTTOM STEP PROCESS FLOW (Connect -> Understand -> Act; hidden on mobile) */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.6, ease: 'easeOut', delay: 0.2 }}
-          className="pt-10 border-t border-guardian-purple-muted"
+          className="hidden md:block pt-10 border-t border-guardian-purple-muted"
         >
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
             {valueFlowSteps.map((step, index) => {

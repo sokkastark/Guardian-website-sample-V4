@@ -137,7 +137,7 @@ export default function GuardianJourney() {
         </div>
 
         {/* ELEVATED PLATFORM CONSOLE STAGE — Grounds and highlights the 5 Step Medallions so they stand out boldly */}
-        <div className="relative rounded-[36px] sm:rounded-[48px] lg:rounded-full bg-white/[0.035] border border-white/12 backdrop-blur-2xl px-6 sm:px-10 lg:px-16 pt-10 sm:pt-12 pb-12 sm:pb-14 shadow-[0_24px_64px_rgba(0,0,0,0.45)]">
+        <div className="relative rounded-[32px] sm:rounded-[48px] lg:rounded-full bg-white/[0.035] border border-white/12 backdrop-blur-2xl px-4 sm:px-10 lg:px-16 pt-6 sm:pt-10 lg:pt-12 pb-7 sm:pb-12 lg:pb-14 shadow-[0_24px_64px_rgba(0,0,0,0.45)]">
           
           {/* Continuous Glowing Fiber-Optic Sine Ribbon (Desktop) */}
           <div className="hidden lg:block absolute top-[88px] left-20 right-20 h-10 pointer-events-none z-10">
@@ -187,12 +187,13 @@ export default function GuardianJourney() {
             </svg>
           </div>
 
-          {/* 5 Step Medallions Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-4 items-start relative z-20">
+          {/* 5 Step Medallions Grid (2 per row + centered 5th on mobile/tablet; 5-col row on desktop) */}
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-3 gap-y-5 sm:gap-x-6 sm:gap-y-7 lg:gap-4 items-start relative z-20">
             {steps.map((step, idx) => {
               const Icon = step.icon;
               const isSelected = activeStep === idx;
               const isFeatured = step.isFeatured;
+              const isLast = idx === steps.length - 1;
 
               return (
                 <motion.div
@@ -202,10 +203,12 @@ export default function GuardianJourney() {
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.6, delay: idx * 0.1, ease: 'easeOut' }}
                   onClick={() => setActiveStep(idx)}
-                  className="flex flex-col items-center text-center cursor-pointer group"
+                  className={`flex flex-col items-center text-center cursor-pointer group ${
+                    isLast ? 'col-span-2 lg:col-span-1 justify-self-center' : ''
+                  }`}
                 >
                   {/* Illuminated Circular Glass Medallion */}
-                  <div className="relative mb-6">
+                  <div className="relative mb-2.5 sm:mb-4 lg:mb-6">
                     
                     {/* Ambient Glow Aura */}
                     <div
@@ -219,9 +222,9 @@ export default function GuardianJourney() {
 
                     {/* Central Glass Circle */}
                     <div
-                      className={`relative w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center transition-all duration-300 backdrop-blur-xl ${
+                      className={`relative w-14 h-14 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full flex items-center justify-center transition-all duration-300 backdrop-blur-xl ${
                         isFeatured
-                          ? 'bg-gradient-to-br from-guardian-coral/40 via-guardian-violet/50 to-[#241242] border-2 border-guardian-coral shadow-[0_0_40px_rgba(255,122,87,0.55)] scale-110'
+                          ? 'bg-gradient-to-br from-guardian-coral/40 via-guardian-violet/50 to-[#241242] border-2 border-guardian-coral shadow-[0_0_40px_rgba(255,122,87,0.55)] scale-105 lg:scale-110'
                           : isSelected
                           ? 'bg-white/25 border-2 border-white shadow-[0_0_32px_rgba(255,255,255,0.4)] scale-105'
                           : 'bg-white/10 hover:bg-white/15 border border-white/20 group-hover:border-white/40 group-hover:scale-105'
@@ -231,29 +234,29 @@ export default function GuardianJourney() {
                       {isFeatured ? (
                         /* Featured Guardian Shield Node */
                         <div className="relative flex items-center justify-center">
-                          <div className="p-3.5 rounded-2xl bg-gradient-to-br from-guardian-coral to-guardian-purple text-white shadow-xl">
-                            <Icon className="w-7 h-7 sm:w-8 sm:h-8" />
+                          <div className="p-2.5 sm:p-3 lg:p-3.5 rounded-2xl bg-gradient-to-br from-guardian-coral to-guardian-purple text-white shadow-xl">
+                            <Icon className="w-5 h-5 sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
                           </div>
                         </div>
                       ) : (
-                        <div className={`p-3 rounded-2xl bg-gradient-to-br ${step.color} text-white shadow-md transition-transform group-hover:scale-110`}>
-                          <Icon className="w-6 h-6 sm:w-7 sm:h-7" />
+                        <div className={`p-2 sm:p-2.5 lg:p-3 rounded-2xl bg-gradient-to-br ${step.color} text-white shadow-md transition-transform group-hover:scale-110`}>
+                          <Icon className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" />
                         </div>
                       )}
                     </div>
                   </div>
 
                   {/* Step Number & Title */}
-                  <div className="space-y-1.5 max-w-[210px]">
+                  <div className="space-y-1 lg:space-y-1.5 max-w-[160px] sm:max-w-[210px]">
                     <span className={`text-xs font-mono font-bold tracking-widest uppercase block ${step.accent}`}>
                       {step.number}
                     </span>
-                    <h3 className={`text-base sm:text-lg font-bold tracking-tight transition-colors ${
+                    <h3 className={`text-sm sm:text-base lg:text-lg font-bold tracking-tight transition-colors ${
                       isSelected || isFeatured ? 'text-white' : 'text-white/90 group-hover:text-white'
                     }`}>
                       {step.title}
                     </h3>
-                    <p className="text-xs sm:text-[13px] text-purple-100/85 font-normal leading-relaxed">
+                    <p className="text-xs lg:text-[13px] text-purple-100/85 font-normal leading-snug lg:leading-relaxed">
                       {step.desc}
                     </p>
                   </div>

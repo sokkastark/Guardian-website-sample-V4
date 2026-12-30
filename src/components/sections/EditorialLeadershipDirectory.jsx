@@ -14,9 +14,9 @@ function TeamMemberCard({ member, onSelect, compactTitle = false }) {
     <button
       type="button"
       onClick={(e) => onSelect(member, e.currentTarget)}
-      className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-guardian-teal/50 focus:outline-none focus:ring-2 focus:ring-guardian-teal transition-all cursor-pointer flex flex-col items-center text-center group w-full"
+      className="p-3.5 sm:p-7 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-guardian-teal/50 focus:outline-none focus:ring-2 focus:ring-guardian-teal transition-all cursor-pointer flex flex-col items-center text-center group w-full"
     >
-      <div className="w-36 h-44 rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-2xs mb-4">
+      <div className="w-full max-w-[144px] aspect-[4/5] rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-2xs mb-3 sm:mb-4">
         {member.image ? (
           <PictureImage
             src={member.image}
@@ -222,7 +222,7 @@ export default function EditorialLeadershipDirectory() {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
             {onsiteTeam.map((member) => (
               <TeamMemberCard
                 key={member.id}
@@ -242,7 +242,7 @@ export default function EditorialLeadershipDirectory() {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-8">
             {offshoreTeam.map((member) => (
               <TeamMemberCard
                 key={member.id}
