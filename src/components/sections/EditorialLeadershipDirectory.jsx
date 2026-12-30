@@ -314,6 +314,7 @@ export default function EditorialLeadershipDirectory() {
                     <img
                       src={selectedMember.image}
                       alt={selectedMember.name}
+                      decoding="async"
                       className="w-full h-full object-cover object-top"
                     />
                   ) : (

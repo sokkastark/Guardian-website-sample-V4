@@ -163,6 +163,9 @@ export default function MobileNavDrawer({
                 <img
                   src="/logos/Logo.webp"
                   alt="Guardian Health Service"
+                  width={712}
+                  height={192}
+                  decoding="async"
                   className="h-7 w-auto object-contain"
                 />
               </Link>

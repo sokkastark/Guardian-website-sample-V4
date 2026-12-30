@@ -101,6 +101,8 @@ export default function TrustSection() {
                     <img
                       src={cert.image}
                       alt={cert.name}
+                      loading="lazy"
+                      decoding="async"
                       className="h-11 w-auto object-contain max-w-[130px] group-hover:scale-105 transition-transform"
                     />
                   </div>
@@ -198,6 +200,10 @@ export default function TrustSection() {
                   <img
                     src="/images/challenge/nurse.jpg"
                     alt="Healthcare Professional with Stethoscope"
+                    width={1024}
+                    height={1024}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-auto object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#080511] via-transparent to-transparent opacity-60" />

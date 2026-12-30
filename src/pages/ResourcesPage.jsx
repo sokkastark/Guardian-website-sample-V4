@@ -78,6 +78,11 @@ export default function ResourcesPage() {
           <img 
             src="/images/clinician-whitecoat.jpg" 
             alt="Healthcare professionals engaging with Guardian knowledge resources" 
+            width={1376}
+            height={768}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center filter brightness-[0.55] contrast-110"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-guardian-navy/95 via-guardian-navy/80 to-guardian-navy/65" />

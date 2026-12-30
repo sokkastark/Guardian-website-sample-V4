@@ -57,6 +57,10 @@ export default function ImpactSection() {
         <img
           src="/images/experience-doctor.jpg"
           alt="Healthcare Clinician with Stethoscope looking towards the future"
+          width={1376}
+          height={768}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-[55%_center] lg:object-[50%_center] opacity-80 lg:opacity-90 brightness-105 contrast-105"
         />
 

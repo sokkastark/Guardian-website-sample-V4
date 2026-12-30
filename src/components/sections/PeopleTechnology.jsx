@@ -79,6 +79,10 @@ export default function PeopleTechnology() {
         <img
           src="/images/people-technology-bg.jpg"
           alt="Healthcare Expert Clinician in Hospital"
+          width={1376}
+          height={768}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-[48%_center] lg:object-[44%_center] opacity-80 lg:opacity-90 brightness-110 contrast-105"
         />
 

@@ -85,6 +85,8 @@ export default function Header() {
                 <img
                   src={isScrolled ? '/logos/Logo.webp' : '/logos/logo-white.png'}
                   alt="Guardian Health Service"
+                  width={712}
+                  height={192}
                   className="h-8 sm:h-9 w-auto object-contain transition-all duration-300 group-hover:scale-105 shrink-0"
                   onError={(e) => {
                     e.currentTarget.src = '/logos/Logo.webp';

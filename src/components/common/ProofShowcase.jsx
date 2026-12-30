@@ -258,6 +258,8 @@ export default function ProofShowcase({
                     <img
                       src={current.image}
                       alt={`${current.title} Platform Interface Demonstration`}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-auto object-contain max-h-[480px] block"
                     />
                     <button

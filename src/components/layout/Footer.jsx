@@ -180,6 +180,10 @@ export default function Footer() {
               <img
                 src={t.logoSrc}
                 alt="Guardian Health Service"
+                width={712}
+                height={192}
+                loading="lazy"
+                decoding="async"
                 className={t.logoClass}
                 onError={(e) => {
                   if (isHomePage) {

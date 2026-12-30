@@ -178,6 +178,11 @@ export default function SolutionsPage() {
           <img 
             src="/images/who-we-serve-doctor.jpg" 
             alt="Healthcare professionals using Guardian platform solutions" 
+            width={1376}
+            height={768}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center filter brightness-[0.55] contrast-110"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-guardian-navy/92 via-guardian-navy/80 to-guardian-navy/65" />
@@ -256,6 +261,9 @@ export default function SolutionsPage() {
                     <img 
                       src="/images/appliction images/Main Platform Dashboard.png" 
                       alt="Guardian Population Health & Solutions Dashboard" 
+                      width={2559}
+                      height={1389}
+                      decoding="async"
                       className="w-full h-auto object-contain filter brightness-[1.04] contrast-[1.02]"
                     />
                   </div>

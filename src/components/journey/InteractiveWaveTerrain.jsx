@@ -8,7 +8,12 @@ export default function InteractiveWaveTerrain() {
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
-    let animationFrameId;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const isMobileWidth = window.innerWidth < 768;
+
+    let animationFrameId = null;
+    let isVisible = true;
     let width = 0;
     let height = 0;
 
@@ -46,8 +51,10 @@ export default function InteractiveWaveTerrain() {
       isHovering = false;
     };
 
-    parent.addEventListener('mousemove', handleMouseMove);
-    parent.addEventListener('mouseleave', handleMouseLeave);
+    if (isFinePointer) {
+      parent.addEventListener('mousemove', handleMouseMove, { passive: true });
+      parent.addEventListener('mouseleave', handleMouseLeave);
+    }
 
     // Initial mouse center
     targetMouseX = width * 0.5;
@@ -55,9 +62,9 @@ export default function InteractiveWaveTerrain() {
     mouseX = targetMouseX;
     mouseY = targetMouseY;
 
-    // Grid configuration for full-section data terrain
-    const cols = 68;
-    const rows = 44;
+    // Lower density on mobile (<768px) to reduce CPU/GPU work by ~75% while desktop remains unchanged
+    const cols = isMobileWidth ? 34 : 68;
+    const rows = isMobileWidth ? 22 : 44;
     let time = 0;
 
     const render = () => {
@@ -185,15 +192,37 @@ export default function InteractiveWaveTerrain() {
         }
       }
 
-      animationFrameId = requestAnimationFrame(render);
+      if (!prefersReducedMotion && isVisible) {
+        animationFrameId = requestAnimationFrame(render);
+      } else {
+        animationFrameId = null;
+      }
     };
+
+    const observer =
+      typeof IntersectionObserver !== 'undefined' && parent
+        ? new IntersectionObserver(
+            ([entry]) => {
+              isVisible = entry.isIntersecting;
+              if (isVisible && !prefersReducedMotion && !animationFrameId) {
+                animationFrameId = requestAnimationFrame(render);
+              }
+            },
+            { threshold: 0.01 }
+          )
+        : null;
+
+    if (observer && parent) {
+      observer.observe(parent);
+    }
 
     render();
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      if (observer) observer.disconnect();
       window.removeEventListener('resize', handleResize);
-      if (parent) {
+      if (parent && isFinePointer) {
         parent.removeEventListener('mousemove', handleMouseMove);
         parent.removeEventListener('mouseleave', handleMouseLeave);
       }

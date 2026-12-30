@@ -176,6 +176,11 @@ export default function CompanyOverviewPage() {
           <img 
             src="/images/experience-doctor.jpg" 
             alt="Guardian Healthcare clinical team and leadership" 
+            width={1376}
+            height={768}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center filter brightness-[0.55] contrast-105"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-guardian-navy/95 via-guardian-navy/75 to-guardian-navy/55" />

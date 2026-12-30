@@ -61,6 +61,10 @@ export default function AudienceSwitcher() {
         <img
           src="/images/who-we-serve-doctor.jpg"
           alt="Healthcare Expert Clinician examining digital tablet"
+          width={1376}
+          height={768}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-[55%_center] lg:object-[50%_center] opacity-75 lg:opacity-85 brightness-105 contrast-105"
         />
 

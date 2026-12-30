@@ -185,6 +185,11 @@ export default function DataIntegrationOverviewPage() {
           <img 
             src="/images/platform-hero-banner.jpg" 
             alt="Guardian Data & Integration Ingestion Infrastructure" 
+            width={1376}
+            height={768}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center filter brightness-[0.55] contrast-110"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-guardian-navy/95 via-guardian-navy/80 to-guardian-navy/65" />
@@ -263,6 +268,9 @@ export default function DataIntegrationOverviewPage() {
                     <img 
                       src="/images/appliction images/ui-adt-notifications.png" 
                       alt="Guardian Real-Time ADT & Data Integration Suite" 
+                      width={2848}
+                      height={1690}
+                      decoding="async"
                       className="w-full h-auto object-contain filter brightness-[1.06] contrast-[1.03]"
                     />
                   </div>

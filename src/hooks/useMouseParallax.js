@@ -17,13 +17,14 @@ export function useMouseParallax(damping = 0.08) {
   const hasUserInteraction = useRef(false);
 
   useEffect(() => {
-    // Check for reduced motion preference
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mediaQuery.matches) return;
+    // Respect reduced motion & avoid continuous rAF parallax loop on touch-only mobile devices
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (prefersReducedMotion || !isFinePointer) return;
 
     let time = 0;
 
-    // 1. Mouse movement (Desktop)
+    // Mouse movement (Desktop / fine pointer)
     const handleMouseMove = (e) => {
       hasUserInteraction.current = true;
       const { innerWidth, innerHeight } = window;
@@ -35,61 +36,12 @@ export function useMouseParallax(damping = 0.08) {
       };
     };
 
-    // 2. Mobile Device Sensors (Gyroscope / Accelerometer)
-    const handleDeviceOrientation = (e) => {
-      if (e.gamma === null || e.beta === null) return;
-      hasUserInteraction.current = true;
-
-      // gamma is roll: -30 to +30 deg typical portrait tilt
-      const normX = Math.max(-1, Math.min(1, e.gamma / 22));
-      // beta is pitch: portrait natural hold is around 40-50 deg
-      const normY = Math.max(-1, Math.min(1, (e.beta - 45) / 22));
-
-      targetRef.current = { x: normX, y: normY };
-    };
-
-    // 3. Mobile Touch Move (Swipe / Drag)
-    const handleTouchMove = (e) => {
-      if (!e.touches || e.touches.length === 0) return;
-      hasUserInteraction.current = true;
-      const touch = e.touches[0];
-      const { innerWidth, innerHeight } = window;
-      const normX = (touch.clientX / innerWidth) * 2 - 1;
-      const normY = (touch.clientY / innerHeight) * 2 - 1;
-      targetRef.current = {
-        x: Math.max(-1, Math.min(1, normX)),
-        y: Math.max(-1, Math.min(1, normY)),
-      };
-    };
-
-    // Request iOS orientation permission if required
-    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-      // Permission API available (iOS 13+)
-      // Will auto-activate on first touch gesture
-      const requestGyro = () => {
-        DeviceOrientationEvent.requestPermission()
-          .then((response) => {
-            if (response === 'granted') {
-              window.addEventListener('deviceorientation', handleDeviceOrientation, { passive: true });
-            }
-          })
-          .catch(() => {});
-        window.removeEventListener('touchstart', requestGyro);
-      };
-      window.addEventListener('touchstart', requestGyro, { passive: true });
-    } else if (window.DeviceOrientationEvent) {
-      window.addEventListener('deviceorientation', handleDeviceOrientation, { passive: true });
-    }
-
-    // Attach listeners
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('touchmove', handleTouchMove, { passive: true });
 
-    // 4. Smooth linear interpolation loop with ambient drift
+    // Smooth linear interpolation loop with gentle ambient drift
     const updatePosition = () => {
       time += 0.02;
 
-      // If user hasn't moved yet, apply gentle ambient floating drift
       let targetX = targetRef.current.x;
       let targetY = targetRef.current.y;
 
@@ -113,8 +65,6 @@ export function useMouseParallax(damping = 0.08) {
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('deviceorientation', handleDeviceOrientation);
-      window.removeEventListener('touchmove', handleTouchMove);
       if (animFrameId.current) cancelAnimationFrame(animFrameId.current);
     };
   }, [damping]);

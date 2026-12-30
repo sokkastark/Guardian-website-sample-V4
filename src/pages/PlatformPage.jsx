@@ -243,6 +243,11 @@ export default function PlatformPage() {
           <img
             src="/images/platform-hero-banner.jpg"
             alt="Guardian Health Platform Command & Intelligence Center"
+            width={1376}
+            height={768}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center filter brightness-90 contrast-105"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-guardian-navy/98 via-guardian-navy/85 to-guardian-navy/55" />
@@ -321,6 +326,9 @@ export default function PlatformPage() {
                     <img
                       src="/images/appliction images/Main Platform Dashboard.png"
                       alt="Guardian Population Health Platform Dashboard"
+                      width={2559}
+                      height={1389}
+                      decoding="async"
                       className="w-full h-auto object-contain filter brightness-[1.04] contrast-[1.02]"
                     />
                   </div>
@@ -582,6 +590,10 @@ export default function PlatformPage() {
                         <img
                           src="/images/appliction images/ui-patient-360.png"
                           alt="Guardian Patient Master Chart 360° View"
+                          width={2848}
+                          height={2160}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-auto object-contain max-h-[440px] block"
                         />
                         <button
@@ -1232,6 +1244,10 @@ export default function PlatformPage() {
                       <img
                         src="/images/product-ui/ui-er-rpm-triage.png"
                         alt="Guardian Patient Engagement and Triage Queue Interface"
+                        width={520}
+                        height={330}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-auto object-cover max-h-[320px]"
                       />
                     </div>
@@ -1348,6 +1364,10 @@ export default function PlatformPage() {
                       <img
                         src="/images/product-ui/ui-telemedicine.png"
                         alt="Guardian Telemedicine and Virtual Care Consultation Interface"
+                        width={1405}
+                        height={664}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-auto object-cover max-h-[380px]"
                       />
                       <button

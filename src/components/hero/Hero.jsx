@@ -22,8 +22,11 @@ export default function Hero() {
           <img
             src="/images/hero-clinic-bg.jpg"
             alt="Modern Healthcare Clinic Consultation Room"
+            width={1376}
+            height={768}
             className="w-full h-full object-cover object-center"
             loading="eager"
+            decoding="async"
           />
         </div>
 
@@ -47,8 +50,12 @@ export default function Hero() {
           <img
             src="/images/hero-doctor-patient-cutout.png"
             alt="Guardian Healthcare Physician Consulting with Senior Patient"
+            width={1487}
+            height={1058}
             className="h-[260px] sm:h-[328px] lg:h-[504px] xl:h-[554px] w-auto max-w-none object-contain object-bottom block drop-shadow-[0_20px_45px_rgba(0,0,0,0.6)]"
             loading="eager"
+            fetchPriority="high"
+            decoding="async"
           />
         </div>
       </div>
