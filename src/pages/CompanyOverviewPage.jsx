@@ -22,6 +22,7 @@ import EditorialLeadershipDirectory from '../components/sections/EditorialLeader
 import SecurityTrustCarousel from '../components/sections/SecurityTrustCarousel';
 import { RibbonStepGrid } from '../components/common/RibbonStepCard';
 import SelectField from '../components/common/SelectField';
+import PictureImage from '../components/common/PictureImage';
 
 const INTEREST_OPTIONS = [
   'Solutions / Demo',
@@ -173,7 +174,7 @@ export default function CompanyOverviewPage() {
         
         {/* Full-Bleed Background Overlay */}
         <div className="absolute inset-0 pointer-events-none z-0">
-          <img 
+          <PictureImage 
             src="/images/experience-doctor.jpg" 
             alt="Guardian Healthcare clinical team and leadership" 
             width={1376}

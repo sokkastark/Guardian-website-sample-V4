@@ -10,6 +10,7 @@ import {
   ChevronRight,
   CheckCircle2
 } from 'lucide-react';
+import PictureImage from '../common/PictureImage';
 
 export default function PeopleTechnology() {
   const [selectedRole, setSelectedRole] = useState(0);
@@ -76,7 +77,7 @@ export default function PeopleTechnology() {
     >
       {/* CINEMATIC CLINICIAN BACKGROUND PHOTOGRAPHY — Features high-resolution clinician with layered dark gradient overlay */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <img
+        <PictureImage
           src="/images/people-technology-bg.jpg"
           alt="Healthcare Expert Clinician in Hospital"
           width={1376}

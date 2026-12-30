@@ -10,6 +10,7 @@ import {
   Activity, 
   HeartPulse
 } from 'lucide-react';
+import PictureImage from '../common/PictureImage';
 
 export default function AudienceSwitcher() {
   const [activeTab, setActiveTab] = useState('providers');
@@ -58,7 +59,7 @@ export default function AudienceSwitcher() {
     >
       {/* CINEMATIC CLINICIAN BACKGROUND PHOTOGRAPHY — Features Dr. with glasses examining digital tablet */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <img
+        <PictureImage
           src="/images/who-we-serve-doctor.jpg"
           alt="Healthcare Expert Clinician examining digital tablet"
           width={1376}

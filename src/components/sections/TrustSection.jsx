@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import PictureImage from '../common/PictureImage';
 
 export default function TrustSection() {
   const certifications = [
@@ -197,7 +198,7 @@ export default function TrustSection() {
               <div className="relative max-w-[340px] sm:max-w-[400px]">
                 {/* Clinician Photo */}
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-gradient-to-b from-white/10 to-transparent">
-                  <img
+                  <PictureImage
                     src="/images/challenge/nurse.jpg"
                     alt="Healthcare Professional with Stethoscope"
                     width={1024}

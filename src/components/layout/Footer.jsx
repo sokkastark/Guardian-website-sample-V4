@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUp, Mail, MapPin, Sparkles, ExternalLink } from 'lucide-react';
 import { handleInPageLinkClick, scrollToSection, scrollToTop } from '../../utils/scroll';
+import PictureImage from '../common/PictureImage';
 
 const FOOTER_COLUMNS = [
   {
@@ -148,10 +149,10 @@ export default function Footer() {
     <footer className={t.footer}>
       {!isHomePage && (
         <>
-          {/* Right-flank desktop-only CSS background (avoids downloading 815 KB image on <768px) */}
+          {/* Right-flank desktop-only CSS background with WebP image-set (avoids downloading on <768px) */}
           <div
             aria-hidden="true"
-            className="hidden md:block absolute top-0 right-0 w-1/2 h-full pointer-events-none z-0 opacity-25 md:bg-[url('/images/footer-people-bg.jpg')] md:bg-cover md:bg-left-top filter brightness-110 contrast-105"
+            className="hidden md:block absolute top-0 right-0 w-1/2 h-full pointer-events-none z-0 opacity-25 footer-people-bg filter brightness-110 contrast-105"
           >
             <div className="absolute inset-0 bg-gradient-to-r from-[#0b0819] via-[#0b0819]/70 to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-b from-[#0b0819] via-transparent to-[#0b0819]" />
@@ -177,7 +178,7 @@ export default function Footer() {
               className="inline-block"
               aria-label="Guardian Health Service Home"
             >
-              <img
+              <PictureImage
                 src={t.logoSrc}
                 alt="Guardian Health Service"
                 width={712}

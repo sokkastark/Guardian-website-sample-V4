@@ -34,6 +34,7 @@ import {
 import CarouselStage from '../components/common/CarouselStage';
 import ProofShowcase from '../components/common/ProofShowcase';
 import { RibbonStepGrid } from '../components/common/RibbonStepCard';
+import PictureImage from '../components/common/PictureImage';
 
 const DATA_ALIAS_MAP = {
   'clinical-integration': 'clinical',
@@ -182,7 +183,7 @@ export default function DataIntegrationOverviewPage() {
         
         {/* Full-Bleed Background Overlay */}
         <div className="absolute inset-0 pointer-events-none z-0">
-          <img 
+          <PictureImage 
             src="/images/platform-hero-banner.jpg" 
             alt="Guardian Data & Integration Ingestion Infrastructure" 
             width={1376}
@@ -265,7 +266,7 @@ export default function DataIntegrationOverviewPage() {
                   </div>
 
                   <div className="relative rounded-md overflow-hidden bg-white border border-guardian-border-soft shadow-md">
-                    <img 
+                    <PictureImage 
                       src="/images/appliction images/ui-adt-notifications.png" 
                       alt="Guardian Real-Time ADT & Data Integration Suite" 
                       width={2848}

@@ -7,6 +7,7 @@ import {
   X
 } from 'lucide-react';
 import { executiveMembers, onsiteTeam, offshoreTeam } from '../../data/team';
+import PictureImage from '../common/PictureImage';
 
 function TeamMemberCard({ member, onSelect, compactTitle = false }) {
   return (
@@ -17,11 +18,12 @@ function TeamMemberCard({ member, onSelect, compactTitle = false }) {
     >
       <div className="w-36 h-44 rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-2xs mb-4">
         {member.image ? (
-          <img
+          <PictureImage
             src={member.image}
             alt={member.name}
             className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
             loading="lazy"
+            decoding="async"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center font-bold text-xl text-guardian-teal">
@@ -172,11 +174,12 @@ export default function EditorialLeadershipDirectory() {
               {/* Photo or Initials Monogram Frame */}
               <div className="w-44 h-52 sm:w-48 sm:h-56 shrink-0 rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 shadow-xs relative flex items-center justify-center">
                 {member.image ? (
-                  <img
+                  <PictureImage
                     src={member.image}
                     alt={member.name}
                     className="w-full h-full object-cover object-top"
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-guardian-teal/10 to-guardian-teal/20 text-guardian-teal">
@@ -311,7 +314,7 @@ export default function EditorialLeadershipDirectory() {
               <div className="flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
                 <div className="w-36 h-48 sm:w-44 sm:h-56 shrink-0 rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 shadow-sm flex items-center justify-center">
                   {selectedMember.image ? (
-                    <img
+                    <PictureImage
                       src={selectedMember.image}
                       alt={selectedMember.name}
                       decoding="async"

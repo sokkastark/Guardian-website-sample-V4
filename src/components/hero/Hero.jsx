@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, ShieldCheck, Award, Layers } from 'lucide-react';
 import { useMouseParallax } from '../../hooks/useMouseParallax';
+import PictureImage from '../common/PictureImage';
 
 export default function Hero() {
   // Normalized mouse coords from -1 to +1 with smooth spring damping
@@ -19,7 +20,7 @@ export default function Hero() {
             transform: `translate3d(${mouseX * -24}px, ${mouseY * -18}px, 0px) scale(1.04)`,
           }}
         >
-          <img
+          <PictureImage
             src="/images/hero-clinic-bg.jpg"
             alt="Modern Healthcare Clinic Consultation Room"
             width={1376}
@@ -47,7 +48,7 @@ export default function Hero() {
             transform: `translate3d(${mouseX * 1.5}px, 0px, 0px)`,
           }}
         >
-          <img
+          <PictureImage
             src="/images/hero-doctor-patient-cutout.png"
             alt="Guardian Healthcare Physician Consulting with Senior Patient"
             width={1487}

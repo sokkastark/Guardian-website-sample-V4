@@ -33,6 +33,7 @@ import {
 import PlatformFeatureInventory from '../components/platform/PlatformFeatureInventory';
 import CarouselStage from '../components/common/CarouselStage';
 import MediaLightbox from '../components/common/MediaLightbox';
+import PictureImage from '../components/common/PictureImage';
 
 const PLATFORM_HASH_MAP = {
   'population-health': { stage: 'stage-1', stageIdx: 1, tab: 0 },
@@ -240,7 +241,7 @@ export default function PlatformPage() {
 
         {/* Full-Bleed Background Image */}
         <div className="absolute inset-0 pointer-events-none z-0">
-          <img
+          <PictureImage
             src="/images/platform-hero-banner.jpg"
             alt="Guardian Health Platform Command & Intelligence Center"
             width={1376}
@@ -323,7 +324,7 @@ export default function PlatformPage() {
                   </div>
 
                   <div className="relative rounded-md overflow-hidden bg-white border border-guardian-border-soft shadow-md">
-                    <img
+                    <PictureImage
                       src="/images/appliction images/Main Platform Dashboard.png"
                       alt="Guardian Population Health Platform Dashboard"
                       width={2559}
@@ -587,7 +588,7 @@ export default function PlatformPage() {
                       </div>
 
                       <div className="relative rounded-lg overflow-hidden bg-white border border-guardian-border-soft">
-                        <img
+                        <PictureImage
                           src="/images/appliction images/ui-patient-360.png"
                           alt="Guardian Patient Master Chart 360° View"
                           width={2848}
@@ -1241,7 +1242,7 @@ export default function PlatformPage() {
                       <span className="text-[10px] px-2 py-0.5 rounded bg-guardian-amber/10 text-guardian-amber font-bold">Automated Queue</span>
                     </div>
                     <div className="relative rounded-lg overflow-hidden border border-guardian-border-soft bg-white">
-                      <img
+                      <PictureImage
                         src="/images/product-ui/ui-er-rpm-triage.png"
                         alt="Guardian Patient Engagement and Triage Queue Interface"
                         width={520}
@@ -1361,7 +1362,7 @@ export default function PlatformPage() {
                       <span className="text-[10px] px-2 py-0.5 rounded bg-guardian-coral/10 text-guardian-amber font-bold">WebRTC Active</span>
                     </div>
                     <div className="relative rounded-lg overflow-hidden border border-guardian-border-soft bg-white">
-                      <img
+                      <PictureImage
                         src="/images/product-ui/ui-telemedicine.png"
                         alt="Guardian Telemedicine and Virtual Care Consultation Interface"
                         width={1405}

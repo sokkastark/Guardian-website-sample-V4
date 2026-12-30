@@ -20,6 +20,7 @@ import {
   Play,
   Pause
 } from 'lucide-react';
+import PictureImage from '../components/common/PictureImage';
 
 export default function ResourcesPage() {
   const [isPaused, setIsPaused] = useState(false);
@@ -75,7 +76,7 @@ export default function ResourcesPage() {
         
         {/* Full-Bleed Background Overlay */}
         <div className="absolute inset-0 pointer-events-none z-0">
-          <img 
+          <PictureImage 
             src="/images/clinician-whitecoat.jpg" 
             alt="Healthcare professionals engaging with Guardian knowledge resources" 
             width={1376}

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ZoomIn, ZoomOut } from 'lucide-react';
+import PictureImage from './PictureImage';
 
 const FOCUSABLE_SELECTOR =
   'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
@@ -132,7 +133,7 @@ export default function MediaLightbox({
 
             {/* Scrollable Image Viewport */}
             <div className="flex-1 overflow-auto overscroll-contain bg-white/5 p-2 sm:p-4 flex items-start justify-center">
-              <img
+              <PictureImage
                 src={src}
                 alt={alt}
                 onClick={() => setIsZoomed((prev) => !prev)}

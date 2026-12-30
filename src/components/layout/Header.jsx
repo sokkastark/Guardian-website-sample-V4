@@ -5,6 +5,7 @@ import { navigationConfig, isParentActive } from '../../config/navigation';
 import NavDropdown from './NavDropdown';
 import MobileNavDrawer from './MobileNavDrawer';
 import QuickSearchModal from './QuickSearchModal';
+import PictureImage from '../common/PictureImage';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -82,7 +83,7 @@ export default function Header() {
               aria-label="Guardian Health Service Homepage"
             >
               <div className="relative h-9 sm:h-10 w-auto flex items-center shrink-0">
-                <img
+                <PictureImage
                   src={isScrolled ? '/logos/Logo.webp' : '/logos/logo-white.png'}
                   alt="Guardian Health Service"
                   width={712}

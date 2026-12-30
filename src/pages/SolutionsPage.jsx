@@ -28,6 +28,7 @@ import {
 import CarouselStage from '../components/common/CarouselStage';
 import ProofShowcase from '../components/common/ProofShowcase';
 import { RibbonStepGrid } from '../components/common/RibbonStepCard';
+import PictureImage from '../components/common/PictureImage';
 
 const SOLUTIONS_ALIAS_MAP = {
   'aco-value-based-care': 'aco-vbc',
@@ -175,7 +176,7 @@ export default function SolutionsPage() {
         
         {/* Full-Bleed Background Overlay */}
         <div className="absolute inset-0 pointer-events-none z-0">
-          <img 
+          <PictureImage 
             src="/images/who-we-serve-doctor.jpg" 
             alt="Healthcare professionals using Guardian platform solutions" 
             width={1376}
@@ -258,7 +259,7 @@ export default function SolutionsPage() {
                   </div>
 
                   <div className="relative rounded-md overflow-hidden bg-white border border-guardian-border-soft shadow-md">
-                    <img 
+                    <PictureImage 
                       src="/images/appliction images/Main Platform Dashboard.png" 
                       alt="Guardian Population Health & Solutions Dashboard" 
                       width={2559}

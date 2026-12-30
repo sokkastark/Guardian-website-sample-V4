@@ -13,6 +13,7 @@ import {
   Maximize2,
 } from 'lucide-react';
 import MediaLightbox from './MediaLightbox';
+import PictureImage from './PictureImage';
 
 export default function ProofShowcase({
   id = 'proof',
@@ -255,7 +256,7 @@ export default function ProofShowcase({
 
                   {/* Product Interface Viewport (tap button to inspect full-screen) */}
                   <div className="relative rounded-lg overflow-hidden bg-white border border-guardian-border-soft shadow-inner group">
-                    <img
+                    <PictureImage
                       src={current.image}
                       alt={`${current.title} Platform Interface Demonstration`}
                       loading="lazy"

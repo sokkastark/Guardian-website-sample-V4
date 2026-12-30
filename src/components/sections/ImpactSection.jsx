@@ -11,6 +11,7 @@ import {
   Users, 
   ArrowRight 
 } from 'lucide-react';
+import PictureImage from '../common/PictureImage';
 
 export default function ImpactSection() {
   const pillars = [
@@ -54,7 +55,7 @@ export default function ImpactSection() {
     >
       {/* CINEMATIC CLINICIAN BACKGROUND PHOTOGRAPHY — Doctor looking up-right towards the future of healthcare */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <img
+        <PictureImage
           src="/images/experience-doctor.jpg"
           alt="Healthcare Clinician with Stethoscope looking towards the future"
           width={1376}

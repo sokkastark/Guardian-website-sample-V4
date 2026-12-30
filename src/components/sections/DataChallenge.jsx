@@ -8,6 +8,7 @@ import {
   Share2, 
   ArrowRight
 } from 'lucide-react';
+import PictureImage from '../common/PictureImage';
 
 export default function DataChallenge() {
 
@@ -286,11 +287,12 @@ export default function DataChallenge() {
                   className="bg-white rounded-2xl p-2 border border-guardian-border-soft shadow-xs flex flex-col items-center text-center gap-1.5"
                 >
                   <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-guardian-bg-soft border border-guardian-border-soft">
-                    <img
+                    <PictureImage
                       src={person.image}
                       alt={person.title}
                       className="w-full h-full object-cover object-top"
                       loading="lazy"
+                      decoding="async"
                     />
                   </div>
                   <span className="text-xs font-semibold text-guardian-dark leading-tight">
@@ -426,11 +428,12 @@ export default function DataChallenge() {
                 className="z-20 group"
               >
                 <div className={`relative ${person.size} ${person.aspect} overflow-hidden bg-white border-2 border-white/90 shadow-[0_8px_24px_rgba(28,22,54,0.12)] group-hover:shadow-[0_16px_36px_rgba(123,63,199,0.28)] group-hover:scale-108 group-hover:border-guardian-purple/60 transition-all duration-300 cursor-pointer`}>
-                  <img
+                  <PictureImage
                     src={person.image}
                     alt={person.title}
                     className="w-full h-full object-cover object-top grayscale-[20%] group-hover:grayscale-0 transition-all duration-300"
                     loading="lazy"
+                    decoding="async"
                   />
                   {/* Subtle translucent vignette */}
                   <div className="absolute inset-0 bg-gradient-to-t from-guardian-dark/30 via-transparent to-transparent pointer-events-none" />

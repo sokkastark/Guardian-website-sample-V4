@@ -34,6 +34,7 @@ import {
 import CarouselStage from '../components/common/CarouselStage';
 import ProofShowcase from '../components/common/ProofShowcase';
 import { RibbonStepGrid } from '../components/common/RibbonStepCard';
+import PictureImage from '../components/common/PictureImage';
 
 const INTELLIGENCE_ALIAS_MAP = {
   'clinical-knowledge-graph': 'knowledge-graph',
@@ -180,7 +181,7 @@ export default function IntelligencePage() {
         
         {/* Full-Bleed Background Overlay */}
         <div className="absolute inset-0 pointer-events-none z-0">
-          <img 
+          <PictureImage 
             src="/images/people-technology-bg.jpg" 
             alt="Guardian Intelligence & Clinical Knowledge Mesh" 
             width={1376}
@@ -263,7 +264,7 @@ export default function IntelligencePage() {
                   </div>
 
                   <div className="relative rounded-md overflow-hidden bg-white border border-guardian-border-soft shadow-md">
-                    <img 
+                    <PictureImage 
                       src="/images/appliction images/ui-risk-stratification.png" 
                       alt="Guardian Intelligence & Predictive AI Engine Demonstration" 
                       width={2561}
